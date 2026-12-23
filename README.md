@@ -24,6 +24,19 @@ My working setup for Final Fantasy XI (EU) on Linux: [Lumoria](https://flathub.o
 
 After copying the login data from the Steam install, the Connect screen rejected the Square Enix password and one-time password. **Fix: enter the PlayOnline password again** for the member. That is a different password from the Square Enix account one.
 
+## Window size
+
+Windower overrides the game's own display settings at every start, so set the size in Windower: in its profile, or in `Windower4/settings.xml` while Windower is closed. For a 1280x1024 window, put this inside `<profile>`:
+
+```xml
+<windowmode>Window</windowmode>
+<width>1280</width>
+<height>1024</height>
+<uiscale>1</uiscale>
+```
+
+Without these lines Windower uses a borderless window at the full display size. `windowmode` can also be `BorderlessWindow` or `Fullscreen`. A UI scale of 2 halves the menu resolution, which is too large for a window this size. Tested up to PlayOnline: Windower writes these values to the game's settings. The game window itself is not tested yet.
+
 ## Start from Steam
 
 ```bash
