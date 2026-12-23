@@ -5,3 +5,4 @@
 - [2026-12-23] Hotbars are the game's own macro bars, not the XIVCrossbar add-on — no extra software. XIVCrossbar has a real on-screen crossbar, but was last updated in 2022 and needs AutoHotkey or a separate input script. Can be reconsidered.
 - [2026-12-23] `launch.sh` watches the prefix and ends its Lumoria sandbox when the game is gone — the session manager otherwise keeps Steam's "running" state alive.
 - [2026-12-23] The macro installer checks the game's own files before writing — the format is not officially documented and was not yet compared with a real file.
+- [2026-12-23] The Lumoria prefix ID lives in the untracked file `prefix-id`, not in `launch.sh` — personal values stay out of the public repository.

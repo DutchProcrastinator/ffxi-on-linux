@@ -2,7 +2,9 @@
 # Start FFXI (Windower) through Lumoria. Steam runs this, so that Steam Input works.
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -euo pipefail
-prefix_id=${LUMORIA_PREFIX_ID:-ffxi}
+# Lumoria's prefix ID: from the environment, else from the untracked file "prefix-id", else "ffxi".
+id_config=$(dirname "$(readlink -f "$0")")/prefix-id
+prefix_id=${LUMORIA_PREFIX_ID:-$(cat "$id_config" 2>/dev/null || echo ffxi)}
 prefix_dir=${FFXI_PREFIX:-/mnt/Games/Lumoria}
 start_wait=${START_WAIT:-120}  # seconds to wait for Windower to appear
 quit_wait=${QUIT_WAIT:-20}    # seconds without a game window's process before it counts as closed
