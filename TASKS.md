@@ -1,16 +1,16 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-- Everything that can be prepared without a subscription.
+- FFXI is updating (started by the owner); the tasks below follow when it is done.
 
 ## Immediate Next Steps
-1. Owner: add the Playnite entry, set FFXI Gamepad Config, pick a Steam controller layout (see `README.md`).
-2. After resubscribing: let FFXI update, start it through Steam, check that the add-ons load.
-3. Save a macro in book 20, close the game, run `install-macros.py`, test both bars.
-4. Adjust `macros.json` to the characters' level, weapons and subjobs.
+1. Create hotbars, after the update: log in, save a macro in book 20, close the game, run `install-macros.py`, test both bars. Adjust `macros.json` to the characters' level, weapons and subjobs.
+2. Steam Controller setup, after the update (the config can't be opened while the game updates): FFXI Gamepad Config in Lumoria, then a Gamepad layout in Steam (see `README.md`).
+3. Add FFXI to Playnite (see `README.md`).
+4. Check in-game that the Windower add-ons load.
 
 ## Active Bugs / Blockers
-- No subscription: nothing in-game can be tested.
+- Hotbars and controller setup wait for the FFXI update.
 
 ## Recently Completed
 - [2026-12-23] Launch through Steam and Playnite's Steam bridge works up to PlayOnline; the prefix opens Steam's virtual pad.

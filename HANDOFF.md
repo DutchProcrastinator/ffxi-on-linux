@@ -7,11 +7,10 @@
 
 ## Current State
 - `main` pushed to https://github.com/DutchProcrastinator/ffxi-on-linux
-- Not tested in-game: update, add-ons, controller, macros (no subscription).
+- FFXI is updating. Not tested in-game yet: add-ons, controller, macros.
 - No character folder exists yet, so the macros are not installed.
 - The macro file format was not yet compared with a real file; the installer does that itself.
-
 - Closing: tested with stand-in processes, not yet with the real PlayOnline.
 
 ## Next Step
-- Owner does step 1 in `TASKS.md`; the rest follows after resubscribing.
+- When the update is done: hotbars, Steam Controller, Playnite (steps 1-3 in `TASKS.md`).
