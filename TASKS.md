@@ -8,13 +8,14 @@
 2. Steam Controller setup, after the update (the config can't be opened while the game updates): FFXI Gamepad Config in Lumoria, then a Gamepad layout in Steam (see `README.md`).
 3. Add FFXI to Playnite (see `README.md`).
 4. Check in-game that the Windower add-ons load.
-5. Check in-game that the 2840x1352 window has the right aspect ratio and readable menus.
+5. Check in-game that the 1920x1080 window has the right aspect ratio and readable menus (the owner tests this).
+6. Fix the message at launch that the "XIVision" overlay is not loaded (reported by the owner). Likely cause: `addons/XIPivot/data/settings.xml` lists `XIVision`, but `data/DATs` has no such folder, also not in the Steam install. Either install that overlay or remove it from the list.
 
 ## Active Bugs / Blockers
 - Hotbars and controller setup wait for the FFXI update.
 
 ## Recently Completed
-- [2026-12-23] Windower profile set to a 2840x1352 window.
+- [2026-12-23] Windower profile set to a 1920x1080 window, UI scale 1.
 - [2026-12-23] Launch through Steam and Playnite's Steam bridge works up to PlayOnline; the prefix opens Steam's virtual pad.
 - [2026-12-23] Thief and Warrior macro bars with a tested installer.
 - [2026-12-23] PlayOnline login fixed by entering the PlayOnline password again.

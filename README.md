@@ -26,16 +26,16 @@ After copying the login data from the Steam install, the Connect screen rejected
 
 ## Window size
 
-Windower overrides the game's own display settings at every start, so set the size in Windower: in its profile, or in `Windower4/settings.xml` while Windower is closed. My window is 2852x1390 including the title bar and borders, so the picture is 2840x1352. Put this inside `<profile>`:
+Windower overrides the game's own display settings at every start, so set the size in Windower: in its profile, or in `Windower4/settings.xml` while Windower is closed. For a 1920x1080 picture, as in my old Windows setup, put this inside `<profile>`:
 
 ```xml
 <windowmode>Window</windowmode>
-<width>2840</width>
-<height>1352</height>
+<width>1920</width>
+<height>1080</height>
 <uiscale>1</uiscale>
 ```
 
-Without these lines Windower uses a borderless window at the full display size. `windowmode` can also be `BorderlessWindow` or `Fullscreen`. Width and height are the picture without the window frame (12 pixels wide and 38 high in Wine). Resizing the window by hand or by tiling stretches the picture, so change the numbers here instead. A UI scale of 1 is the native menu size, as in my old Windows setup; 2 makes the menus twice as large. Windowed mode works in-game; the 2840x1352 size is not tested in-game yet.
+Without these lines Windower uses a borderless window at the full display size. `windowmode` can also be `BorderlessWindow` or `Fullscreen`. Width and height are the picture without the window frame (12 pixels wide and 38 high in Wine). Resizing the window by hand or by tiling stretches the picture, so change the numbers here instead. A UI scale of 1 is the native menu size, as in my old Windows setup; 2 makes the menus twice as large. Windowed mode works in-game; the 1920x1080 size is not tested yet.
 
 ## Start from Steam
 
