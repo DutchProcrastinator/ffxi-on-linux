@@ -14,8 +14,10 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 
 ## Verify
 - `python3 -B tests/test_macros.py` (checks ability names against Windower's own data)
+- `tests/test_launch.sh` (about 17 seconds, uses stand-in processes)
 - `bash -n launch.sh` (and `shellcheck` if installed)
-- Launch test: `steam steam://rungameid/<ID>`, then `flatpak run net.windower.Lumoria stop <prefix-id>`.
+- Replace `launch.sh` by renaming a new file over it while the game runs: Bash reads a script as it goes.
+- Launch test: `steam steam://rungameid/<ID>`, then close the window. Check for a running `pol.exe` before stopping anything: the owner may be using it.
 
 ## Wrap-up
 Verify first. Keep `README.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md` current. Make small commits after verified changes and push to `main`.

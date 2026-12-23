@@ -13,7 +13,7 @@
 - No subscription: nothing in-game can be tested.
 
 ## Recently Completed
-- [2026-12-23] Launch through Steam and Playnite's Steam bridge works up to Windower; the prefix opens Steam's virtual pad.
+- [2026-12-23] Launch through Steam and Playnite's Steam bridge works up to PlayOnline; the prefix opens Steam's virtual pad.
 - [2026-12-23] Thief and Warrior macro bars with a tested installer.
 - [2026-12-23] PlayOnline login fixed by entering the PlayOnline password again.
 - [2026-12-23] Initialized project scaffold and repository.

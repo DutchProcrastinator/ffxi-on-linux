@@ -8,7 +8,7 @@ My working setup for Final Fantasy XI (EU) on Linux: [Lumoria](https://flathub.o
 | --- | --- |
 | PlayOnline login | Works |
 | Windower and add-ons | Windower sees all 15 add-ons; not tested in-game |
-| Start through Steam and Playnite's Steam bridge | Works, up to the Windower window |
+| Start through Steam and Playnite's Steam bridge | Works, up to PlayOnline |
 | Steam Controller | Steam's virtual Xbox 360 pad is opened by the game's Wine prefix; not tested in-game |
 | Macro bars | Ready, waiting for a character folder; not tested in-game |
 | FFXI update and game launch | Not tested, needs a subscription |
@@ -30,7 +30,9 @@ After copying the login data from the Steam install, the Connect screen rejected
 sed "s|@DIR@|$PWD|" ffxi-lumoria.desktop.in > ~/.local/share/applications/ffxi-lumoria.desktop
 ```
 
-Then in Steam: Games > Add a Non-Steam Game, and pick FINAL FANTASY XI. Set `LUMORIA_PREFIX_ID` in `launch.sh` for another prefix ID. Starting it outside Steam also works, but without Steam Input.
+Then in Steam: Games > Add a Non-Steam Game, and pick FINAL FANTASY XI. For another setup, change the prefix ID and folder at the top of `launch.sh`. Starting it outside Steam also works, but without Steam Input.
+
+Lumoria's session manager keeps running after the game closes, so Steam would show FFXI as running forever. `launch.sh` ends it once Windower, PlayOnline and the game have been closed for 20 seconds.
 
 ## Start from Playnite
 
@@ -62,6 +64,10 @@ The macro file format is not officially documented. The installer checks its own
 
 ```bash
 python3 -B tests/test_macros.py
+```
+
+```bash
+tests/test_launch.sh
 ```
 
 Project notes: `AGENTS.md`, `TASKS.md`, `DECISIONS.md`, `HANDOFF.md`. License: GPL-3.0-or-later.

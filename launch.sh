@@ -3,6 +3,51 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -euo pipefail
 prefix_id=${LUMORIA_PREFIX_ID:-ffxi}
+prefix_dir=${FFXI_PREFIX:-/mnt/Games/Lumoria}
+start_wait=${START_WAIT:-120}  # seconds to wait for Windower to appear
+quit_wait=${QUIT_WAIT:-20}    # seconds without a game window's process before it counts as closed
+app=net.windower.Lumoria
+
 # Steam's overlay libraries don't exist inside the Flatpak sandbox.
 unset LD_PRELOAD LD_LIBRARY_PATH
-exec flatpak run net.windower.Lumoria launch "$prefix_id" "$@"
+
+# True while a Windows program that isn't part of Wine itself runs in the prefix.
+game_running() {
+    local p arg
+    for p in $(pgrep -if '\.exe'); do
+        IFS= read -r -d '' arg 2>/dev/null < "/proc/$p/cmdline" || continue
+        case ${arg,,} in
+            c:\\windows\\*) continue ;;
+            *.exe) ;;
+            *) continue ;;
+        esac
+        if grep -qzxF "WINEPREFIX=$prefix_dir/pfx" "/proc/$p/environ" 2>/dev/null; then return 0; fi
+    done
+    return 1
+}
+
+id_file=$(mktemp)
+trap 'rm -f "$id_file"' EXIT
+flatpak run --instance-id-fd=9 "$app" launch "$prefix_id" "$@" 9> "$id_file" &
+sandbox=$!
+
+for ((i = 0; i < start_wait; i++)); do
+    if game_running; then break; fi
+    if ! kill -0 "$sandbox" 2>/dev/null; then break; fi
+    sleep 1
+done
+
+# Windower closes before PlayOnline opens, so a short gap is normal.
+idle=0
+while ((idle < quit_wait)); do
+    if game_running; then idle=0; else idle=$((idle + 1)); fi
+    sleep 1
+done
+
+# Lumoria's session manager keeps running, and Steam would show the game as running.
+if kill -0 "$sandbox" 2>/dev/null; then
+    timeout 15 flatpak run "$app" stop "$prefix_id" || true
+    sleep 2
+    flatpak kill "$(<"$id_file")" || true
+fi
+wait "$sandbox" || true
