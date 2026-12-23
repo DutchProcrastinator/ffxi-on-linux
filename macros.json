@@ -1,0 +1,56 @@
+{
+  "THF": {
+    "title": "Thief",
+    "ctrl": [
+      ["SA", "/ja \"Sneak Attack\" <me>"],
+      ["TA", "/ja \"Trick Attack\" <me>"],
+      ["Evisc", "/ws \"Evisceration\" <t>"],
+      ["Rudra", "/ws \"Rudra's Storm\" <t>"],
+      ["Aeolian", "/ws \"Aeolian Edge\" <t>"],
+      ["Steal", "/ja \"Steal\" <t>"],
+      ["Mug", "/ja \"Mug\" <t>"],
+      ["Despoil", "/ja \"Despoil\" <t>"],
+      ["Bully", "/ja \"Bully\" <t>"],
+      ["Ranged", "/ra <t>"]
+    ],
+    "alt": [
+      ["Flee", "/ja \"Flee\" <me>"],
+      ["Hide", "/ja \"Hide\" <me>"],
+      ["Feint", "/ja \"Feint\" <me>"],
+      ["Conspir", "/ja \"Conspirator\" <me>"],
+      ["AssnChg", "/ja \"Assassin's Charge\" <me>"],
+      ["Accompl", "/ja \"Accomplice\" <stpc>"],
+      ["Collab", "/ja \"Collaborator\" <stpc>"],
+      ["PDodge", "/ja \"Perfect Dodge\" <me>"],
+      ["Attack", "/attack <t>"],
+      ["Assist", "/assist <stpc>"]
+    ]
+  },
+  "WAR": {
+    "title": "Warrior",
+    "ctrl": [
+      ["Provoke", "/ja \"Provoke\" <stnpc>"],
+      ["Berserk", "/ja \"Berserk\" <me>"],
+      ["Warcry", "/ja \"Warcry\" <me>"],
+      ["Aggress", "/ja \"Aggressor\" <me>"],
+      ["Upheavl", "/ws \"Upheaval\" <t>"],
+      ["Ukko", "/ws \"Ukko's Fury\" <t>"],
+      ["RagRush", "/ws \"Raging Rush\" <t>"],
+      ["ArmorBr", "/ws \"Armor Break\" <t>"],
+      ["FellClv", "/ws \"Fell Cleave\" <t>"],
+      ["Tomahwk", "/ja \"Tomahawk\" <t>"]
+    ],
+    "alt": [
+      ["Defendr", "/ja \"Defender\" <me>"],
+      ["Retal", "/ja \"Retaliation\" <me>"],
+      ["Restrnt", "/ja \"Restraint\" <me>"],
+      ["BloodRg", "/ja \"Blood Rage\" <me>"],
+      ["WarChg", "/ja \"Warrior's Charge\" <me>"],
+      ["Mighty", "/ja \"Mighty Strikes\" <me>"],
+      ["Brazen", "/ja \"Brazen Rush\" <me>"],
+      ["Ranged", "/ra <t>"],
+      ["Attack", "/attack <t>"],
+      ["Assist", "/assist <stpc>"]
+    ]
+  }
+}

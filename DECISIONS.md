@@ -1,0 +1,6 @@
+# DECISIONS.md — Architecture Decision Log
+
+- [2026-12-23] Lumoria with its own prefix, not the Steam version of FFXI — the Steam install stays as a fallback.
+- [2026-12-23] FFXI starts through a Steam shortcut, also from Playnite — Steam Input only works for games started by Steam.
+- [2026-12-23] Hotbars are the game's own macro bars, not the XIVCrossbar add-on — no extra software. XIVCrossbar has a real on-screen crossbar, but was last updated in 2022 and needs AutoHotkey or a separate input script. Can be reconsidered.
+- [2026-12-23] The macro installer checks the game's own files before writing — the format is not officially documented and was not yet compared with a real file.

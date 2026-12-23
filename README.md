@@ -1,0 +1,67 @@
+# ffxi-on-linux
+
+My working setup for Final Fantasy XI (EU) on Linux: [Lumoria](https://flathub.org/apps/net.windower.Lumoria) with Windower 4, started from Steam or Playnite, with a Steam Controller and macro bars for Thief and Warrior. Unofficial, not connected to Square Enix or Windower.
+
+## Status (2026-12-23)
+
+| Part | State |
+| --- | --- |
+| PlayOnline login | Works |
+| Windower and add-ons | Windower sees all 15 add-ons; not tested in-game |
+| Start through Steam and Playnite's Steam bridge | Works, up to the Windower window |
+| Steam Controller | Steam's virtual Xbox 360 pad is opened by the game's Wine prefix; not tested in-game |
+| Macro bars | Ready, waiting for a character folder; not tested in-game |
+| FFXI update and game launch | Not tested, needs a subscription |
+
+## Setup
+
+- Lumoria (Flatpak) 0.2.2, prefix ID `ffxi` in `/mnt/Games/Lumoria`, region EU, launcher Windower 4, runner GE-Proton.
+- The Flatpak needs access to the folder: `flatpak override --user --filesystem=/mnt/Games net.windower.Lumoria`.
+- Game data, Windower and saved PlayOnline logins were copied from the Steam version (`steamapps/common/FFXIPAL/SquareEnix`). That install is the untouched fallback.
+- Game folder: `pfx/drive_c/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI`. Windower: `pfx/drive_c/Windower4`.
+
+### PlayOnline refuses a correct password
+
+After copying the login data from the Steam install, the Connect screen rejected the Square Enix password and one-time password. **Fix: enter the PlayOnline password again** for the member. That is a different password from the Square Enix account one.
+
+## Start from Steam
+
+```bash
+sed "s|@DIR@|$PWD|" ffxi-lumoria.desktop.in > ~/.local/share/applications/ffxi-lumoria.desktop
+```
+
+Then in Steam: Games > Add a Non-Steam Game, and pick FINAL FANTASY XI. Set `LUMORIA_PREFIX_ID` in `launch.sh` for another prefix ID. Starting it outside Steam also works, but without Steam Input.
+
+## Start from Playnite
+
+Works with [playnite-on-linux](https://github.com/DutchProcrastinator/playnite-on-linux), which passes `steam://` links to native Steam.
+
+1. Add game > Manually, name it `FINAL FANTASY XI`.
+2. Actions tab: add a Play action, type **Link**, with `steam://rungameid/<ID>`. On my PC: `steam://rungameid/15189048539784151040`.
+3. Installation tab: tick Installed.
+
+The ID belongs to the Steam shortcut and changes if you add it again. It is `appid * 2^32 + 0x02000000`, with `appid` from `userdata/<you>/config/shortcuts.vdf`. Playnite doesn't track playtime for it; Steam does.
+
+## Steam Controller
+
+1. In Steam, open the game's controller layout and pick a **Gamepad** template.
+2. In Lumoria, run **FFXI Gamepad Config**, enable the gamepad and XInput, and save. With XInput the game uses a fixed layout, so change buttons in Steam instead.
+3. For a real hotbar: give a trackpad a touch menu in the Steam layout, with buttons that send `Ctrl+1` to `Ctrl+0`, and the other trackpad `Alt+1` to `Alt+0`. Each button then fires one macro directly.
+
+## Macro bars
+
+`macros.json` holds one Ctrl bar and one Alt bar for each job. Edit it freely: names up to 8 characters, up to 6 lines of 60.
+
+1. In the game, save any macro in **book 20** (the installer needs one real file to check the format), then log out and close the game.
+2. Run `./install-macros.py`. Thief goes to book 1, Warrior to book 2, set 1. Use `--thf` and `--war` for other books.
+3. In the game: `/macro book 1` for Thief, `/macro book 2` for Warrior.
+
+The macro file format is not officially documented. The installer checks its own knowledge of it against the game's files and stops if they differ. It doesn't replace macros unless you pass `--force`, and then keeps a backup.
+
+## Tests
+
+```bash
+python3 -B tests/test_macros.py
+```
+
+Project notes: `AGENTS.md`, `TASKS.md`, `DECISIONS.md`, `HANDOFF.md`. License: GPL-3.0-or-later.

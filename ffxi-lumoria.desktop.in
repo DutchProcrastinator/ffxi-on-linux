@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=FINAL FANTASY XI
+Comment=FFXI with Windower, through Lumoria
+Exec=@DIR@/launch.sh
+Icon=net.windower.Lumoria
+Categories=Game;

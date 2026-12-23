@@ -1,0 +1,10 @@
+.DS_Store
+*.swp
+.env
+.env.local
+.vscode/
+.idea/
+.claude/settings.local.json
+__pycache__/
+*.dat
+*.ttl
