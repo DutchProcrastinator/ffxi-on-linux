@@ -13,6 +13,7 @@
 - None.
 
 ## Recently Completed
+- [2026-12-24] Only FFXI goes through Proton VPN's split tunnel; confirmed with the real game.
 - [2026-12-24] Macros installed; Thief set adjusted to level 99 with daggers, ring set added.
 - [2026-12-24] XIVision overlay installed.
 - [2026-12-24] The owner confirmed in-game: controller, 1920x1080 window, add-ons, and closing.

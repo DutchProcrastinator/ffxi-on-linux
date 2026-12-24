@@ -2,6 +2,30 @@
 # Start FFXI (Windower) through Lumoria. Steam runs this, so that Steam Input works.
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -euo pipefail
+# Proton VPN's split tunneling misses programs started by Steam's 32-bit "reaper". Restarting this
+# script from (64-bit) bash makes Proton see it, and the game inherits that. Does nothing without
+# Proton VPN, or when this script already uses it.
+uses_vpn() {
+    python3 -I - <<'PY'
+import socket, subprocess, sys
+vpn = subprocess.run(["ip", "-4", "-o", "addr", "show", "proton0"], capture_output=True, text=True).stdout
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.connect(("1.1.1.1", 53))  # UDP: picks a route, sends nothing
+sys.exit(f" {s.getsockname()[0]}/" not in vpn)
+PY
+}
+vpn_try=${FFXI_VPN_TRY:-0}
+if [[ -e /sys/class/net/proton0 ]] && ! uses_vpn; then
+    if ((vpn_try < 5)); then
+        export FFXI_VPN_TRY=$((vpn_try + 1))
+        if ((vpn_try > 0)); then sleep 1; fi
+        exec "$(readlink -f "$0")" "$@"
+    fi
+    echo "Proton VPN is connected, but the game will not use it." >&2
+    notify-send "FFXI" "Proton VPN is connected, but the game will not use it." 2>/dev/null || true
+fi
+unset FFXI_VPN_TRY
+
 # Lumoria's prefix ID: from the environment, else from the untracked file "prefix-id", else "ffxi".
 id_config=$(dirname "$(readlink -f "$0")")/prefix-id
 prefix_id=${LUMORIA_PREFIX_ID:-$(cat "$id_config" 2>/dev/null || echo ffxi)}

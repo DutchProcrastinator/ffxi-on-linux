@@ -15,6 +15,8 @@
 
 - Macros installed (books 1 and 2, rings in set 2) and XIVision overlay installed.
 
+- `launch.sh` restarts itself so that Proton VPN's split tunneling sees it. Confirmed with the real game, started from Steam: all its internet connections used the VPN.
+
 ## Current State
 - `main` pushed to https://github.com/DutchProcrastinator/ffxi-on-linux
 - Confirmed in-game by the owner: controller, 1920x1080 window, add-ons, closing.

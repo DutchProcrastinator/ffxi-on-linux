@@ -49,6 +49,14 @@ Lumoria shows the game in native Wayland windows, and Steam (at least on GNOME) 
 
 Lumoria's session manager keeps running after the game closes, so Steam would show FFXI as running forever. `launch.sh` ends it once Windower, PlayOnline and the game have been closed for 20 seconds.
 
+## Only FFXI through Proton VPN
+
+In the Proton VPN app, turn on split tunneling in **include** mode, add `launch.sh`, and connect before starting the game.
+
+Proton's Linux app (daemon 0.14.4) doesn't notice programs started by 32-bit programs, and Steam starts games through its 32-bit `reaper`. `launch.sh` works around that by restarting itself once if it isn't using the connected VPN. If that fails, it shows a notification and starts the game without the VPN.
+
+To check a running game, `ss -tnp | grep pol.exe` should show the VPN address (`ip -4 addr show proton0`) as the local address, not your LAN address.
+
 ## Start from Playnite
 
 Works with [playnite-on-linux](https://github.com/DutchProcrastinator/playnite-on-linux), which passes `steam://` links to native Steam.
