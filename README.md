@@ -136,7 +136,7 @@ Balloon and XivParty store a size and position based on the window they first ra
 ### Better graphics
 All of this is read at launch. Not yet tested in-game.
 - Draw distance: `config ClippingPlane 20` in `Windower4/scripts/init.txt`. This needs Windower's own Config plugin: add `<plugin>Config</plugin>` to `<autoload>` in `Windower4/settings.xml`, and the launcher should download it at the next start. Without the plugin the line does nothing. The game's own maximum is 1; [a wiki](https://horizonffxi.wiki/Fundamental_Graphical_%26_Interface_Improvements) gives 20 as the maximum and warns that higher values can make the game unstable. Try it live with `//config ClippingPlane 5`. Monsters and players still only appear within 50 yalms: the server doesn't send them further away.
-- The same plugin makes `config FrameRateDivisor 1` (60 fps) work.
+- Frame rate: keep `config FrameRateDivisor 2` (30 fps, the game's normal rate) in `init.txt`. The same plugin can do 60 fps with `1`, but that sometimes breaks cutscenes.
 - Registry, in the same key as `padsin000`: `0011` = 2 (smooth environment animation), `0018` = 2 (uncompressed textures), `0036` = 2 (high-quality font). Saving in the config tool can overwrite these.
 - `launch.sh` turns on 16x anisotropic filtering through `DXVK_CONFIG`, for sharper ground and walls at an angle.
 - In the game's own menu (Config, Misc.): shadows on High, weather effects on.
