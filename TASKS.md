@@ -12,7 +12,7 @@
 6. Fix the message at launch that the "XIVision" overlay is not loaded (reported by the owner). Likely cause: `addons/XIPivot/data/settings.xml` lists `XIVision`, but `data/DATs` has no such folder, also not in the Steam install. Either install that overlay or remove it from the list.
 
 ## Active Bugs / Blockers
-- None known.
+- Controller did nothing in-game (2026-12-24). Steam, the virtual pad and XInput in the prefix all work; every action in `padsin000` was `-1`. Mapping filled in; the owner still has to confirm it after a restart of the game.
 
 ## Recently Completed
 - [2026-12-24] `launch.sh` forces the FFXI controller layout (tested with stand-ins).

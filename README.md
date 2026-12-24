@@ -62,7 +62,15 @@ The ID belongs to the Steam shortcut and changes if you add it again. It is `app
 ## Steam Controller
 
 1. In Steam, open the game's controller layout and pick a **Gamepad** template.
-2. In Lumoria, run **FFXI Gamepad Config**, enable the gamepad and XInput, and save. With XInput the game uses a fixed layout, so change buttons in Steam instead.
+2. In Lumoria, run **FFXI Gamepad Config**, enable the gamepad and XInput, and save. Check that the buttons are assigned: the tool can save every action as `-1` (none), and then the game receives the pad but should ignore it.
+
+   The mapping is `padsin000` in `HKLM\Software\Wow6432Node\PlayOnlineEU\SquareEnix\FinalFantasyXI` ([meaning of the numbers](https://docs.ashitaxi.com/usage/configurations/)). An XInput mapping, not yet confirmed in-game:
+
+   ```
+   8,9,13,12,10,0,1,3,2,15,-1,-1,14,-33,-33,32,32,-36,-36,35,35,6,7,5,4,11,-1,-1,-1,-1,-1,-1
+   ```
+
+   Set it with Wine's `reg add` in the game's prefix, then restart the game. Saving in the config tool can overwrite it.
 
 Macro menus on the trackpads were tried and removed: Steam's on-screen menu doesn't appear in the game, and the macros didn't work from the pads.
 

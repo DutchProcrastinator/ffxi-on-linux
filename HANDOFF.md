@@ -11,6 +11,8 @@
 - `launch.sh` forces the FFXI controller layout while the game runs, because Steam doesn't see the Wayland window's focus. Tested with stand-ins, not yet with a real launch.
 - Macro file format confirmed against the game's own file.
 
+- Controller: filled in the empty button mapping (`padsin000`, see `README.md`). Backup of the old key: `~/.local/state/ffxi-on-linux/ffxi-key-before-padsin.reg`. Not confirmed in-game.
+
 ## Current State
 - `main` pushed to https://github.com/DutchProcrastinator/ffxi-on-linux
 - FFXI is updated, and the gamepad with XInput is enabled in its config.
