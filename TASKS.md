@@ -17,11 +17,13 @@
 11. Check that Chronicle starts minimized (the owner): `//lua reload chronicle`, or at the next login.
 12. Check the graphics settings (the owner): restart the game, `//config ClippingPlane 20` should give no error and distant scenery should show. If the game crashes, first lower ClippingPlane to 5, then set registry value `0018` back to 1 (see `README.md`, Better graphics).
 13. Set up two chat windows that don't shrink (the owner): see `README.md`, Two chat windows side by side. Check that the menu names match and that XivBar and Balloon don't overlap the chat.
+14. Install the new Thief bar (the owner): close the game, run `./install-macros.py --force`, then check Alt 6 (Berserk, Aggressor, Warcry) in-game.
 
 ## Active Bugs / Blockers
 - The game crashed on 2026-12-24 at 17:54 and 19:11, at the same address: its fixed 192 MB resource pool was full (measured, see `README.md`, Crashes). AshenbubsHD-Prime was removed from the overlays after that; whether this stops the crashes is not tested yet. The 16:53 crash (crowded Kirin fight, no log) may be the same.
 
 ## Recently Completed
+- [2026-12-24] Thief macro Alt 6 is now Berserk, Aggressor and Warcry (Warrior subjob) instead of Accomplice. Not installed or tested in-game yet.
 - [2026-12-24] Looked up how to split the chat into two windows that don't shrink; steps are in `README.md`. Not tried in-game yet.
 - [2026-12-24] Graphics raised: draw distance 20 with the Config plugin, uncompressed textures, smooth animation, better font, 16x anisotropic filtering. Not seen in-game yet.
 - [2026-12-24] AshenbubsHD-Prime taken out of XIPivot's overlay list.

@@ -19,7 +19,7 @@
       ["Feint", "/ja \"Feint\" <me>"],
       ["Conspir", "/ja \"Conspirator\" <me>"],
       ["AssnChg", "/ja \"Assassin's Charge\" <me>"],
-      ["Accompl", "/ja \"Accomplice\" <stpc>"],
+      ["Berserk", "/ja \"Berserk\" <me>", "/wait 1", "/ja \"Aggressor\" <me>", "/wait 1", "/ja \"Warcry\" <me>"],
       ["Collab", "/ja \"Collaborator\" <stpc>"],
       ["PDodge", "/ja \"Perfect Dodge\" <me>"],
       ["Attack", "/attack <t>"],

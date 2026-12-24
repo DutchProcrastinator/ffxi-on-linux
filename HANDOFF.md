@@ -14,7 +14,10 @@
 - Graphics raised on 2026-12-24 while the game ran, so not active until the next launch: see `README.md`, Better graphics. This also changes the crash test without AshenbubsHD-Prime: a new crash can come from either. Backup: `graphics-backup-2026-12-24` in the state folder.
 - Backups: `~/.local/state/ffxi-on-linux/` and `settings.xml.bak*` in `Windower4/`.
 
+- `macros.json` has a new Thief Alt 6 (Berserk, Aggressor, Warcry); not installed yet, because the game was running.
+
 ## Next Step
+- With the game closed: `./install-macros.py --force` (`TASKS.md`, step 14).
 - The owner runs `./type-password.py --setup` and tests the shortcut (`TASKS.md`, step 10), then steps 1-9 and 11-13.
 - If it types in-game or types wrong characters: fix `playonline_state` or `type_events` in `type-password.py`.
 - After another crash: read the newest `logs/run-*.log` in the Lumoria prefix folder.
