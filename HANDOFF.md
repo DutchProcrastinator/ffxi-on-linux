@@ -16,7 +16,7 @@
 - Graphics raised on 2026-12-24 while the game ran, so not active until the next launch: see `README.md`, Better graphics. This also changes the crash test without AshenbubsHD-Prime: a new crash can come from either. Backup: `graphics-backup-2026-12-24` in the state folder.
 - Backups: `~/.local/state/ffxi-on-linux/` and `settings.xml.bak*` in `Windower4/`.
 
-- Installed, not tested in-game: Thief Alt 6 (Berserk, Aggressor, Warcry) and ring macros that put the Rajas Ring back.
+- Installed, not tested in-game: Thief Alt 6 (Berserk, Aggressor, Warcry) and ring macros that put the Rajas Ring back (now also Warp, after the zone change).
 
 ## Next Step
 - Questions about playing, gear or items: read `PLAYING.md` first. The owner is relearning the game as Thief 99 / Warrior 49.

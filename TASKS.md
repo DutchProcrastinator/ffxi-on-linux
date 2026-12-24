@@ -17,13 +17,14 @@
 11. Check that Chronicle starts minimized (the owner): `//lua reload chronicle`, or at the next login.
 12. Check the graphics settings (the owner): restart the game, `//config ClippingPlane 20` should give no error and distant scenery should show. If the game crashes, first lower ClippingPlane to 5, then set registry value `0018` back to 1 (see `README.md`, Better graphics).
 13. Set up two chat windows that don't shrink (the owner): see `README.md`, Two chat windows side by side. Check that the menu names match and that XivBar and Balloon don't overlap the chat.
-14. Test the new macros (the owner): Alt 6 in the Thief bar (Berserk, Aggressor, Warcry), and that the XP, CP and XP Band macros put the Rajas Ring back.
+14. Test the new macros (the owner): Alt 6 in the Thief bar (Berserk, Aggressor, Warcry), and that the Warp, XP, CP and XP Band macros put the Rajas Ring back. For Warp, check that 25 seconds is long enough for the loading screen.
 15. In the game (the owner): see `PLAYING.md`, Next in the game.
 
 ## Active Bugs / Blockers
 - None known. The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
+- [2026-12-24] The Warp macro also puts the Rajas Ring back, 25 seconds after using the ring. Installed, not tested in-game yet.
 - [2026-12-24] Crash solved: 3 hours without AshenbubsHD-Prime, at least 110 MB of the pool free, clean exit.
 - [2026-12-24] `launch.sh` also cleans up when Lumoria's main process ended with the game (tested with stand-ins).
 - [2026-12-24] Items not stacking: fixed by the owner with the game's Inventory Sort setting; written down in `README.md`.
