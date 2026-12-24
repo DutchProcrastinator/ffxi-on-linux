@@ -10,8 +10,8 @@ My working setup for Final Fantasy XI (EU) on Linux: [Lumoria](https://flathub.o
 | Windower and add-ons | Windower sees all 15 add-ons; not tested in-game |
 | Start through Steam and Playnite's Steam bridge | Works, up to PlayOnline |
 | Steam Controller | Steam's virtual Xbox 360 pad is opened by the game's Wine prefix; not tested in-game |
-| Macro bars | Ready, waiting for a character folder; not tested in-game |
-| FFXI update and game launch | Not tested, needs a subscription |
+| Macro bars | Ready; the format matches the game's own file; not installed or tested in-game |
+| FFXI update | Done |
 
 ## Setup
 
@@ -59,9 +59,11 @@ The ID belongs to the Steam shortcut and changes if you add it again. It is `app
 
 ## Steam Controller
 
-1. In Steam, open the game's controller layout and pick a **Gamepad** template.
+1. In Steam, open the game's controller layout, pick a **Gamepad** template and change any setting, so that Steam saves a layout file.
 2. In Lumoria, run **FFXI Gamepad Config**, enable the gamepad and XInput, and save. With XInput the game uses a fixed layout, so change buttons in Steam instead.
-3. For a real hotbar: give a trackpad a touch menu in the Steam layout, with buttons that send `Ctrl+1` to `Ctrl+0`, and the other trackpad `Alt+1` to `Alt+0`. Each button then fires one macro directly.
+3. Close the layout editor and the game, then run `./install-controller.py`. It puts a ring of ten macros on each trackpad: left `Ctrl+1` to `Ctrl+0`, right `Alt+1` to `Alt+0`. The rest of the layout stays, and a backup goes to `~/.local/state/ffxi-on-linux`.
+
+To use a ring: slide to a number and click the pad. Not tested in-game yet.
 
 ## Macro bars
 
@@ -77,6 +79,10 @@ The macro file format is not officially documented. The installer checks its own
 
 ```bash
 python3 -B tests/test_macros.py
+```
+
+```bash
+python3 -B tests/test_controller.py
 ```
 
 ```bash

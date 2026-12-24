@@ -1,20 +1,22 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-- FFXI is updating (started by the owner); the tasks below follow when it is done.
+- Hotbars and controller, now that FFXI is updated.
 
 ## Immediate Next Steps
-1. Create hotbars, after the update: log in, save a macro in book 20, close the game, run `install-macros.py`, test both bars. Adjust `macros.json` to the characters' level, weapons and subjobs.
-2. Steam Controller setup, after the update (the config can't be opened while the game updates): FFXI Gamepad Config in Lumoria, then a Gamepad layout in Steam (see `README.md`).
+1. Install the macros with the game closed. Book 1 holds the game's default macros; proposed: `./install-macros.py --thf 2 --war 3` (waiting for the owner's choice). Adjust `macros.json` to the characters' level, weapons and subjobs.
+2. Test the Steam Controller in-game: sticks, menus, and the macro rings on both trackpads.
 3. Add FFXI to Playnite (see `README.md`).
 4. Check in-game that the Windower add-ons load.
 5. Check in-game that the 1920x1080 window has the right aspect ratio and readable menus (the owner tests this).
 6. Fix the message at launch that the "XIVision" overlay is not loaded (reported by the owner). Likely cause: `addons/XIPivot/data/settings.xml` lists `XIVision`, but `data/DATs` has no such folder, also not in the Steam install. Either install that overlay or remove it from the list.
 
 ## Active Bugs / Blockers
-- Hotbars and controller setup wait for the FFXI update.
+- None known.
 
 ## Recently Completed
+- [2026-12-24] `install-controller.py`: macro rings on the trackpads, installed in the owner's Steam layout.
+- [2026-12-24] FFXI updated, gamepad with XInput enabled, macro file format confirmed against a real file.
 - [2026-12-23] Windower profile set to a 1920x1080 window, UI scale 1.
 - [2026-12-23] Launch through Steam and Playnite's Steam bridge works up to PlayOnline; the prefix opens Steam's virtual pad.
 - [2026-12-23] Thief and Warrior macro bars with a tested installer.

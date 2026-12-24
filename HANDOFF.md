@@ -6,12 +6,16 @@
 - `macros.json` and `install-macros.py` for Thief and Warrior; tests pass.
 - Windower profile set to a 1920x1080 window, UI scale 1 (backup: `settings.xml.bak` next to it). Windowed mode works in-game; this size was not launched yet, the owner tests it.
 
+## Completed (2026-12-24)
+- `install-controller.py`: macro rings on both trackpads (left Ctrl, right Alt), installed in the owner's Steam layout; tests pass.
+- Macro file format confirmed against the game's own file.
+
 ## Current State
 - `main` pushed to https://github.com/DutchProcrastinator/ffxi-on-linux
-- FFXI is updating. Not tested in-game yet: add-ons, controller, macros.
-- No character folder exists yet, so the macros are not installed.
-- The macro file format was not yet compared with a real file; the installer does that itself.
+- FFXI is updated, and the gamepad with XInput is enabled in its config.
+- A character folder exists. The macros are not installed yet; book 1 holds the game's default macros.
+- Not tested in-game yet: controller, trackpad rings, macros, add-ons.
 - Closing: tested with stand-in processes, not yet with the real PlayOnline.
 
 ## Next Step
-- When the update is done: hotbars, Steam Controller, Playnite (steps 1-3 in `TASKS.md`).
+- Install the macros in books 2 and 3 once the owner agrees and the game is closed, then test the controller (steps 1-2 in `TASKS.md`).

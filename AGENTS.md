@@ -14,6 +14,7 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 
 ## Verify
 - `python3 -B tests/test_macros.py` (checks ability names against Windower's own data)
+- `python3 -B tests/test_controller.py`
 - `tests/test_launch.sh` (about 17 seconds, uses stand-in processes)
 - `bash -n launch.sh` (and `shellcheck` if installed)
 - Replace `launch.sh` by renaming a new file over it while the game runs: Bash reads a script as it goes.
