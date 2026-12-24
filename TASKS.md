@@ -12,14 +12,15 @@
 6. Check the updated add-ons (the owner): no errors at launch, the XIPivot overlays still show, `//sbl list` shows the block list, and `//cr` opens Chronicle.
 7. Check the larger Balloon text and XivParty buff icons (the owner): `//lua reload balloon` and `//lua reload xivparty`, or restart the game. Balloon should sit at the bottom center.
 8. Check the raised XivBar (the owner): it should sit just above the chat.
-9. Play a long, crowded fight (the owner). After a crash, read the newest `logs/run-*.log` in the Lumoria prefix folder.
+9. Play a long, crowded fight (the owner). If it crashes, compare the address with `README.md` (Crashes) and read the newest `logs/run-*.log` in the Lumoria prefix folder.
 10. Test the password shortcut (the owner): `./type-password.py --setup`, then Ctrl+Alt+P in PlayOnline's password field. Also check in-game that it refuses to type (the check for `FFXiMain.dll` is not tested against the real game).
 11. Check that Chronicle starts minimized (the owner): `//lua reload chronicle`, or at the next login.
 
 ## Active Bugs / Blockers
-- The game stopped suddenly on 2026-12-24 at 16:53 in a crowded Kirin fight, after 38 minutes. Cause unknown: logging was off. Suspects: the 2 GB memory limit, or BigBuffs. Neither is proven.
+- The game crashed on 2026-12-24 at 17:54: its fixed 192 MB resource pool gave no memory (see `README.md`, Crashes). Likely cause: the AshenbubsHD-Prime textures; not proven by a test yet. The 16:53 crash (crowded Kirin fight, no log) may be the same.
 
 ## Recently Completed
+- [2026-12-24] `launch.sh` closes 3 seconds after the game instead of 20 (tested with stand-ins).
 - [2026-12-24] MountMuzzle set from `silent` to `zone`, so the zone's music plays while riding. Not heard in-game yet.
 - [2026-12-24] Chronicle set to start minimized through its own `collapsed_on_load` setting (not seen in-game yet).
 - [2026-12-24] `type-password.py` types the Square Enix password from the keyring (tested with stand-ins, not in PlayOnline).

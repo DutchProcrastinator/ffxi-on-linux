@@ -59,7 +59,7 @@ Then in Steam: Games > Add a Non-Steam Game, and pick FINAL FANTASY XI. For anot
 
 Lumoria shows the game in native Wayland windows, and Steam (at least on GNOME) doesn't see that such a window has focus. The controller then keeps Steam's desktop layout, where a trackpad is a mouse. `launch.sh` therefore forces the game's layout with `steam://forceinputappid/<app ID>` while the game runs, also when another window has focus, and releases it after the game closes. If the script was killed and the layout stays, run `steam steam://forceinputappid/0`.
 
-Lumoria's session manager keeps running after the game closes, so Steam would show FFXI as running forever. `launch.sh` ends it once Windower, PlayOnline and the game have been closed for 20 seconds.
+Lumoria's session manager keeps running after the game closes, so Steam would show FFXI as running forever. `launch.sh` ends it once Windower, PlayOnline and the game have been closed for 20 seconds, or 3 seconds once PlayOnline has run.
 
 ## Only FFXI through Proton VPN
 
@@ -145,7 +145,13 @@ FFXI is a 32-bit program with 2 GB of memory space, and Lumoria keeps no logs by
 - Log files on (`logging.keep_files` in Lumoria's `preferences.json`): each run writes `logs/run-*.log` in the prefix folder, with Wine's errors.
 - Large address aware on for the prefix (`large_address_aware` in `prefixes.json`): the game can use up to 4 GB.
 
-Checked up to PlayOnline: the log is written and the game uses memory above 2 GB. Whether it prevents the crash is not yet tested in-game.
+Checked up to PlayOnline: the log is written and the game uses memory above 2 GB. It did not prevent the crash.
+
+### Resource pool full
+The crash of 2026-12-24 17:54 was a read at address `0x24` in `FFXiMain.dll` (offset `0x7141B`): the game asked its own resource pool for memory, got nothing, and used the result anyway. That pool is a fixed 192 MB, whatever the 4 GB setting. Shortly after a login with the AshenbubsHD-Prime overlay, about 119 MB was in use. Large HD textures are therefore the likely cause; how full the pool was at the crash itself was not measured.
+
+- To try: take `AshenbubsHD-Prime` out of `<overlays>` in `Windower4/addons/XIPivot/data/settings.xml` with the game closed. Not yet tested.
+- [LimitBreak](https://github.com/KraturLabs/LimitBreak) raises the pool to 320 MB, but works only with Ashita, not Windower.
 
 ## Tests
 

@@ -31,7 +31,8 @@ id_config=$(dirname "$(readlink -f "$0")")/prefix-id
 prefix_id=${LUMORIA_PREFIX_ID:-$(cat "$id_config" 2>/dev/null || echo ffxi)}
 prefix_dir=${FFXI_PREFIX:-/mnt/Games/Lumoria}
 start_wait=${START_WAIT:-120}  # seconds to wait for Windower to appear
-quit_wait=${QUIT_WAIT:-20}    # seconds without a game window's process before it counts as closed
+quit_wait=${QUIT_WAIT:-20}    # seconds without a game process before it counts as closed
+pol_quit_wait=${POL_QUIT_WAIT:-3}  # the same, once PlayOnline (which becomes the game) has run
 app=net.windower.Lumoria
 
 # Steam's overlay libraries don't exist inside the Flatpak sandbox.
@@ -47,7 +48,11 @@ game_running() {
             *.exe) ;;
             *) continue ;;
         esac
-        if grep -qzxF "WINEPREFIX=$prefix_dir/pfx" "/proc/$p/environ" 2>/dev/null; then return 0; fi
+        if grep -qzxF "WINEPREFIX=$prefix_dir/pfx" "/proc/$p/environ" 2>/dev/null; then
+            # Windower closes before PlayOnline opens; after PlayOnline there is no such gap.
+            if [[ ${arg,,} == *pol.exe ]]; then quit_wait=$pol_quit_wait; fi
+            return 0
+        fi
     done
     return 1
 }

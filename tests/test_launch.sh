@@ -29,9 +29,10 @@ echo "$*" >> "$T/steam-log"
 F
 chmod +x "$t/bin/flatpak" "$t/bin/steam"
 SECONDS=0
-T=$t FFXI_PREFIX=$t SteamAppId=42 PATH=$t/bin:$PATH QUIT_WAIT=5 timeout 45 "$root/launch.sh"
+T=$t FFXI_PREFIX=$t SteamAppId=42 PATH=$t/bin:$PATH QUIT_WAIT=20 timeout 45 "$root/launch.sh"
 [[ ! -e $t/too-early ]] || { echo "FAIL: closed while the game was running"; exit 1; }
 grep -qx 'kill 12345' "$t/log" || { echo "FAIL: session was not closed"; exit 1; }
 [[ $(<"$t/steam-log") == $'steam://forceinputappid/42\nsteam://forceinputappid/0' ]] ||
     { echo "FAIL: controller layout was not forced and released"; exit 1; }
+((SECONDS < 22)) || { echo "FAIL: closing took too long (${SECONDS}s)"; exit 1; }
 echo "OK (${SECONDS}s)"

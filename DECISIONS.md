@@ -24,3 +24,4 @@
 - [2026-12-24] Large-address support and log files are on in Lumoria — the game crashed without a trace, and running out of its 2 GB memory space is a suspect.
 - [2026-12-24] The Square Enix password is in the desktop keyring, not in a file — a plain file is readable by backups and every program, and could end up in Git. It is typed on a shortcut, not automatically, because GNOME doesn't tell scripts which window has focus.
 - [2026-12-24] Zone music while riding is a MountMuzzle setting (`zone`), not a change to MountRoulette — MountMuzzle was already loaded and caused the silence, and edits to an add-on's code are lost when it updates.
+- [2026-12-24] `launch.sh` waits 20 seconds without a game process only until PlayOnline has run, then 3 — the gap between Windower and PlayOnline is the only one, and Steam showed the game as running for too long.
