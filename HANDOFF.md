@@ -7,13 +7,13 @@
 - Documented in `README.md` ("Text and icon size") and `TASKS.md`.
 - "Buff icons" meant the game's own icons at the top left: new add-on `Windower4/addons/bigbuffs`. No longer loaded at startup (the owner dislikes it). XivBar has `OffsetY` -150. Backup: `~/.local/state/ffxi-on-linux/bigbuffs-backup-2026-12-24`.
 - After a crash at 16:53: Lumoria log files and large-address support turned on. Backup: `~/.local/state/ffxi-on-linux/lumoria-config-backup-2026-12-24`.
+- Mount macro: Ctrl 6 in the ring set (`/console mr`, MountRoulette add-on), installed in set 2 of both books and checked against the files. Changed: `macros.json`, `tests/test_macros.py`, docs.
 
 ## Current State
 - Everything is pushed to `main`, except `src-ref/`: untracked Lumoria source code for reference, not part of this project.
 - Macro tests pass. One unexplained crash, see `TASKS.md`.
 - Confirmed in-game by the owner: controller, 1920x1080 window, add-ons before their update, closing.
-- Not confirmed in-game yet: the look of the larger Balloon and party list, the updated add-ons, the 2400x1350 window, the macros, the XIVision overlay.
-- The mount macro is installed (Ctrl 6 in set 2 of both books), not tested in-game yet.
+- Not confirmed in-game yet: the look of the larger Balloon and party list, the updated add-ons, the 2400x1350 window, the macros (including Mount), the XIVision overlay.
 - Older backups: `~/.local/state/ffxi-on-linux/` (add-ons, controller registry key) and `settings.xml.bak*` in `Windower4/`.
 
 ## Next Step
