@@ -38,6 +38,9 @@ app=net.windower.Lumoria
 # Steam's overlay libraries don't exist inside the Flatpak sandbox.
 unset LD_PRELOAD LD_LIBRARY_PATH
 
+# Sharper ground and walls at an angle (16x anisotropic filtering). The game inherits this.
+export DXVK_CONFIG=${DXVK_CONFIG-"d3d9.samplerAnisotropy = 16"}
+
 # True while a Windows program that isn't part of Wine itself runs in the prefix.
 game_running() {
     local p arg

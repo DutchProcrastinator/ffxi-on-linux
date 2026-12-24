@@ -26,3 +26,4 @@
 - [2026-12-24] Zone music while riding is a MountMuzzle setting (`zone`), not a change to MountRoulette — MountMuzzle was already loaded and caused the silence, and edits to an add-on's code are lost when it updates.
 - [2026-12-24] `launch.sh` waits 20 seconds without a game process only until PlayOnline has run, then 3 — the gap between Windower and PlayOnline is the only one, and Steam showed the game as running for too long.
 - [2026-12-24] AshenbubsHD-Prime is no longer loaded — the game's fixed resource pool filled up and crashed it, and the owner finds the textures ugly anyway. The files stay on disk.
+- [2026-12-24] Draw distance through Windower's Config plugin at 20 — the existing `config` lines in `init.txt` did nothing, because the plugin was not installed. No HD textures, higher supersampling or MipmapFix: the first filled the resource pool, the second already renders at twice the window size, the third is reported unstable with DXVK.

@@ -12,10 +12,11 @@
 - Three crashes on 2026-12-24 (16:53, 17:54, 19:11). The last two were the game's full 192 MB resource pool: see `README.md`, Crashes. AshenbubsHD-Prime is now off; next test: a long session without it. Settings backup and pool measurements: `~/.local/state/ffxi-on-linux/`.
 - `launch.sh` now closes 3 seconds after the game; not seen with the real game yet.
 - Not confirmed in-game yet: the larger Balloon and party list, the raised XivBar, the updated add-ons, the 2400x1350 window, the macros (including Mount), the zone music while riding (MountMuzzle set to `zone`), the XIVision overlay.
+- Graphics raised on 2026-12-24 while the game ran, so not active until the next launch: see `README.md`, Better graphics. This also changes the crash test without AshenbubsHD-Prime: a new crash can come from either. Backup: `graphics-backup-2026-12-24` in the state folder.
 - Backups: `~/.local/state/ffxi-on-linux/` and `settings.xml.bak*` in `Windower4/`.
 
 ## Next Step
-- The owner runs `./type-password.py --setup` and tests the shortcut (`TASKS.md`, step 10), then steps 1-9.
+- The owner runs `./type-password.py --setup` and tests the shortcut (`TASKS.md`, step 10), then steps 1-9, 11 and 12.
 - If it types in-game or types wrong characters: fix `playonline_state` or `type_events` in `type-password.py`.
 - After another crash: read the newest `logs/run-*.log` in the Lumoria prefix folder.
 - Files: `type-password.py`, `TASKS.md`, `README.md`.

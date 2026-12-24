@@ -15,11 +15,13 @@
 9. Play a long, crowded fight (the owner). If it crashes, compare the address with `README.md` (Crashes) and read the newest `logs/run-*.log` in the Lumoria prefix folder.
 10. Test the password shortcut (the owner): `./type-password.py --setup`, then Ctrl+Alt+P in PlayOnline's password field. Also check in-game that it refuses to type (the check for `FFXiMain.dll` is not tested against the real game).
 11. Check that Chronicle starts minimized (the owner): `//lua reload chronicle`, or at the next login.
+12. Check the graphics settings (the owner): restart the game, `//config ClippingPlane 20` should give no error and distant scenery should show. If the game crashes, first lower ClippingPlane to 5, then set registry value `0018` back to 1 (see `README.md`, Better graphics).
 
 ## Active Bugs / Blockers
 - The game crashed on 2026-12-24 at 17:54 and 19:11, at the same address: its fixed 192 MB resource pool was full (measured, see `README.md`, Crashes). AshenbubsHD-Prime was removed from the overlays after that; whether this stops the crashes is not tested yet. The 16:53 crash (crowded Kirin fight, no log) may be the same.
 
 ## Recently Completed
+- [2026-12-24] Graphics raised: draw distance 20 with the Config plugin, uncompressed textures, smooth animation, better font, 16x anisotropic filtering. Not seen in-game yet.
 - [2026-12-24] AshenbubsHD-Prime taken out of XIPivot's overlay list.
 - [2026-12-24] `launch.sh` closes 3 seconds after the game instead of 20 (tested with stand-ins).
 - [2026-12-24] MountMuzzle set from `silent` to `zone`, so the zone's music plays while riding. Not heard in-game yet.

@@ -133,6 +133,15 @@ Balloon and XivParty store a size and position based on the window they first ra
 - XivBar (HP/MP/TP bar): it sits 60 pixels above the bottom edge, on top of the chat log in a large window. `<OffsetY>-150</OffsetY>` in its `data/settings.xml` puts it above the chat; then `//lua reload xivbar`.
 - The game's own buff icons at the top left only grow with the whole interface (`uiscale`). BigBuffs, a small add-on of my own in `Windower4/addons/bigbuffs` (not in this repository), draws 40-pixel icons with timers over them, with XivParty's images. `//bb size 48`, `//bb pos 140 48` and `//bb timers` change it. It no longer loads at startup: the owner didn't like the look. `//lua load bigbuffs` still loads it.
 
+### Better graphics
+All of this is read at launch. Not yet tested in-game.
+- Draw distance: `config ClippingPlane 20` in `Windower4/scripts/init.txt`. This needs Windower's own Config plugin: add `<plugin>Config</plugin>` to `<autoload>` in `Windower4/settings.xml`, and the launcher should download it at the next start. Without the plugin the line does nothing. The game's own maximum is 1; [a wiki](https://horizonffxi.wiki/Fundamental_Graphical_%26_Interface_Improvements) gives 20 as the maximum and warns that higher values can make the game unstable. Try it live with `//config ClippingPlane 5`. Monsters and players still only appear within 50 yalms: the server doesn't send them further away.
+- The same plugin makes `config FrameRateDivisor 1` (60 fps) work.
+- Registry, in the same key as `padsin000`: `0011` = 2 (smooth environment animation), `0018` = 2 (uncompressed textures), `0036` = 2 (high-quality font). Saving in the config tool can overwrite these.
+- `launch.sh` turns on 16x anisotropic filtering through `DXVK_CONFIG`, for sharper ground and walls at an angle.
+- In the game's own menu (Config, Misc.): shadows on High, weather effects on.
+- Supersampling stays at 2, which already renders at 4800x2700. Windower's MipmapFix plugin is not used: a [forum user](https://www.ffxiah.com/forum/topic/57268/mipmapping-windower) reports instability with it at mipmap level 3 or higher together with DXVK.
+
 ### Chronicle minimized at login
 Set `<collapsed_on_load>true</collapsed_on_load>` in `Windower4/addons/chronicle/data/settings.xml`, then run `//lua reload chronicle`. Chronicle then opens as only its title bar; `//cr compact` or the button in the title bar expands it. To not show it at all until `//cr`, use `//cr autoshow` instead.
 
