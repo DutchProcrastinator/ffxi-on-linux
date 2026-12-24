@@ -32,4 +32,4 @@
 - [2026-12-24] Ring macros put the Rajas Ring back, not the Jubilee Ring — the owner wears it now; Jubilee only helps XP and skill gains.
 - [2026-12-24] The Warp macro puts the ring back too — changing zones does not stop a macro; the owner has used this before. The earlier claim that it does was wrong.
 - [2026-12-24] The Ludusavi entry has Playnite's exact game name and lists add-on settings by file type — the add-on searches by exact name, and XIPivot's data folder holds 28 GB of textures. PlayOnline logins are left out, to keep account data out of the backups.
-- [2026-12-24] The AshenbubsHD-Prime files are deleted (27 GB), at the owner's request — they were no longer loaded. Using them again means downloading the pack again.
+- [2026-12-24] The AshenbubsHD-Prime files are deleted from both Lumoria and the Steam install, at the owner's request — a one-time exception to leaving the Steam install alone; its overlay list was changed to match. Using the pack again means downloading it again.
