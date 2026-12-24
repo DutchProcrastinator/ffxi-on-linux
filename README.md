@@ -142,6 +142,13 @@ All of this is read at launch. Not yet tested in-game.
 - In the game's own menu (Config, Misc.): shadows on High, weather effects on.
 - Supersampling stays at 2, which already renders at 4800x2700. Windower's MipmapFix plugin is not used: a [forum user](https://www.ffxiah.com/forum/topic/57268/mipmapping-windower) reports instability with it at mipmap level 3 or higher together with DXVK.
 
+### Two chat windows side by side
+The game can do this itself. Taken from player guides and wikis ([split](https://na.nasomi.com/forum/viewtopic.php?t=4342), [sizes](https://ffxi.gamerescape.com/wiki/Main_Menu/Config)), partly for private servers. Not yet tested in-game, and menu names may differ slightly.
+- Config > Windows > Shared: set Multi-window to Horizontal, then set the width of Window 1 (left) and Window 2 (right).
+- Config > Log: in Window 1, turn Chat on and For Self, For Others and System off. Do the opposite in Window 2, which then shows battle and system messages.
+- To stop the windows from shrinking when chat is quiet: turn Reactive window sizing off for both windows. If they still shrink, set Minimum lines displayed equal to Maximum lines displayed.
+- If this is too limited, the [RuptChat](https://github.com/erupt321/ruptchat) add-on has a movable second window, but was last updated in June 2022.
+
 ### Chronicle minimized at login
 Set `<collapsed_on_load>true</collapsed_on_load>` in `Windower4/addons/chronicle/data/settings.xml`, then run `//lua reload chronicle`. Chronicle then opens as only its title bar; `//cr compact` or the button in the title bar expands it. To not show it at all until `//cr`, use `//cr autoshow` instead.
 
