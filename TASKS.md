@@ -7,6 +7,7 @@
 1. Test the macros in-game (the owner): Thief is book 1, Warrior book 2, rings are set 2 of both. Check above all the Warp, XP and CP macros.
 2. Check that the XIVision message at launch is gone and the maps show (the owner).
 3. Adjust the Warrior macros to the character's level, weapon and subjob.
+4. Check that the 2400x1350 window fits the screen and nothing is stretched (the owner).
 
 ## Active Bugs / Blockers
 - None.
