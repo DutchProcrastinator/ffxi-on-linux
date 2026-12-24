@@ -83,11 +83,11 @@
   "TRUSTS": {
     "title": "Trusts",
     "ctrl": [
-      ["Party", "/ma \"Valaineral\" <me> <wait 6>", "/ma \"Cherukiki\" <me> <wait 6>", "/ma \"Koru-Moru\" <me> <wait 6>", "/ma \"Joachim\" <me> <wait 6>", "/ma \"Zeid II\" <me>"],
-      ["XPparty", "/ma \"Valaineral\" <me> <wait 6>", "/ma \"Cherukiki\" <me> <wait 6>", "/ma \"Koru-Moru\" <me> <wait 6>", "/ma \"Joachim\" <me> <wait 6>", "/ma \"Kupofried\" <me>"],
-      ["Damage", "/ma \"Valaineral\" <me> <wait 6>", "/ma \"Cherukiki\" <me> <wait 6>", "/ma \"Koru-Moru\" <me> <wait 6>", "/ma \"Zeid II\" <me> <wait 6>", "/ma \"Shantotto II\" <me>"],
-      [""],
-      [""],
+      ["Party", "/ma \"Valaineral\" <me> <wait 6>", "/ma \"Kupipi\" <me> <wait 6>", "/ma \"Koru-Moru\" <me> <wait 6>", "/ma \"Ulmia\" <me> <wait 6>", "/ma \"Shantotto II\" <me>"],
+      ["XPparty", "/ma \"Valaineral\" <me> <wait 6>", "/ma \"Kupipi\" <me> <wait 6>", "/ma \"Koru-Moru\" <me> <wait 6>", "/ma \"Kupofried\" <me> <wait 6>", "/ma \"Shantotto II\" <me>"],
+      ["Damage", "/ma \"Valaineral\" <me> <wait 6>", "/ma \"Kupipi\" <me> <wait 6>", "/ma \"Koru-Moru\" <me> <wait 6>", "/ma \"Zeid II\" <me> <wait 6>", "/ma \"Shantotto II\" <me>"],
+      ["Tough", "/ma \"Valaineral\" <me> <wait 6>", "/ma \"Kupipi\" <me> <wait 6>", "/ma \"Cherukiki\" <me> <wait 6>", "/ma \"Koru-Moru\" <me> <wait 6>", "/ma \"Joachim\" <me>"],
+      ["NoTank", "/ma \"Kupipi\" <me> <wait 6>", "/ma \"Koru-Moru\" <me> <wait 6>", "/ma \"Ulmia\" <me> <wait 6>", "/ma \"Joachim\" <me> <wait 6>", "/ma \"Shantotto II\" <me>"],
       [""],
       [""],
       [""],
@@ -96,15 +96,15 @@
     ],
     "alt": [
       ["Valainr", "/ma \"Valaineral\" <me>"],
-      ["Cheruki", "/ma \"Cherukiki\" <me>"],
+      ["Kupipi", "/ma \"Kupipi\" <me>"],
       ["KoruMor", "/ma \"Koru-Moru\" <me>"],
-      ["Joachim", "/ma \"Joachim\" <me>"],
-      ["Zeid II", "/ma \"Zeid II\" <me>"],
-      ["Shanto2", "/ma \"Shantotto II\" <me>"],
-      ["Kupofrd", "/ma \"Kupofried\" <me>"],
       ["Ulmia", "/ma \"Ulmia\" <me>"],
-      ["Mihli", "/ma \"Mihli Aliapoh\" <me>"],
-      ["Lion II", "/ma \"Lion II\" <me>"]
+      ["Shanto2", "/ma \"Shantotto II\" <me>"],
+      ["Zeid II", "/ma \"Zeid II\" <me>"],
+      ["Joachim", "/ma \"Joachim\" <me>"],
+      ["Cheruki", "/ma \"Cherukiki\" <me>"],
+      ["Naja", "/ma \"Naja Salaheem\" <me>"],
+      ["Kupofrd", "/ma \"Kupofried\" <me>"]
     ]
   }
 }

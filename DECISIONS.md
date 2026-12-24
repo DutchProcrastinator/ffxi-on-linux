@@ -16,3 +16,4 @@
 - [2026-12-24] XIVision stays last in the overlay list — that was the existing order, so Remapster wins where both have a map.
 - [2026-12-24] `launch.sh` restarts itself to get into Proton VPN's split tunnel — Proton only watches the 64-bit exec call and Steam's `reaper` is 32-bit. If it fails, the game still starts, with a notification.
 - [2026-12-24] Trusts are macro set 3 in both books, 5 casts per macro with `<wait 6>` at the end of the line — a separate `/wait` line would not fit in 6 lines. The installer now skips sets that are up to date, so adding a set needs no `--force`.
+- [2026-12-24] Trust parties follow a trust guide the owner supplied — Shantotto II is the standard damage dealer, Kupipi the main healer (Cherukiki runs out of MP in long fights), and Ulmia the standard bard (keeps haste songs up better than Joachim).

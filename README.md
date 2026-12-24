@@ -96,11 +96,13 @@ The trust set summons a party with one button. Each macro waits 6 seconds betwee
 
 | Button | Trusts |
 | --- | --- |
-| Ctrl 1 Party | Valaineral, Cherukiki, Koru-Moru, Joachim, Zeid II |
-| Ctrl 2 XPparty | The same, with Kupofried instead of Zeid II |
-| Ctrl 3 Damage | Valaineral, Cherukiki, Koru-Moru, Zeid II, Shantotto II |
+| Ctrl 1 Party | Valaineral, Kupipi, Koru-Moru, Ulmia, Shantotto II |
+| Ctrl 2 XPparty | The same, with Kupofried instead of Ulmia |
+| Ctrl 3 Damage | The same, with Zeid II instead of Ulmia |
+| Ctrl 4 Tough | Valaineral, Kupipi, Cherukiki, Koru-Moru, Joachim |
+| Ctrl 5 NoTank | Kupipi, Koru-Moru, Ulmia, Joachim, Shantotto II |
 | Ctrl 0 Dismiss | Dismisses all trusts (not with a drawn weapon) |
-| Alt 1-0 | One trust each: Valaineral, Cherukiki, Koru-Moru, Joachim, Zeid II, Shantotto II, Kupofried, Ulmia, Mihli Aliapoh, Lion II |
+| Alt 1-0 | One trust each: Valaineral, Kupipi, Koru-Moru, Ulmia, Shantotto II, Zeid II, Joachim, Cherukiki, Naja Salaheem, Kupofried |
 
 The macro file format is not officially documented. The installer checks its own knowledge of it against the game's files and stops if they differ. It skips sets that are already up to date and doesn't replace other macros unless you pass `--force`, and then keeps a backup.
 
