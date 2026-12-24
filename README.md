@@ -106,6 +106,8 @@ The ring set (Ctrl 1-5) is Warp Ring, Echad Ring (XP), Trizek Ring (CP), Emperor
 
 Ctrl 6 in the ring set is Mount: it calls a random mount you own, and dismounts if you are riding. It needs Windower's MountRoulette add-on. To leave a mount out, type `//mr blacklist add <mount>`. For one fixed mount, use `/mount "Raptor"` in `macros.json` instead. Not yet tested in-game.
 
+The music while riding comes from another Windower add-on, MountMuzzle, which is silent by default. To hear the zone's own music, type `//mm set zone` once; it saves the choice. `//mm set mount` gives the normal mount music. Not yet tested in-game.
+
 The trust set summons a party with one button. Each macro waits 6 seconds between casts, so it takes about half a minute; don't move or start another macro in that time. Not yet tested in-game.
 
 | Button | Trusts |
