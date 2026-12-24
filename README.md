@@ -45,6 +45,8 @@ sed "s|@DIR@|$PWD|" ffxi-lumoria.desktop.in > ~/.local/share/applications/ffxi-l
 
 Then in Steam: Games > Add a Non-Steam Game, and pick FINAL FANTASY XI. For another setup, put your Lumoria prefix ID in a file named `prefix-id` next to `launch.sh` (default: `ffxi`) and change the folder at the top of `launch.sh`. Starting it outside Steam also works, but without Steam Input.
 
+Lumoria shows the game in native Wayland windows, and Steam (at least on GNOME) doesn't see that such a window has focus. The controller then keeps Steam's desktop layout, where a trackpad is a mouse. `launch.sh` therefore forces the game's layout with `steam://forceinputappid/<app ID>` while the game runs, also when another window has focus, and releases it after the game closes. If the script was killed and the layout stays, run `steam steam://forceinputappid/0`.
+
 Lumoria's session manager keeps running after the game closes, so Steam would show FFXI as running forever. `launch.sh` ends it once Windower, PlayOnline and the game have been closed for 20 seconds.
 
 ## Start from Playnite

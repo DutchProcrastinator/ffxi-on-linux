@@ -28,8 +28,16 @@ game_running() {
     return 1
 }
 
+# Lumoria's windows are native Wayland, so Steam doesn't see that the game has focus and keeps
+# the desktop layout. Force the controller layout of this app ID instead (0 = back to automatic).
+force_layout() {
+    if [[ -n ${SteamAppId:-} ]]; then
+        timeout 10 steam "steam://forceinputappid/$1" > /dev/null 2>&1 || true
+    fi
+}
+
 id_file=$(mktemp)
-trap 'rm -f "$id_file"' EXIT
+trap 'rm -f "$id_file"; force_layout 0' EXIT
 flatpak run --instance-id-fd=9 "$app" launch "$prefix_id" "$@" 9> "$id_file" &
 sandbox=$!
 
@@ -38,6 +46,8 @@ for ((i = 0; i < start_wait; i++)); do
     if ! kill -0 "$sandbox" 2>/dev/null; then break; fi
     sleep 1
 done
+
+force_layout "${SteamAppId:-}"
 
 # Windower closes before PlayOnline opens, so a short gap is normal.
 idle=0

@@ -8,6 +8,7 @@
 
 ## Completed (2026-12-24)
 - `install-controller.py`: macro rings on both trackpads (left Ctrl, right Alt), installed in the owner's Steam layout; tests pass.
+- `launch.sh` forces the FFXI controller layout while the game runs, because Steam doesn't see the Wayland window's focus. Tested with stand-ins, not yet with a real launch.
 - Macro file format confirmed against the game's own file.
 
 ## Current State

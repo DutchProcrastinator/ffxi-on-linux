@@ -15,6 +15,7 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-24] Trackpads acted as a mouse in-game: `launch.sh` now forces the FFXI layout (tested with stand-ins).
 - [2026-12-24] `install-controller.py`: macro rings on the trackpads, installed in the owner's Steam layout.
 - [2026-12-24] FFXI updated, gamepad with XInput enabled, macro file format confirmed against a real file.
 - [2026-12-23] Windower profile set to a 1920x1080 window, UI scale 1.
