@@ -5,7 +5,7 @@
 
 ## Immediate Next Steps
 1. Install the macros with the game closed. Book 1 holds the game's default macros; proposed: `./install-macros.py --thf 2 --war 3` (waiting for the owner's choice). Adjust `macros.json` to the characters' level, weapons and subjobs.
-2. Test the Steam Controller in-game: sticks, menus, and the macro rings on both trackpads.
+2. Test the Steam Controller in-game: sticks, menus, whether touching a trackpad shows the macro bar, and whether clicking it fires a macro. The ring is not visible (reported by the owner).
 3. Add FFXI to Playnite (see `README.md`).
 4. Check in-game that the Windower add-ons load.
 5. Check in-game that the 1920x1080 window has the right aspect ratio and readable menus (the owner tests this).

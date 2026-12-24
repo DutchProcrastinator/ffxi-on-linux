@@ -15,7 +15,8 @@
 - `main` pushed to https://github.com/DutchProcrastinator/ffxi-on-linux
 - FFXI is updated, and the gamepad with XInput is enabled in its config.
 - A character folder exists. The macros are not installed yet; book 1 holds the game's default macros.
-- Not tested in-game yet: controller, trackpad rings, macros, add-ons.
+- Steam's ring is not visible in-game (no overlay in the Flatpak sandbox). Touching a pad should show the game's own macro bar instead.
+- Not tested in-game yet: that touch, macros from the pads, sticks, add-ons.
 - Closing: tested with stand-in processes, not yet with the real PlayOnline.
 
 ## Next Step

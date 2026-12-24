@@ -11,9 +11,9 @@ spec.loader.exec_module(ic)
 
 LAYOUT = '"controller_mappings"\n{\n' + "".join(
     ic.vdf("group", [("id", i), ("mode", m), ("name", n), ("inputs", [])], 1)
-    for i, m, n in (("0", "four_buttons", ""), ("1", "dpad", ""), ("20", "radial_menu", "Hotbar Alt"))
+    for i, m, n in (("0", "four_buttons", ""), ("1", "dpad", ""), ("7", "switches", ""), ("20", "radial_menu", "Hotbar Alt"))
 ) + ic.vdf("preset", [("id", "0"), ("name", "Default"), ("group_source_bindings", [
-    ("0", "button_diamond active"), ("1", "left_trackpad active"), ("20", "right_trackpad active")])], 1) + "}\n"
+    ("0", "button_diamond active"), ("7", "switch active"), ("1", "left_trackpad active"), ("20", "right_trackpad active")])], 1) + "}\n"
 
 
 def parse(text):
@@ -45,6 +45,11 @@ class Controller(unittest.TestCase):
             self.assertEqual(group["name"], name)
             keys = [re.findall(r"key_press (\w+)", str(v)) for _, v in group["inputs"]]
             self.assertEqual(keys, [[mod, k] for k in "1234567890"])
+
+    def test_touch_holds_modifier(self):
+        inputs = dict(self.groups["7"]["inputs"])
+        for pad, _, mod in ic.BARS:
+            self.assertEqual(re.findall(r"key_press (\w+)", str(inputs[f"{pad}_touch"])), [mod])
 
     def test_rest_is_kept(self):
         self.assertEqual(self.sources["0"], "button_diamond active")

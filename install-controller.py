@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Put the macro bars on the trackpads in Steam's controller layout for FFXI.
 
-Left pad: Ctrl+1 to Ctrl+0. Right pad: Alt+1 to Alt+0. Everything else in the layout stays.
+Left pad: Ctrl+1 to Ctrl+0. Right pad: Alt+1 to Alt+0. Touching a pad holds its Ctrl or Alt, so
+that the game shows that macro bar. Everything else in the layout stays.
 SPDX-License-Identifier: GPL-3.0-or-later
 """
 import argparse
@@ -24,15 +25,27 @@ def vdf(key, value, depth):
     return f'{tab}"{key}"\n{tab}{{\n' + "".join(vdf(k, v, depth + 1) for k, v in value) + f"{tab}}}\n"
 
 
+def button(name, *bindings):
+    press = [("Full_Press", [("bindings", [("binding", b) for b in bindings])])]
+    return name, [("activators", press), ("disabled_activators", [])]
+
+
 def menu(group_id, name, modifier):
-    inputs = []
-    for i in range(10):
-        key = str((i + 1) % 10)
-        keys = [("binding", f"key_press {k}, {key}, ") for k in (modifier, key)]
-        press = [("Full_Press", [("bindings", keys)])]
-        inputs.append((f"touch_menu_button_{i}", [("activators", press), ("disabled_activators", [])]))
+    inputs = [button(f"touch_menu_button_{i}", *(f"key_press {k}, {(i + 1) % 10}, " for k in (modifier, (i + 1) % 10)))
+              for i in range(10)]
     return vdf("group", [("id", str(group_id)), ("mode", "radial_menu"), ("name", name),
                          ("description", ""), ("inputs", inputs)], 1)
+
+
+def hold_on_touch(text):
+    """Hold Ctrl or Alt while its pad is touched. These inputs live in the 'switches' group."""
+    def add(m):
+        if '"mode"\t\t"switches"' not in m[0]:
+            return m[0]
+        new = "".join(vdf(*button(f"{pad}_touch", f"key_press {mod}, , "), 3)
+                      for pad, _, mod in BARS if f'"{pad}_touch"' not in m[0])
+        return m[0].replace('\t\t"inputs"\n\t\t{\n', '\t\t"inputs"\n\t\t{\n' + new, 1)
+    return GROUP.sub(add, text)
 
 
 def patch(text):
@@ -49,7 +62,7 @@ def patch(text):
             return ""
         return m[0]
 
-    text = GROUP.sub(keep, text)
+    text = hold_on_touch(GROUP.sub(keep, text))
     first = max(int(x) for x in re.findall(r'\n\t\t"id"\t\t"(\d+)"', text)) + 1
     groups = "".join(menu(first + i, name, mod) for i, (_, name, mod) in enumerate(BARS))
 

@@ -7,4 +7,5 @@
 - [2026-12-23] The macro installer checks the game's own files before writing — the format is not officially documented and was not yet compared with a real file.
 - [2026-12-24] `install-controller.py` edits the layout file Steam saved, instead of shipping a full layout — it keeps the owner's other buttons, and layout files hold a Steam ID and home path.
 - [2026-12-24] `launch.sh` forces the controller layout while the game runs — Steam doesn't detect focus of Lumoria's native Wayland windows. Side effect: the layout also applies when another window has focus.
+- [2026-12-24] Touching a trackpad holds Ctrl or Alt, so that the game shows its own macro bar — Steam's ring needs the overlay, which can't load inside the Flatpak sandbox. Running the game with Steam's own Proton, outside Lumoria, might bring the ring back; not tried.
 - [2026-12-23] The Lumoria prefix ID lives in the untracked file `prefix-id`, not in `launch.sh` — personal values stay out of the public repository.

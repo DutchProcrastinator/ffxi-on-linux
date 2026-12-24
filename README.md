@@ -65,7 +65,7 @@ The ID belongs to the Steam shortcut and changes if you add it again. It is `app
 2. In Lumoria, run **FFXI Gamepad Config**, enable the gamepad and XInput, and save. With XInput the game uses a fixed layout, so change buttons in Steam instead.
 3. Close the layout editor and the game, then run `./install-controller.py`. It puts a ring of ten macros on each trackpad: left `Ctrl+1` to `Ctrl+0`, right `Alt+1` to `Alt+0`. The rest of the layout stays, and a backup goes to `~/.local/state/ffxi-on-linux`.
 
-To use a ring: slide to a number and click the pad. Not tested in-game yet.
+To use a ring: slide to a number and click the pad; 1 should be at the top, the rest clockwise. The ring itself stays invisible: Steam draws it with its overlay, which doesn't work in Lumoria's Flatpak sandbox. Instead, touching a pad holds Ctrl or Alt, so that the game shows its own macro bar. The touch part and the macros are not tested in-game yet.
 
 ## Macro bars
 
