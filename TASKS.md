@@ -23,6 +23,7 @@
 - The game crashed on 2026-12-24 at 17:54 and 19:11, at the same address: its fixed 192 MB resource pool was full (measured, see `README.md`, Crashes). AshenbubsHD-Prime was removed from the overlays after that; whether this stops the crashes is not tested yet. The 16:53 crash (crowded Kirin fight, no log) may be the same.
 
 ## Recently Completed
+- [2026-12-24] Items not stacking: fixed by the owner with the game's Inventory Sort setting; written down in `README.md`.
 - [2026-12-24] Thief macro Alt 6 is now Berserk, Aggressor and Warcry (Warrior subjob) instead of Accomplice. Not installed or tested in-game yet.
 - [2026-12-24] Looked up how to split the chat into two windows that don't shrink; steps are in `README.md`. Not tried in-game yet.
 - [2026-12-24] Graphics raised: draw distance 20 with the Config plugin, uncompressed textures, smooth animation, better font, 16x anisotropic filtering. Not seen in-game yet.

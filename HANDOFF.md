@@ -1,6 +1,7 @@
 # HANDOFF.md
 
 ## Completed (2026-12-24, last session)
+- Items not stacking was the game's own Inventory Sort setting, not an add-on: see `README.md`, Items don't stack. No files in the game or Windower were changed.
 - Looked up the game's own settings for two chat windows side by side (chat left, battle and system right) that don't shrink. Steps added to `README.md` and `TASKS.md` (step 13). No game or Windower settings were changed.
 - Earlier the same day: `type-password.py`, Chronicle minimized, AshenbubsHD-Prime off, graphics raised (see `TASKS.md`).
 

@@ -154,6 +154,9 @@ Set `<collapsed_on_load>true</collapsed_on_load>` in `Windower4/addons/chronicle
 
 Not yet tested in-game.
 
+### Items don't stack
+Turn on the game's own setting: Main Menu (second page) > Config > Gameplay > Inventory Sort. This fixed it for the owner on 2026-12-24; it was not caused by an add-on. A [player reports](https://forum.square-enix.com/ffxi/showthread.php?p=377187) that sorting only runs when the number of items in the bag goes up. To stack at once, use Sort > Auto in the Items menu.
+
 ## Crashes
 
 FFXI is a 32-bit program with 2 GB of memory space, and Lumoria keeps no logs by default. Two settings help, both read at launch:
