@@ -8,11 +8,13 @@
 2. Check that the XIVision message at launch is gone and the maps show (the owner).
 3. Adjust the Warrior macros to the character's level, weapon and subjob.
 4. Check that the 2400x1350 window fits the screen and nothing is stretched (the owner).
+5. Install the mount macro (the owner, with the game closed): `./install-macros.py --force`. Then test Ctrl 6 in set 2: it should mount, and dismount on a second press.
 
 ## Active Bugs / Blockers
 - None.
 
 ## Recently Completed
+- [2026-12-24] Mount macro added to the ring set in `macros.json`; not installed yet, the game was running.
 - [2026-12-24] Trust macros added and installed in set 3 of both books.
 - [2026-12-24] FFXI added to Playnite; its Link action now reaches Steam (fixed in `playnite-on-linux`).
 - [2026-12-24] Only FFXI goes through Proton VPN's split tunnel; confirmed with the real game.

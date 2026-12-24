@@ -92,6 +92,8 @@ Macro menus on the trackpads were tried and removed: Steam's on-screen menu does
 
 The ring set (Ctrl 1-5) is Warp Ring, Echad Ring (XP), Trizek Ring (CP), Emperor Band (XP) and a macro that puts the normal rings back. A ring only works some seconds after you equip it (8 for the Warp Ring, 5 for the others), so the macros wait 11 and 7 seconds. Don't start another macro in that time: it cancels the first one. Change the ring names in `macros.json` to your own.
 
+Ctrl 6 in the ring set is Mount: it calls a random mount you own, and dismounts if you are riding. It needs Windower's MountRoulette add-on. To leave a mount out, type `//mr blacklist add <mount>`. For one fixed mount, use `/mount "Raptor"` in `macros.json` instead. Not yet tested in-game.
+
 The trust set summons a party with one button. Each macro waits 6 seconds between casts, so it takes about half a minute; don't move or start another macro in that time. Not yet tested in-game.
 
 | Button | Trusts |

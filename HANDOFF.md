@@ -19,10 +19,12 @@
 
 - Windower profile changed to a 2400x1350 window, still 16:9 (backup: `settings.xml.bak-1920x1080` next to it). Not launched yet.
 
+- Mount macro (Ctrl 6 in the ring set) added to `macros.json`, not installed yet because the game was running.
+
 ## Current State
 - `main` pushed to https://github.com/DutchProcrastinator/ffxi-on-linux
 - Confirmed in-game by the owner: controller, 1920x1080 window, add-ons, closing.
 - Not confirmed in-game yet: the 2400x1350 window, the macros and the XIVision overlay.
 
 ## Next Step
-- The owner tests the macros and XIVision (steps 1-2 in `TASKS.md`).
+- The owner tests the macros and XIVision (steps 1-2 in `TASKS.md`), and installs the mount macro (step 5).
