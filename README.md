@@ -79,6 +79,31 @@ Works with [playnite-on-linux](https://github.com/DutchProcrastinator/playnite-o
 
 The ID belongs to the Steam shortcut and changes if you add it again. It is `appid * 2^32 + 0x02000000`, with `appid` from `userdata/<you>/config/shortcuts.vdf`. Playnite doesn't track playtime for it; Steam does.
 
+### Back up settings with Ludusavi
+
+Ludusavi's own `Final Fantasy XI` entry has no save files. Add a custom game to `~/.config/ludusavi/config.yaml` (or in Ludusavi's Custom games tab), with **exactly the name the game has in Playnite**:
+
+```yaml
+customGames:
+  - name: Final Fantasy XI Online
+    files:
+      - "/mnt/Games/Lumoria/pfx/drive_c/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI/USER"
+      - "/mnt/Games/Lumoria/pfx/drive_c/Windower4/settings.xml"
+      - "/mnt/Games/Lumoria/pfx/drive_c/Windower4/scripts"
+      - "/mnt/Games/Lumoria/pfx/drive_c/Windower4/plugins/settings"
+      - "/mnt/Games/Lumoria/pfx/drive_c/Windower4/addons/*/data/*.xml"
+      - "/mnt/Games/Lumoria/pfx/drive_c/Windower4/addons/*/data/*.lua"
+      - "/mnt/Games/Lumoria/pfx/drive_c/Windower4/addons/chronicle/data"
+      - "/mnt/Games/Lumoria/pfx/drive_c/Windower4/addons/GearSwap/data"
+      - "/mnt/Games/Lumoria/pfx/drive_c/Windower4/addons/organizer/data"
+    registry: []
+```
+
+- This covers macros, character settings, and Windower and add-on settings (about 300 KB). Don't add all of `addons/*/data`: XIPivot's textures are there (28 GB here).
+- Not included: saved PlayOnline logins, and graphics and gamepad settings (those are in the prefix's registry).
+- Playnite thinks the game stops right after launch, so its backup runs at the **start** of a session and holds the files from the session before. For a backup right after playing, run `ludusavi backup --force "Final Fantasy XI Online"`.
+- Close the game before restoring.
+
 ## Steam Controller
 
 1. In Steam, open the game's controller layout and pick a **Gamepad** template.

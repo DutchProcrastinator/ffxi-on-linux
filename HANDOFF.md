@@ -2,6 +2,7 @@
 
 ## Completed (2026-12-24, last session)
 - The Warp macro now also puts the Rajas Ring back, 25 seconds after using the Warp Ring. Changing zones does not stop a macro; the README wrongly said it does. Installed in set 2 of both books, with backups.
+- Ludusavi has a custom entry for the game, so Playnite's backup works. It runs at launch, not after playing (`README.md`, Back up settings with Ludusavi).
 - Files: `macros.json`, `README.md`, `TASKS.md`, `DECISIONS.md`.
 
 ## Current State
