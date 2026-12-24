@@ -3,6 +3,7 @@
 ## Completed (2026-12-24, last session)
 - `type-password.py`: types the Square Enix password from the desktop keyring on Ctrl+Alt+P, through a `/dev/uinput` virtual keyboard. `--setup` stores the password and adds the GNOME shortcut.
 - Added `tests/test_type_password.py`; updated `README.md`, `AGENTS.md`, `TASKS.md` and `DECISIONS.md`.
+- Chronicle set to start minimized (`collapsed_on_load` in its `data/settings.xml`); not seen in-game yet (`TASKS.md`, step 11).
 
 ## Current State
 - Everything is pushed to `main`, except `src-ref/`: untracked Lumoria source code for reference, not part of this project.

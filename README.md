@@ -131,6 +131,9 @@ Balloon and XivParty store a size and position based on the window they first ra
 - XivBar (HP/MP/TP bar): it sits 60 pixels above the bottom edge, on top of the chat log in a large window. `<OffsetY>-150</OffsetY>` in its `data/settings.xml` puts it above the chat; then `//lua reload xivbar`.
 - The game's own buff icons at the top left only grow with the whole interface (`uiscale`). BigBuffs, a small add-on of my own in `Windower4/addons/bigbuffs` (not in this repository), draws 40-pixel icons with timers over them, with XivParty's images. `//bb size 48`, `//bb pos 140 48` and `//bb timers` change it. It no longer loads at startup: the owner didn't like the look. `//lua load bigbuffs` still loads it.
 
+### Chronicle minimized at login
+Set `<collapsed_on_load>true</collapsed_on_load>` in `Windower4/addons/chronicle/data/settings.xml`, then run `//lua reload chronicle`. Chronicle then opens as only its title bar; `//cr compact` or the button in the title bar expands it. To not show it at all until `//cr`, use `//cr autoshow` instead.
+
 Not yet tested in-game.
 
 ## Crashes

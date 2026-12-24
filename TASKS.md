@@ -14,11 +14,13 @@
 8. Check the raised XivBar (the owner): it should sit just above the chat.
 9. Play a long, crowded fight (the owner). After a crash, read the newest `logs/run-*.log` in the Lumoria prefix folder.
 10. Test the password shortcut (the owner): `./type-password.py --setup`, then Ctrl+Alt+P in PlayOnline's password field. Also check in-game that it refuses to type (the check for `FFXiMain.dll` is not tested against the real game).
+11. Check that Chronicle starts minimized (the owner): `//lua reload chronicle`, or at the next login.
 
 ## Active Bugs / Blockers
 - The game stopped suddenly on 2026-12-24 at 16:53 in a crowded Kirin fight, after 38 minutes. Cause unknown: logging was off. Suspects: the 2 GB memory limit, or BigBuffs. Neither is proven.
 
 ## Recently Completed
+- [2026-12-24] Chronicle set to start minimized through its own `collapsed_on_load` setting (not seen in-game yet).
 - [2026-12-24] `type-password.py` types the Square Enix password from the keyring (tested with stand-ins, not in PlayOnline).
 - [2026-12-24] Lumoria log files and large-address support turned on, checked up to PlayOnline; BigBuffs taken out of `scripts/init.txt`.
 - [2026-12-24] XivBar raised 150 pixels; BigBuffs add-on written for larger buff icons (tested with a stand-in Windower, not in-game).
