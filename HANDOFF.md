@@ -1,13 +1,15 @@
 # HANDOFF.md
 
 ## Completed (2026-12-24, last session)
-- Ludusavi has a custom entry `Final Fantasy XI Online` in `~/.config/ludusavi/config.yaml` (outside this repo; old config next to it as `config.yaml.bak-ffxi`), so Playnite's backup works. Tested with a real backup through Playnite's Ludusavi bridge: all 85 files match. Restoring was only previewed.
-- Files: `README.md` (Back up settings with Ludusavi), `TASKS.md`, `DECISIONS.md`. No code changed, no tests run.
+- The unused AshenbubsHD-Prime textures are deleted from Lumoria's Windower and, at the owner's request, from the Steam install. This freed about 11 GB.
+- The Steam install's XIPivot overlay list no longer names the pack; the old file is next to it as `settings.xml.bak-ashenbubs`.
+- Files: `README.md`, `TASKS.md`, `DECISIONS.md`. No code changed, no tests run.
 
 ## Current State
 - Everything is pushed to `main`, except `src-ref/`: untracked Lumoria source code for reference, not part of this project.
 - Playnite's backup runs at launch, not after playing, so it holds the previous session's files. Ludusavi keeps one backup per game.
-- The macro tests passed in the session before; no code has changed since.
+- The macro tests passed in an earlier session on 2026-12-24; no code has changed since.
+- The Steam install was not started after the change. Its overlay list also names `XIVision`, which has no folder there, so it may show an error at launch (already so before).
 - The installed macros match `macros.json`.
 - No known open bugs. The crashes of 2026-12-24 are solved (`README.md`, Crashes). Graphics were raised after that, so a new crash can come from those settings: see `README.md`, Better graphics.
 - Not confirmed in-game yet (steps in `TASKS.md`):
@@ -16,6 +18,7 @@
   - the larger Balloon and party list, the raised XivBar, the updated add-ons, zone music while riding, two chat windows
   - `launch.sh` cleanup when Lumoria's main process ended first (only tested with stand-ins)
   - `type-password.py`: typing in PlayOnline, and refusing to type in-game. No `--setup` run by the owner is known.
+- Ludusavi restore was only previewed. Its old config is `~/.config/ludusavi/config.yaml.bak-ffxi`.
 - Backups: `~/.local/state/ffxi-on-linux/` (settings, graphics, pool measurements), `settings.xml.bak*` in `Windower4/`, and `.bak` files next to the macro files.
 
 ## Next Step
