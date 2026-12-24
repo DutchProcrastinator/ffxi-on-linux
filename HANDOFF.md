@@ -12,10 +12,10 @@
 - Macro tests pass. No known bugs.
 - Confirmed in-game by the owner: controller, 1920x1080 window, add-ons before their update, closing.
 - Not confirmed in-game yet: the look of the larger Balloon and party list, the updated add-ons, the 2400x1350 window, the macros, the XIVision overlay.
-- The mount macro is in `macros.json` but not installed: that needs the game closed.
+- The mount macro is installed (Ctrl 6 in set 2 of both books), not tested in-game yet.
 - Older backups: `~/.local/state/ffxi-on-linux/` (add-ons, controller registry key) and `settings.xml.bak*` in `Windower4/`.
 
 ## Next Step
-- The owner goes through steps 1-8 in `TASKS.md`; start with the sizes (step 7) and the mount macro (step 5, `./install-macros.py --force` with the game closed).
+- The owner goes through steps 1-8 in `TASKS.md`; start with the sizes (step 7) and the mount macro (step 5).
 - BigBuffs and the raised XivBar are not seen in-game yet (step 8). If the size or position is off: `//bb size`, `//bb pos`, and `OffsetY` for XivBar.
 - Files: `TASKS.md`, `macros.json`, `install-macros.py`.
