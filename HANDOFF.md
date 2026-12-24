@@ -21,10 +21,12 @@
 
 - Mount macro (Ctrl 6 in the ring set) added to `macros.json`, not installed yet because the game was running.
 
+- Add-ons updated: Chronicle 2.3.5, XIPivot 0.4.7, XivParty (source of 2026-09-12), XiView widescreen (2026-11-10). FuckOff replaced by SpamBlock 1.6.0, with the owner's block list moved over. Files verified, not started in-game yet. Backup: `~/.local/state/ffxi-on-linux/addons-backup-2026-12-24`.
+
 ## Current State
 - `main` pushed to https://github.com/DutchProcrastinator/ffxi-on-linux
 - Confirmed in-game by the owner: controller, 1920x1080 window, add-ons, closing.
-- Not confirmed in-game yet: the 2400x1350 window, the macros and the XIVision overlay.
+- Not confirmed in-game yet: the updated add-ons, the 2400x1350 window, the macros and the XIVision overlay.
 
 ## Next Step
 - The owner tests the macros and XIVision (steps 1-2 in `TASKS.md`), and installs the mount macro (step 5).
