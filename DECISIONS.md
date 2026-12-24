@@ -20,3 +20,5 @@
 - [2026-12-24] The mount macro uses the MountRoulette add-on, which was already loaded — one button mounts and dismounts, and no mount name has to be known. It sits in the ring set because the job bars are full.
 - [2026-12-24] SpamBlock instead of FuckOff — it is maintained and updates its own filters. Its custom words are plain text, so the old two-part patterns (such as `Aeonic.*Clear Mind`) were not moved over; editing its Lua file instead would be undone by its auto-update.
 - [2026-12-24] Larger buff icons come from an own add-on, BigBuffs, not from `uiscale` — `uiscale` enlarges the whole interface. It draws over the game's icons, which stay underneath. It lives only in the Windower folder, because add-ons are not committed here.
+- [2026-12-24] BigBuffs no longer loads at startup — the owner finds it ugly. The add-on's files stay in the Windower folder.
+- [2026-12-24] Large-address support and log files are on in Lumoria — the game crashed without a trace, and running out of its 2 GB memory space is a suspect.

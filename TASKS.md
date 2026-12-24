@@ -11,12 +11,14 @@
 5. Test the mount macro (the owner): Ctrl 6 in set 2 should mount, and dismount on a second press.
 6. Check the updated add-ons (the owner): no errors at launch, the XIPivot overlays still show, `//sbl list` shows the block list, and `//cr` opens Chronicle.
 7. Check the larger Balloon text and XivParty buff icons (the owner): `//lua reload balloon` and `//lua reload xivparty`, or restart the game. Balloon should sit at the bottom center.
-8. Check BigBuffs and the raised XivBar (the owner): `//lua load bigbuffs` and `//lua reload xivbar`, or restart the game. The large icons should cover the game's small ones at the top left; the bar should sit just above the chat.
+8. Check the raised XivBar (the owner): it should sit just above the chat.
+9. Play a long, crowded fight (the owner). After a crash, read the newest `logs/run-*.log` in the Lumoria prefix folder.
 
 ## Active Bugs / Blockers
-- None.
+- The game stopped suddenly on 2026-12-24 at 16:53 in a crowded Kirin fight, after 38 minutes. Cause unknown: logging was off. Suspects: the 2 GB memory limit, or BigBuffs. Neither is proven.
 
 ## Recently Completed
+- [2026-12-24] Lumoria log files and large-address support turned on, checked up to PlayOnline; BigBuffs taken out of `scripts/init.txt`.
 - [2026-12-24] XivBar raised 150 pixels; BigBuffs add-on written for larger buff icons (tested with a stand-in Windower, not in-game).
 - [2026-12-24] Balloon scaled to 1.7 and moved to the bottom center; XivParty set to scale itself to the window (0.47 becomes 0.94). Not seen in-game yet.
 - [2026-12-24] Chronicle, XIPivot, XivParty and XiView updated; FuckOff replaced by SpamBlock. Remapster, XIVision, Balloon and Windower's own add-ons were already current.
