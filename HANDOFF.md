@@ -8,6 +8,7 @@
 - "Buff icons" meant the game's own icons at the top left: new add-on `Windower4/addons/bigbuffs`. No longer loaded at startup (the owner dislikes it). XivBar has `OffsetY` -150. Backup: `~/.local/state/ffxi-on-linux/bigbuffs-backup-2026-12-24`.
 - After a crash at 16:53: Lumoria log files and large-address support turned on. Backup: `~/.local/state/ffxi-on-linux/lumoria-config-backup-2026-12-24`.
 - Mount macro: Ctrl 6 in the ring set (`/console mr`, MountRoulette add-on), installed in set 2 of both books and checked against the files. Changed: `macros.json`, `tests/test_macros.py`, docs.
+- `type-password.py`: types the Square Enix password from the keyring on Ctrl+Alt+P. The owner still has to run `--setup` and test it (`TASKS.md`, step 10).
 
 ## Current State
 - Everything is pushed to `main`, except `src-ref/`: untracked Lumoria source code for reference, not part of this project.

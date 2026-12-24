@@ -22,3 +22,4 @@
 - [2026-12-24] Larger buff icons come from an own add-on, BigBuffs, not from `uiscale` — `uiscale` enlarges the whole interface. It draws over the game's icons, which stay underneath. It lives only in the Windower folder, because add-ons are not committed here.
 - [2026-12-24] BigBuffs no longer loads at startup — the owner finds it ugly. The add-on's files stay in the Windower folder.
 - [2026-12-24] Large-address support and log files are on in Lumoria — the game crashed without a trace, and running out of its 2 GB memory space is a suspect.
+- [2026-12-24] The Square Enix password is in the desktop keyring, not in a file — a plain file is readable by backups and every program, and could end up in Git. It is typed on a shortcut, not automatically, because GNOME doesn't tell scripts which window has focus.

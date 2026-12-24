@@ -24,6 +24,18 @@ My working setup for Final Fantasy XI (EU) on Linux: [Lumoria](https://flathub.o
 
 After copying the login data from the Steam install, the Connect screen rejected the Square Enix password and one-time password. **Fix: enter the PlayOnline password again** for the member. That is a different password from the Square Enix account one.
 
+### Fill in the Square Enix password
+
+`type-password.py` types the password from the desktop keyring, so only the one-time password is left. **Not yet tested in PlayOnline itself.**
+
+1. Run `./type-password.py --setup` once in a terminal. It asks for the password, stores it in the keyring and adds a GNOME shortcut.
+2. In PlayOnline, click the password field, press Ctrl+Alt+P and let go within a second. Then enter the one-time password.
+
+- It types into whichever window has focus, because GNOME doesn't tell scripts which one that is. It never presses Enter, and does nothing when PlayOnline isn't running or when it sees that the game itself is loaded.
+- It needs a US keyboard layout, `secret-tool`, and write access to `/dev/uinput`. A virtual keyboard is used because `xdotool` can't type into native Wayland windows.
+- Any program that runs as you can read the password while the keyring is unlocked. The one-time password still protects the account.
+- To remove the password: `secret-tool clear service ffxi-on-linux account square-enix`. The shortcut is under Settings, Keyboard, Custom Shortcuts.
+
 ## Window size
 
 Windower overrides the game's own display settings at every start, so set the size in Windower: in its profile, or in `Windower4/settings.xml` while Windower is closed. For a 1920x1080 picture, as in my old Windows setup, put this inside `<profile>`:
