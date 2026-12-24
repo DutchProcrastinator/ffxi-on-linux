@@ -149,6 +149,10 @@ python3 -B tests/test_macros.py
 ```
 
 ```bash
+python3 -B tests/test_type_password.py
+```
+
+```bash
 tests/test_launch.sh
 ```
 
