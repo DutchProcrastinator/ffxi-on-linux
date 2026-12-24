@@ -61,11 +61,10 @@ The ID belongs to the Steam shortcut and changes if you add it again. It is `app
 
 ## Steam Controller
 
-1. In Steam, open the game's controller layout, pick a **Gamepad** template and change any setting, so that Steam saves a layout file.
+1. In Steam, open the game's controller layout and pick a **Gamepad** template.
 2. In Lumoria, run **FFXI Gamepad Config**, enable the gamepad and XInput, and save. With XInput the game uses a fixed layout, so change buttons in Steam instead.
-3. Close the layout editor and the game, then run `./install-controller.py`. It puts a ring of ten macros on each trackpad: left `Ctrl+1` to `Ctrl+0`, right `Alt+1` to `Alt+0`. The rest of the layout stays, and a backup goes to `~/.local/state/ffxi-on-linux`.
 
-To use a ring: slide to a number and click the pad; 1 should be at the top, the rest clockwise. The ring itself stays invisible: Steam draws it with its overlay, which doesn't work in Lumoria's Flatpak sandbox. Instead, touching a pad holds Ctrl or Alt, so that the game shows its own macro bar. The touch part and the macros are not tested in-game yet.
+Macro menus on the trackpads were tried and removed: Steam's on-screen menu doesn't appear in the game, and the macros didn't work from the pads.
 
 ## Macro bars
 
@@ -81,10 +80,6 @@ The macro file format is not officially documented. The installer checks its own
 
 ```bash
 python3 -B tests/test_macros.py
-```
-
-```bash
-python3 -B tests/test_controller.py
 ```
 
 ```bash

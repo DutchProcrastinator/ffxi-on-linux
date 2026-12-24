@@ -5,7 +5,7 @@
 
 ## Immediate Next Steps
 1. Install the macros with the game closed. Book 1 holds the game's default macros; proposed: `./install-macros.py --thf 2 --war 3` (waiting for the owner's choice). Adjust `macros.json` to the characters' level, weapons and subjobs.
-2. Test the Steam Controller in-game: sticks, menus, whether touching a trackpad shows the macro bar, and whether clicking it fires a macro. The ring is not visible (reported by the owner).
+2. Test the Steam Controller in-game: sticks, buttons and menus.
 3. Add FFXI to Playnite (see `README.md`).
 4. Check in-game that the Windower add-ons load.
 5. Check in-game that the 1920x1080 window has the right aspect ratio and readable menus (the owner tests this).
@@ -15,8 +15,8 @@
 - None known.
 
 ## Recently Completed
-- [2026-12-24] Trackpads acted as a mouse in-game: `launch.sh` now forces the FFXI layout (tested with stand-ins).
-- [2026-12-24] `install-controller.py`: macro rings on the trackpads, installed in the owner's Steam layout.
+- [2026-12-24] `launch.sh` forces the FFXI controller layout (tested with stand-ins).
+- [2026-12-24] Macro menus on the trackpads tried, didn't work, removed; the owner's own Steam layout is restored.
 - [2026-12-24] FFXI updated, gamepad with XInput enabled, macro file format confirmed against a real file.
 - [2026-12-23] Windower profile set to a 1920x1080 window, UI scale 1.
 - [2026-12-23] Launch through Steam and Playnite's Steam bridge works up to PlayOnline; the prefix opens Steam's virtual pad.
