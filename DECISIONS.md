@@ -9,3 +9,8 @@
 - [2026-12-24] No macro menus on the trackpads — tried and removed at the owner's request: Steam's menu doesn't appear in the game, and the setup didn't work in-game. Don't try again unless the owner asks.
 - [2026-12-24] The game's button mapping is set in the registry — the config had every action unassigned.
 - [2026-12-23] The Lumoria prefix ID lives in the untracked file `prefix-id`, not in `launch.sh` — personal values stay out of the public repository.
+
+- [2026-12-24] Rings are a separate macro set (set 2) in both books — the job bars stay free for abilities.
+- [2026-12-24] The game's default macros in book 1 are replaced, at the owner's request — a backup is next to the file.
+- [2026-12-24] The installer ignores header bytes 4-7 — the game leaves junk there in empty sets; the checksum still guards the format.
+- [2026-12-24] XIVision stays last in the overlay list — that was the existing order, so Remapster wins where both have a map.

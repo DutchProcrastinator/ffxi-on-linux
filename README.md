@@ -2,15 +2,15 @@
 
 My working setup for Final Fantasy XI (EU) on Linux: [Lumoria](https://flathub.org/apps/net.windower.Lumoria) with Windower 4, started from Steam or Playnite, with a Steam Controller and macro bars for Thief and Warrior. Unofficial, not connected to Square Enix or Windower.
 
-## Status (2026-12-23)
+## Status (2026-12-24)
 
 | Part | State |
 | --- | --- |
 | PlayOnline login | Works |
-| Windower and add-ons | Windower sees all 15 add-ons; not tested in-game |
+| Windower and add-ons | Load in-game |
 | Start through Steam and Playnite's Steam bridge | Works, up to PlayOnline |
-| Steam Controller | Steam's virtual Xbox 360 pad is opened by the game's Wine prefix; not tested in-game |
-| Macro bars | Ready; the format matches the game's own file; not installed or tested in-game |
+| Steam Controller | Works in-game |
+| Macro bars | Installed; not tested in-game |
 | FFXI update | Done |
 
 ## Setup
@@ -35,7 +35,7 @@ Windower overrides the game's own display settings at every start, so set the si
 <uiscale>1</uiscale>
 ```
 
-Without these lines Windower uses a borderless window at the full display size. `windowmode` can also be `BorderlessWindow` or `Fullscreen`. Width and height are the picture without the window frame (12 pixels wide and 38 high in Wine). Resizing the window by hand or by tiling stretches the picture, so change the numbers here instead. A UI scale of 1 is the native menu size, as in my old Windows setup; 2 makes the menus twice as large. Windowed mode works in-game; the 1920x1080 size is not tested yet.
+Without these lines Windower uses a borderless window at the full display size. `windowmode` can also be `BorderlessWindow` or `Fullscreen`. Width and height are the picture without the window frame (12 pixels wide and 38 high in Wine). Resizing the window by hand or by tiling stretches the picture, so change the numbers here instead. A UI scale of 1 is the native menu size, as in my old Windows setup; 2 makes the menus twice as large. Tested in-game at 1920x1080.
 
 ## Start from Steam
 
@@ -64,7 +64,7 @@ The ID belongs to the Steam shortcut and changes if you add it again. It is `app
 1. In Steam, open the game's controller layout and pick a **Gamepad** template.
 2. In Lumoria, run **FFXI Gamepad Config**, enable the gamepad and XInput, and save. Check that the buttons are assigned: the tool can save every action as `-1` (none), and then the game receives the pad but should ignore it.
 
-   The mapping is `padsin000` in `HKLM\Software\Wow6432Node\PlayOnlineEU\SquareEnix\FinalFantasyXI` ([meaning of the numbers](https://docs.ashitaxi.com/usage/configurations/)). An XInput mapping, not yet confirmed in-game:
+   The mapping is `padsin000` in `HKLM\Software\Wow6432Node\PlayOnlineEU\SquareEnix\FinalFantasyXI` ([meaning of the numbers](https://docs.ashitaxi.com/usage/configurations/)). An XInput mapping that works in-game:
 
    ```
    8,9,13,12,10,0,1,3,2,15,-1,-1,14,-33,-33,32,32,-36,-36,35,35,6,7,5,4,11,-1,-1,-1,-1,-1,-1
@@ -76,13 +76,19 @@ Macro menus on the trackpads were tried and removed: Steam's on-screen menu does
 
 ## Macro bars
 
-`macros.json` holds one Ctrl bar and one Alt bar for each job. Edit it freely: names up to 8 characters, up to 6 lines of 60.
+`macros.json` holds one Ctrl bar and one Alt bar for each job, plus a set with rings. Edit it freely: names up to 8 characters, up to 6 lines of 60.
 
 1. In the game, save any macro in **book 20** (the installer needs one real file to check the format), then log out and close the game.
-2. Run `./install-macros.py`. Thief goes to book 1, Warrior to book 2, set 1. Use `--thf` and `--war` for other books.
+2. Run `./install-macros.py`. Thief goes to book 1, Warrior to book 2, both in set 1. The rings go to set 2 of both books. Use `--thf` and `--war` for other books.
 3. In the game: `/macro book 1` for Thief, `/macro book 2` for Warrior.
 
+The ring set (Ctrl 1-5) is Warp Ring, Echad Ring (XP), Trizek Ring (CP), Emperor Band (XP) and a macro that puts the normal rings back. A ring only works some seconds after you equip it (8 for the Warp Ring, 5 for the others), so the macros wait 11 and 7 seconds. Don't start another macro in that time: it cancels the first one. Change the ring names in `macros.json` to your own.
+
 The macro file format is not officially documented. The installer checks its own knowledge of it against the game's files and stops if they differ. It doesn't replace macros unless you pass `--force`, and then keeps a backup.
+
+## Map overlays
+
+XIPivot (`Windower4/addons/XIPivot`) loads `remapster,AshenbubsHD-Prime,XiView,XIVision`. If an overlay in that list has no folder in `data/DATs`, it shows an error at launch. [XIVision](https://github.com/Mr-Sithel/XIVision) is a pack of labeled maps: put its `ROM*` folders in `data/DATs/XIVision`. The first overlay with a file wins, so Remapster's maps win where both have one (360 of XIVision's 699 files). Put XIVision first in `data/settings.xml` to prefer its maps. Not yet tested in-game.
 
 ## Tests
 

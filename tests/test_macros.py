@@ -36,10 +36,27 @@ class Macros(unittest.TestCase):
         for cmd, res in (("ja", "job_abilities"), ("ws", "weapon_skills")):
             known = (RES / f"{res}.lua").read_text(encoding="utf-8")
             for job in JOBS.values():
-                for _, line in job["ctrl"] + job["alt"]:
-                    m = re.match(rf'/{cmd} "(.+)"', line)
-                    if m:
-                        self.assertIn(f'en="{m[1]}"', known)
+                for _, *lines in job["ctrl"] + job["alt"]:
+                    for line in lines:
+                        m = re.match(rf'/{cmd} "(.+)"', line)
+                        if m:
+                            self.assertIn(f'en="{m[1]}"', known)
+
+    @unittest.skipUnless(RES.is_dir(), "Windower is not installed")
+    def test_rings(self):
+        """Every enchanted ring waits longer than its equip delay before it is used."""
+        items = (RES / "items.lua").read_text(encoding="utf-8")
+        used = 0
+        for _, *lines in JOBS["RINGS"]["ctrl"] + JOBS["RINGS"]["alt"]:
+            for i, line in enumerate(lines):
+                if m := re.match(r'/equip ring[12] "(.+)"', line):
+                    self.assertIn(f'en="{m[1]}"', items)
+                if m := re.match(r'/item "(.+)" <me>', line):
+                    delay = re.search(rf'en="{re.escape(m[1])}".*?cast_delay=(\d+)', items)
+                    self.assertEqual(lines[i - 2], f'/equip ring2 "{m[1]}"')
+                    self.assertGreater(int(lines[i - 1].split()[1]), int(delay[1]))
+                    used += 1
+        self.assertEqual(used, 4)
 
     def test_install(self):
         with tempfile.TemporaryDirectory() as t:
@@ -48,8 +65,11 @@ class Macros(unittest.TestCase):
             blank = bytes(im.SIZE - im.HEADER)
             blank = b"\x01" + bytes(7) + im.hashlib.md5(blank).digest() + blank
             (t / "mcr.dat").write_bytes(blank)
+            (t / "mcr1.dat").write_bytes(blank[:4] + bytes.fromhex("080015c0") + blank[8:])  # seen in a real file
             self.assertEqual(install(t).returncode, 0)
             self.assertEqual((t / "mcr10.dat").read_bytes(), im.build(JOBS["WAR"]))
+            for name in ("mcr1.dat", "mcr11.dat"):
+                self.assertEqual((t / name).read_bytes(), im.build(JOBS["RINGS"]))
             self.assertNotEqual(install(t).returncode, 0)  # in use
             self.assertEqual(install(t, "--force").returncode, 0)
             self.assertTrue(list(t.glob("*.bak")))

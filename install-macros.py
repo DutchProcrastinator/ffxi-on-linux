@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 PREFIX = Path(os.environ.get("FFXI_PREFIX", "/mnt/Games/Lumoria"))
 USER = PREFIX / "pfx/drive_c/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI/USER"
 
-# File: 4-byte version, 4 zero bytes, MD5 of the rest, then 20 macros (Ctrl 1-0, Alt 1-0).
+# File: 4-byte version, 4 unused bytes (the game leaves junk there in empty sets), MD5 of the rest, then 20 macros (Ctrl 1-0, Alt 1-0).
 # Macro: 4 zero bytes, 6 lines of 61 bytes, 9-byte name, 1 zero byte.
 HEADER, MACRO, LINE, NAME = 24, 380, 61, 9
 SIZE = HEADER + 20 * MACRO
@@ -45,7 +45,7 @@ def build(job):
 
 
 def valid(data):
-    return (len(data) == SIZE and data[:8] == b"\x01" + bytes(7)
+    return (len(data) == SIZE and data[:4] == b"\x01" + bytes(3)
             and data[8:HEADER] == hashlib.md5(data[HEADER:]).digest())
 
 
@@ -94,18 +94,19 @@ def main():
     if args.thf == args.war or not all(1 <= b <= 20 for b in (args.thf, args.war)):
         sys.exit("Use two different books from 1 to 20.")
     jobs = json.loads((HERE / "macros.json").read_text())
-    todo = [(folder / file_name(b, 1), j, b) for j, b in (("THF", args.thf), ("WAR", args.war))]
-    used = [f"book {b} ({f.name})" for f, _, b in todo if f.exists() and not empty(f.read_bytes())]
+    todo = [(folder / file_name(b, page), j, b, page) for job, b in (("THF", args.thf), ("WAR", args.war))
+            for page, j in ((1, job), (2, "RINGS"))]
+    used = [f"book {b} set {page} ({f.name})" for f, _, b, page in todo if f.exists() and not empty(f.read_bytes())]
     if used and not args.force:
         sys.exit("Already in use, nothing was changed: " + ", ".join(used)
                  + "\nPick other books with --thf and --war, or use --force.")
-    data = {f: build(jobs[j]) for f, j, _ in todo}
+    data = {f: build(jobs[j]) for f, j, _, _ in todo}
     stamp = time.strftime("%Y%m%d-%H%M%S")
-    for f, j, b in todo:
+    for f, j, b, page in todo:
         if f.exists():
             f.with_name(f"{f.name}.{stamp}.bak").write_bytes(f.read_bytes())
         f.write_bytes(data[f])
-        print(f"{jobs[j]['title']}: book {b}, set 1 ({f.name})")
+        print(f"{jobs[j]['title']}: book {b}, set {page} ({f.name})")
 
 
 if __name__ == "__main__":
