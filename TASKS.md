@@ -7,12 +7,12 @@
 1. Test the macros in-game (the owner): Thief is book 1, Warrior book 2, rings are set 2 of both. Check above all the Warp, XP and CP macros.
 2. Check that the XIVision message at launch is gone and the maps show (the owner).
 3. Adjust the Warrior macros to the character's level, weapon and subjob.
-4. Add FFXI to Playnite (see `README.md`).
 
 ## Active Bugs / Blockers
 - None.
 
 ## Recently Completed
+- [2026-12-24] FFXI added to Playnite; its Link action now reaches Steam (fixed in `playnite-on-linux`).
 - [2026-12-24] Only FFXI goes through Proton VPN's split tunnel; confirmed with the real game.
 - [2026-12-24] Macros installed; Thief set adjusted to level 99 with daggers, ring set added.
 - [2026-12-24] XIVision overlay installed.

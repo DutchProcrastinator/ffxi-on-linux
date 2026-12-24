@@ -59,7 +59,7 @@ To check a running game, `ss -tnp | grep pol.exe` should show the VPN address (`
 
 ## Start from Playnite
 
-Works with [playnite-on-linux](https://github.com/DutchProcrastinator/playnite-on-linux), which passes `steam://` links to native Steam.
+Works with [playnite-on-linux](https://github.com/DutchProcrastinator/playnite-on-linux), which passes `steam://` links to native Steam. If Play does nothing, update that project and run `./playnite-on-linux.sh fix`: versions before 2026-12-24 didn't register `steam://` links for Link actions.
 
 1. Add game > Manually, name it `FINAL FANTASY XI`.
 2. Actions tab: add a Play action, type **Link**, with `steam://rungameid/<ID>`. On my PC: `steam://rungameid/15189048539784151040`.
