@@ -112,6 +112,13 @@ The macro file format is not officially documented. The installer checks its own
 
 XIPivot (`Windower4/addons/XIPivot`) loads `remapster,AshenbubsHD-Prime,XiView,XIVision`. If an overlay in that list has no folder in `data/DATs`, it shows an error at launch. [XIVision](https://github.com/Mr-Sithel/XIVision) is a pack of labeled maps: put its `ROM*` folders in `data/DATs/XIVision`. The first overlay with a file wins, so Remapster's maps win where both have one (360 of XIVision's 699 files). Put XIVision first in `data/settings.xml` to prefer its maps. Not yet tested in-game.
 
+### Text and icon size
+Balloon and XivParty store a size and position based on the window they first ran in, so they stay tiny after switching to a larger window.
+- Balloon: `//bl scale 1.7` scales the text and the balloon together; `//bl reset` puts it back at the bottom center (after a reload).
+- XivParty (party list with buff icons): set each `<scale>` in its `data/settings.xml` to `0,0` and run `//lua reload xivparty`; it then picks a scale for the current window. `//xp setup` and the mouse wheel change it by hand.
+
+Not yet tested in-game.
+
 ## Tests
 
 ```bash

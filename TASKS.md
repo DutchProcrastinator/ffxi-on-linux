@@ -10,11 +10,13 @@
 4. Check that the 2400x1350 window fits the screen and nothing is stretched (the owner).
 5. Install the mount macro (the owner, with the game closed): `./install-macros.py --force`. Then test Ctrl 6 in set 2: it should mount, and dismount on a second press.
 6. Check the updated add-ons (the owner): no errors at launch, the XIPivot overlays still show, `//sbl list` shows the block list, and `//cr` opens Chronicle.
+7. Check the larger Balloon text and XivParty buff icons (the owner): `//lua reload balloon` and `//lua reload xivparty`, or restart the game. Balloon should sit at the bottom center.
 
 ## Active Bugs / Blockers
 - None.
 
 ## Recently Completed
+- [2026-12-24] Balloon scaled to 1.7 and moved to the bottom center; XivParty set to scale itself to the window (0.47 becomes 0.94). Not seen in-game yet.
 - [2026-12-24] Chronicle, XIPivot, XivParty and XiView updated; FuckOff replaced by SpamBlock. Remapster, XIVision, Balloon and Windower's own add-ons were already current.
 - [2026-12-24] Mount macro added to the ring set in `macros.json`; not installed yet, the game was running.
 - [2026-12-24] Trust macros added and installed in set 3 of both books.
