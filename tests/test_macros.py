@@ -58,6 +58,19 @@ class Macros(unittest.TestCase):
                     used += 1
         self.assertEqual(used, 4)
 
+    @unittest.skipUnless(RES.is_dir(), "Windower is not installed")
+    def test_trusts(self):
+        spells = (RES / "spells.lua").read_text(encoding="utf-8")
+        trusts = set(re.findall(r'en="([^"]+)"[^\n]*type="Trust"', spells))
+        for name, *lines in JOBS["TRUSTS"]["ctrl"] + JOBS["TRUSTS"]["alt"]:
+            cast = [re.fullmatch(r'/ma "(.+)" <me>( <wait 6>)?', x) for x in lines if x != "/refa all"]
+            for i, m in enumerate(cast):
+                self.assertIsNotNone(m, name)
+                self.assertIn(m[1], trusts)
+                self.assertEqual(bool(m[2]), i < len(cast) - 1)  # wait after every cast but the last
+            self.assertLessEqual(len(cast), 5)
+            self.assertEqual(len({m[1].removesuffix(" II") for m in cast}), len(cast))
+
     def test_install(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)
@@ -70,7 +83,14 @@ class Macros(unittest.TestCase):
             self.assertEqual((t / "mcr10.dat").read_bytes(), im.build(JOBS["WAR"]))
             for name in ("mcr1.dat", "mcr11.dat"):
                 self.assertEqual((t / name).read_bytes(), im.build(JOBS["RINGS"]))
-            self.assertNotEqual(install(t).returncode, 0)  # in use
+            for name in ("mcr2.dat", "mcr12.dat"):
+                self.assertEqual((t / name).read_bytes(), im.build(JOBS["TRUSTS"]))
+            baks = len(list(t.glob("*.bak")))
+            (t / "mcr2.dat").unlink()  # adding a set leaves the others alone and needs no --force
+            self.assertEqual(install(t).returncode, 0)
+            self.assertEqual(len(list(t.glob("*.bak"))), baks)
+            (t / "mcr2.dat").write_bytes(im.build(JOBS["RINGS"]))
+            self.assertNotEqual(install(t).returncode, 0)  # in use by other macros
             self.assertEqual(install(t, "--force").returncode, 0)
             self.assertTrue(list(t.glob("*.bak")))
             (t / "mcr5.dat").write_bytes(b"other format")

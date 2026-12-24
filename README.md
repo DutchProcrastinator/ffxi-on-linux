@@ -84,15 +84,25 @@ Macro menus on the trackpads were tried and removed: Steam's on-screen menu does
 
 ## Macro bars
 
-`macros.json` holds one Ctrl bar and one Alt bar for each job, plus a set with rings. Edit it freely: names up to 8 characters, up to 6 lines of 60.
+`macros.json` holds one Ctrl bar and one Alt bar for each job, plus a set with rings and a set with trusts. Edit it freely: names up to 8 characters, up to 6 lines of 60.
 
 1. In the game, save any macro in **book 20** (the installer needs one real file to check the format), then log out and close the game.
-2. Run `./install-macros.py`. Thief goes to book 1, Warrior to book 2, both in set 1. The rings go to set 2 of both books. Use `--thf` and `--war` for other books.
+2. Run `./install-macros.py`. Thief goes to book 1, Warrior to book 2, both in set 1. The rings go to set 2 of both books, the trusts to set 3. Use `--thf` and `--war` for other books.
 3. In the game: `/macro book 1` for Thief, `/macro book 2` for Warrior.
 
 The ring set (Ctrl 1-5) is Warp Ring, Echad Ring (XP), Trizek Ring (CP), Emperor Band (XP) and a macro that puts the normal rings back. A ring only works some seconds after you equip it (8 for the Warp Ring, 5 for the others), so the macros wait 11 and 7 seconds. Don't start another macro in that time: it cancels the first one. Change the ring names in `macros.json` to your own.
 
-The macro file format is not officially documented. The installer checks its own knowledge of it against the game's files and stops if they differ. It doesn't replace macros unless you pass `--force`, and then keeps a backup.
+The trust set summons a party with one button. Each macro waits 6 seconds between casts, so it takes about half a minute; don't move or start another macro in that time. Not yet tested in-game.
+
+| Button | Trusts |
+| --- | --- |
+| Ctrl 1 Party | Valaineral, Cherukiki, Koru-Moru, Joachim, Zeid II |
+| Ctrl 2 XPparty | The same, with Kupofried instead of Zeid II |
+| Ctrl 3 Damage | Valaineral, Cherukiki, Koru-Moru, Zeid II, Shantotto II |
+| Ctrl 0 Dismiss | Dismisses all trusts (not with a drawn weapon) |
+| Alt 1-0 | One trust each: Valaineral, Cherukiki, Koru-Moru, Joachim, Zeid II, Shantotto II, Kupofried, Ulmia, Mihli Aliapoh, Lion II |
+
+The macro file format is not officially documented. The installer checks its own knowledge of it against the game's files and stops if they differ. It skips sets that are already up to date and doesn't replace other macros unless you pass `--force`, and then keeps a backup.
 
 ## Map overlays
 

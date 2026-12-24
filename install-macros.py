@@ -95,12 +95,16 @@ def main():
         sys.exit("Use two different books from 1 to 20.")
     jobs = json.loads((HERE / "macros.json").read_text())
     todo = [(folder / file_name(b, page), j, b, page) for job, b in (("THF", args.thf), ("WAR", args.war))
-            for page, j in ((1, job), (2, "RINGS"))]
+            for page, j in ((1, job), (2, "RINGS"), (3, "TRUSTS"))]
+    data = {f: build(jobs[j]) for f, j, _, _ in todo}
+    # Skip sets that are already up to date, so adding a set needs no --force.
+    todo = [t for t in todo if not (t[0].exists() and t[0].read_bytes()[HEADER:] == data[t[0]][HEADER:])]
+    if not todo:
+        print("All macro sets are already up to date.")
     used = [f"book {b} set {page} ({f.name})" for f, _, b, page in todo if f.exists() and not empty(f.read_bytes())]
     if used and not args.force:
         sys.exit("Already in use, nothing was changed: " + ", ".join(used)
                  + "\nPick other books with --thf and --war, or use --force.")
-    data = {f: build(jobs[j]) for f, j, _, _ in todo}
     stamp = time.strftime("%Y%m%d-%H%M%S")
     for f, j, b, page in todo:
         if f.exists():
