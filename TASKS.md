@@ -24,6 +24,7 @@
 - None known. The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
+- [2026-12-24] AshenbubsHD-Prime files deleted from XIPivot's `data/DATs` (27 GB).
 - [2026-12-24] Ludusavi backup of the game's and Windower's settings works from Playnite, through a custom entry (`README.md`, Back up settings with Ludusavi). Tested through Playnite's Ludusavi bridge; all copied files match. Restoring was only previewed.
 - [2026-12-24] The Warp macro also puts the Rajas Ring back, 25 seconds after using the ring. Installed, not tested in-game yet.
 - [2026-12-24] Crash solved: 3 hours without AshenbubsHD-Prime, at least 110 MB of the pool free, clean exit.

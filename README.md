@@ -99,7 +99,7 @@ customGames:
     registry: []
 ```
 
-- This covers macros, character settings, and Windower and add-on settings (about 300 KB). Don't add all of `addons/*/data`: XIPivot's textures are there (28 GB here).
+- This covers macros, character settings, and Windower and add-on settings (about 300 KB). Don't add all of `addons/*/data`: XIPivot's textures are there (about 2 GB here, far more with HD texture packs).
 - Not included: saved PlayOnline logins, and graphics and gamepad settings (those are in the prefix's registry).
 - Playnite thinks the game stops right after launch, so its backup runs at the **start** of a session and holds the files from the session before. For a backup right after playing, run `ludusavi backup --force "Final Fantasy XI Online"`.
 - Close the game before restoring.
@@ -194,7 +194,7 @@ Checked up to PlayOnline: the log is written and the game uses memory above 2 GB
 ### Resource pool full
 The crash of 2026-12-24 17:54 was a read at address `0x24` in `FFXiMain.dll` (offset `0x7141B`): the game asked its own resource pool for memory, got nothing, and used the result anyway. That pool is a fixed 192 MB, whatever the 4 GB setting. Shortly after a login with the AshenbubsHD-Prime overlay, about 119 MB was in use. The same crash came back at 19:11, at the same address, with the pool measured every 10 seconds: free space fell from 92 MB at 19:03 to 5.4 MB, with no free piece larger than 1.2 MB, one second before the game was gone. So the full pool is the cause. Without the HD textures, a session of 3 hours on the same day, with a crowded room in it, had no crash and never less than 110 MB free.
 
-- `AshenbubsHD-Prime` is taken out of `<overlays>` in `Windower4/addons/XIPivot/data/settings.xml` (with the game closed; its files are still in `data/DATs`). Other large texture packs could fill the pool in the same way.
+- `AshenbubsHD-Prime` is taken out of `<overlays>` in `Windower4/addons/XIPivot/data/settings.xml` (with the game closed), and its 27 GB folder in `data/DATs` is deleted. Other large texture packs could fill the pool in the same way.
 - [LimitBreak](https://github.com/KraturLabs/LimitBreak) raises the pool to 320 MB, but works only with Ashita, not Windower.
 
 ## Tests
