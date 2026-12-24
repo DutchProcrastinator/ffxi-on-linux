@@ -1,6 +1,7 @@
 # HANDOFF.md
 
 ## Completed (2026-12-24, last session)
+- Explained how to play Thief and sorted the owner's gear and items: `PLAYING.md`. Changed and installed the Thief and ring macros.
 - Items not stacking was the game's own Inventory Sort setting, not an add-on: see `README.md`, Items don't stack. No files in the game or Windower were changed.
 - Looked up the game's own settings for two chat windows side by side (chat left, battle and system right) that don't shrink. Steps added to `README.md` and `TASKS.md` (step 13). No game or Windower settings were changed.
 - Earlier the same day: `type-password.py`, Chronicle minimized, AshenbubsHD-Prime off, graphics raised (see `TASKS.md`).
@@ -15,10 +16,10 @@
 - Graphics raised on 2026-12-24 while the game ran, so not active until the next launch: see `README.md`, Better graphics. This also changes the crash test without AshenbubsHD-Prime: a new crash can come from either. Backup: `graphics-backup-2026-12-24` in the state folder.
 - Backups: `~/.local/state/ffxi-on-linux/` and `settings.xml.bak*` in `Windower4/`.
 
-- `macros.json` has a new Thief Alt 6 (Berserk, Aggressor, Warcry); not installed yet, because the game was running.
+- Installed, not tested in-game: Thief Alt 6 (Berserk, Aggressor, Warcry) and ring macros that put the Rajas Ring back.
 
 ## Next Step
-- With the game closed: `./install-macros.py --force` (`TASKS.md`, step 14).
+- Questions about playing, gear or items: read `PLAYING.md` first. The owner is relearning the game as Thief 99 / Warrior 49.
 - The owner runs `./type-password.py --setup` and tests the shortcut (`TASKS.md`, step 10), then steps 1-9 and 11-13.
 - If it types in-game or types wrong characters: fix `playonline_state` or `type_events` in `type-password.py`.
 - After another crash: read the newest `logs/run-*.log` in the Lumoria prefix folder.

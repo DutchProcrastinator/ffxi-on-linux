@@ -17,7 +17,8 @@
 11. Check that Chronicle starts minimized (the owner): `//lua reload chronicle`, or at the next login.
 12. Check the graphics settings (the owner): restart the game, `//config ClippingPlane 20` should give no error and distant scenery should show. If the game crashes, first lower ClippingPlane to 5, then set registry value `0018` back to 1 (see `README.md`, Better graphics).
 13. Set up two chat windows that don't shrink (the owner): see `README.md`, Two chat windows side by side. Check that the menu names match and that XivBar and Balloon don't overlap the chat.
-14. Install the new Thief bar (the owner): close the game, run `./install-macros.py --force`, then check Alt 6 (Berserk, Aggressor, Warcry) in-game.
+14. Test the new macros (the owner): Alt 6 in the Thief bar (Berserk, Aggressor, Warcry), and that the XP, CP and XP Band macros put the Rajas Ring back.
+15. In the game (the owner): see `PLAYING.md`, Next in the game.
 
 ## Active Bugs / Blockers
 - None known. The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
@@ -26,7 +27,8 @@
 - [2026-12-24] Crash solved: 3 hours without AshenbubsHD-Prime, at least 110 MB of the pool free, clean exit.
 - [2026-12-24] `launch.sh` also cleans up when Lumoria's main process ended with the game (tested with stand-ins).
 - [2026-12-24] Items not stacking: fixed by the owner with the game's Inventory Sort setting; written down in `README.md`.
-- [2026-12-24] Thief macro Alt 6 is now Berserk, Aggressor and Warcry (Warrior subjob) instead of Accomplice. Not installed or tested in-game yet.
+- [2026-12-24] Thief macro Alt 6 is now Berserk, Aggressor and Warcry (Warrior subjob) instead of Accomplice; ring macros put the Rajas Ring back instead of the Jubilee Ring. Installed, not tested in-game yet.
+- [2026-12-24] `PLAYING.md` added: how to play Thief, gear, items to keep or drop.
 - [2026-12-24] Looked up how to split the chat into two windows that don't shrink; steps are in `README.md`. Not tried in-game yet.
 - [2026-12-24] Graphics raised: draw distance 20 with the Config plugin, uncompressed textures, smooth animation, better font, 16x anisotropic filtering. Not seen in-game yet.
 - [2026-12-24] AshenbubsHD-Prime taken out of XIPivot's overlay list.
