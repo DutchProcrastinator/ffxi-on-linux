@@ -9,7 +9,7 @@
 - Everything is pushed to `main`, except `src-ref/`: untracked Lumoria source code for reference, not part of this project.
 - `tests/test_type_password.py` passes. The virtual keyboard could be created, but no real text was typed with it.
 - Not tested: typing in PlayOnline, and the check that refuses to type in-game (it looks for `FFXiMain.dll` in the memory map of `pol.exe`). No `--setup` run by the owner is known yet.
-- Two crashes on 2026-12-24 (16:53 and 17:54). The second was the game's full resource pool, likely from the AshenbubsHD-Prime textures: see `README.md`, Crashes. Next test: play without that overlay (the owner decides).
+- Three crashes on 2026-12-24 (16:53, 17:54, 19:11). The last two were the game's full 192 MB resource pool: see `README.md`, Crashes. AshenbubsHD-Prime is now off; next test: a long session without it. Settings backup and pool measurements: `~/.local/state/ffxi-on-linux/`.
 - `launch.sh` now closes 3 seconds after the game; not seen with the real game yet.
 - Not confirmed in-game yet: the larger Balloon and party list, the raised XivBar, the updated add-ons, the 2400x1350 window, the macros (including Mount), the zone music while riding (MountMuzzle set to `zone`), the XIVision overlay.
 - Backups: `~/.local/state/ffxi-on-linux/` and `settings.xml.bak*` in `Windower4/`.

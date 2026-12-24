@@ -124,7 +124,7 @@ The macro file format is not officially documented. The installer checks its own
 
 ## Map overlays
 
-XIPivot (`Windower4/addons/XIPivot`) loads `remapster,AshenbubsHD-Prime,XiView,XIVision`. If an overlay in that list has no folder in `data/DATs`, it shows an error at launch. [XIVision](https://github.com/Mr-Sithel/XIVision) is a pack of labeled maps: put its `ROM*` folders in `data/DATs/XIVision`. The first overlay with a file wins, so Remapster's maps win where both have one (360 of XIVision's 699 files). Put XIVision first in `data/settings.xml` to prefer its maps. Not yet tested in-game.
+XIPivot (`Windower4/addons/XIPivot`) loads `remapster,XiView,XIVision`. If an overlay in that list has no folder in `data/DATs`, it shows an error at launch. [XIVision](https://github.com/Mr-Sithel/XIVision) is a pack of labeled maps: put its `ROM*` folders in `data/DATs/XIVision`. The first overlay with a file wins, so Remapster's maps win where both have one (360 of XIVision's 699 files). Put XIVision first in `data/settings.xml` to prefer its maps. Not yet tested in-game.
 
 ### Text and icon size
 Balloon and XivParty store a size and position based on the window they first ran in, so they stay tiny after switching to a larger window.
@@ -148,9 +148,9 @@ FFXI is a 32-bit program with 2 GB of memory space, and Lumoria keeps no logs by
 Checked up to PlayOnline: the log is written and the game uses memory above 2 GB. It did not prevent the crash.
 
 ### Resource pool full
-The crash of 2026-12-24 17:54 was a read at address `0x24` in `FFXiMain.dll` (offset `0x7141B`): the game asked its own resource pool for memory, got nothing, and used the result anyway. That pool is a fixed 192 MB, whatever the 4 GB setting. Shortly after a login with the AshenbubsHD-Prime overlay, about 119 MB was in use. Large HD textures are therefore the likely cause; how full the pool was at the crash itself was not measured.
+The crash of 2026-12-24 17:54 was a read at address `0x24` in `FFXiMain.dll` (offset `0x7141B`): the game asked its own resource pool for memory, got nothing, and used the result anyway. That pool is a fixed 192 MB, whatever the 4 GB setting. Shortly after a login with the AshenbubsHD-Prime overlay, about 119 MB was in use. The same crash came back at 19:11, at the same address, with the pool measured every 10 seconds: free space fell from 92 MB at 19:03 to 5.4 MB, with no free piece larger than 1.2 MB, one second before the game was gone. So the full pool is the cause. That the HD textures fill it is likely, but not yet tested.
 
-- To try: take `AshenbubsHD-Prime` out of `<overlays>` in `Windower4/addons/XIPivot/data/settings.xml` with the game closed. Not yet tested.
+- `AshenbubsHD-Prime` is taken out of `<overlays>` in `Windower4/addons/XIPivot/data/settings.xml` (with the game closed; its files are still in `data/DATs`). Not yet played without it.
 - [LimitBreak](https://github.com/KraturLabs/LimitBreak) raises the pool to 320 MB, but works only with Ashita, not Windower.
 
 ## Tests

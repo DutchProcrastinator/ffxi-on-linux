@@ -17,9 +17,10 @@
 11. Check that Chronicle starts minimized (the owner): `//lua reload chronicle`, or at the next login.
 
 ## Active Bugs / Blockers
-- The game crashed on 2026-12-24 at 17:54: its fixed 192 MB resource pool gave no memory (see `README.md`, Crashes). Likely cause: the AshenbubsHD-Prime textures; not proven by a test yet. The 16:53 crash (crowded Kirin fight, no log) may be the same.
+- The game crashed on 2026-12-24 at 17:54 and 19:11, at the same address: its fixed 192 MB resource pool was full (measured, see `README.md`, Crashes). AshenbubsHD-Prime was removed from the overlays after that; whether this stops the crashes is not tested yet. The 16:53 crash (crowded Kirin fight, no log) may be the same.
 
 ## Recently Completed
+- [2026-12-24] AshenbubsHD-Prime taken out of XIPivot's overlay list.
 - [2026-12-24] `launch.sh` closes 3 seconds after the game instead of 20 (tested with stand-ins).
 - [2026-12-24] MountMuzzle set from `silent` to `zone`, so the zone's music plays while riding. Not heard in-game yet.
 - [2026-12-24] Chronicle set to start minimized through its own `collapsed_on_load` setting (not seen in-game yet).
