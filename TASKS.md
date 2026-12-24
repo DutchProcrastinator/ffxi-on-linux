@@ -12,7 +12,7 @@
 6. Check the updated add-ons (the owner): no errors at launch, the XIPivot overlays still show, `//sbl list` shows the block list, and `//cr` opens Chronicle.
 7. Check the larger Balloon text and XivParty buff icons (the owner): `//lua reload balloon` and `//lua reload xivparty`, or restart the game. Balloon should sit at the bottom center.
 8. Check the raised XivBar (the owner): it should sit just above the chat.
-9. Play a long, crowded fight (the owner). If it crashes, compare the address with `README.md` (Crashes) and read the newest `logs/run-*.log` in the Lumoria prefix folder.
+9. Check that Steam stops showing FFXI as running within about 20 seconds after closing the game (the owner). Only counts for a game started after 22:20 on 2026-12-24.
 10. Test the password shortcut (the owner): `./type-password.py --setup`, then Ctrl+Alt+P in PlayOnline's password field. Also check in-game that it refuses to type (the check for `FFXiMain.dll` is not tested against the real game).
 11. Check that Chronicle starts minimized (the owner): `//lua reload chronicle`, or at the next login.
 12. Check the graphics settings (the owner): restart the game, `//config ClippingPlane 20` should give no error and distant scenery should show. If the game crashes, first lower ClippingPlane to 5, then set registry value `0018` back to 1 (see `README.md`, Better graphics).
@@ -20,9 +20,11 @@
 14. Install the new Thief bar (the owner): close the game, run `./install-macros.py --force`, then check Alt 6 (Berserk, Aggressor, Warcry) in-game.
 
 ## Active Bugs / Blockers
-- The game crashed on 2026-12-24 at 17:54 and 19:11, at the same address: its fixed 192 MB resource pool was full (measured, see `README.md`, Crashes). AshenbubsHD-Prime was removed from the overlays after that; whether this stops the crashes is not tested yet. The 16:53 crash (crowded Kirin fight, no log) may be the same.
+- None known. The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
+- [2026-12-24] Crash solved: 3 hours without AshenbubsHD-Prime, at least 110 MB of the pool free, clean exit.
+- [2026-12-24] `launch.sh` also cleans up when Lumoria's main process ended with the game (tested with stand-ins).
 - [2026-12-24] Items not stacking: fixed by the owner with the game's Inventory Sort setting; written down in `README.md`.
 - [2026-12-24] Thief macro Alt 6 is now Berserk, Aggressor and Warcry (Warrior subjob) instead of Accomplice. Not installed or tested in-game yet.
 - [2026-12-24] Looked up how to split the chat into two windows that don't shrink; steps are in `README.md`. Not tried in-game yet.

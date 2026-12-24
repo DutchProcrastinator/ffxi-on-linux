@@ -28,3 +28,4 @@
 - [2026-12-24] AshenbubsHD-Prime is no longer loaded — the game's fixed resource pool filled up and crashed it, and the owner finds the textures ugly anyway. The files stay on disk.
 - [2026-12-24] Draw distance through Windower's Config plugin at 20 — the existing `config` lines in `init.txt` did nothing, because the plugin was not installed. No HD textures, higher supersampling or MipmapFix: the first filled the resource pool, the second already renders at twice the window size, the third is reported unstable with DXVK.
 - [2026-12-24] The game stays at 30 fps (`FrameRateDivisor 2`) — the owner's choice: 60 fps sometimes breaks cutscenes.
+- [2026-12-24] `launch.sh` decides on cleanup by the Flatpak instance, not by the process it started — that process usually ends with the game while the session manager stays.

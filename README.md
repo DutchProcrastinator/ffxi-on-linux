@@ -59,7 +59,7 @@ Then in Steam: Games > Add a Non-Steam Game, and pick FINAL FANTASY XI. For anot
 
 Lumoria shows the game in native Wayland windows, and Steam (at least on GNOME) doesn't see that such a window has focus. The controller then keeps Steam's desktop layout, where a trackpad is a mouse. `launch.sh` therefore forces the game's layout with `steam://forceinputappid/<app ID>` while the game runs, also when another window has focus, and releases it after the game closes. If the script was killed and the layout stays, run `steam steam://forceinputappid/0`.
 
-Lumoria's session manager keeps running after the game closes, so Steam would show FFXI as running forever. `launch.sh` ends it once Windower, PlayOnline and the game have been closed for 20 seconds, or 3 seconds once PlayOnline has run.
+Lumoria's session manager keeps running after the game closes, so Steam would show FFXI as running forever. `launch.sh` ends it once Windower, PlayOnline and the game have been closed for 20 seconds, or 3 seconds once PlayOnline has run. Lumoria's main process usually ends with the game while the session manager stays, so the script checks the Flatpak instance itself.
 
 ## Only FFXI through Proton VPN
 
@@ -167,9 +167,9 @@ FFXI is a 32-bit program with 2 GB of memory space, and Lumoria keeps no logs by
 Checked up to PlayOnline: the log is written and the game uses memory above 2 GB. It did not prevent the crash.
 
 ### Resource pool full
-The crash of 2026-12-24 17:54 was a read at address `0x24` in `FFXiMain.dll` (offset `0x7141B`): the game asked its own resource pool for memory, got nothing, and used the result anyway. That pool is a fixed 192 MB, whatever the 4 GB setting. Shortly after a login with the AshenbubsHD-Prime overlay, about 119 MB was in use. The same crash came back at 19:11, at the same address, with the pool measured every 10 seconds: free space fell from 92 MB at 19:03 to 5.4 MB, with no free piece larger than 1.2 MB, one second before the game was gone. So the full pool is the cause. That the HD textures fill it is likely, but not yet tested.
+The crash of 2026-12-24 17:54 was a read at address `0x24` in `FFXiMain.dll` (offset `0x7141B`): the game asked its own resource pool for memory, got nothing, and used the result anyway. That pool is a fixed 192 MB, whatever the 4 GB setting. Shortly after a login with the AshenbubsHD-Prime overlay, about 119 MB was in use. The same crash came back at 19:11, at the same address, with the pool measured every 10 seconds: free space fell from 92 MB at 19:03 to 5.4 MB, with no free piece larger than 1.2 MB, one second before the game was gone. So the full pool is the cause. Without the HD textures, a session of 3 hours on the same day, with a crowded room in it, had no crash and never less than 110 MB free.
 
-- `AshenbubsHD-Prime` is taken out of `<overlays>` in `Windower4/addons/XIPivot/data/settings.xml` (with the game closed; its files are still in `data/DATs`). Not yet played without it.
+- `AshenbubsHD-Prime` is taken out of `<overlays>` in `Windower4/addons/XIPivot/data/settings.xml` (with the game closed; its files are still in `data/DATs`). Other large texture packs could fill the pool in the same way.
 - [LimitBreak](https://github.com/KraturLabs/LimitBreak) raises the pool to 320 MB, but works only with Ashita, not Windower.
 
 ## Tests

@@ -88,10 +88,16 @@ while ((idle < quit_wait)); do
     sleep 1
 done
 
-# Lumoria's session manager keeps running, and Steam would show the game as running.
-if kill -0 "$sandbox" 2>/dev/null; then
+# Lumoria's session manager keeps running, and Steam would show the game as running. The process
+# started above usually ends with the game, so check the sandbox itself, not only that process.
+instance=$(<"$id_file")
+sandbox_running() {
+    kill -0 "$sandbox" 2>/dev/null && return 0
+    [[ -n $instance ]] && flatpak ps --columns=instance 2>/dev/null | grep -xF "$instance" > /dev/null
+}
+if sandbox_running; then
     timeout 15 flatpak run "$app" stop "$prefix_id" || true
     sleep 2
-    flatpak kill "$(<"$id_file")" || true
+    if [[ -n $instance ]]; then flatpak kill "$instance" || true; fi
 fi
 wait "$sandbox" || true
