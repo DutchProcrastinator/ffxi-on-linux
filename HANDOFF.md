@@ -17,10 +17,12 @@
 
 - `launch.sh` restarts itself so that Proton VPN's split tunneling sees it. Confirmed with the real game, started from Steam: all its internet connections used the VPN.
 
+- Windower profile changed to a 2400x1350 window, still 16:9 (backup: `settings.xml.bak-1920x1080` next to it). Not launched yet.
+
 ## Current State
 - `main` pushed to https://github.com/DutchProcrastinator/ffxi-on-linux
 - Confirmed in-game by the owner: controller, 1920x1080 window, add-ons, closing.
-- Not confirmed in-game yet: the macros and the XIVision overlay.
+- Not confirmed in-game yet: the 2400x1350 window, the macros and the XIVision overlay.
 
 ## Next Step
 - The owner tests the macros and XIVision (steps 1-2 in `TASKS.md`).

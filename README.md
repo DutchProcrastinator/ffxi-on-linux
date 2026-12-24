@@ -35,7 +35,7 @@ Windower overrides the game's own display settings at every start, so set the si
 <uiscale>1</uiscale>
 ```
 
-Without these lines Windower uses a borderless window at the full display size. `windowmode` can also be `BorderlessWindow` or `Fullscreen`. Width and height are the picture without the window frame (12 pixels wide and 38 high in Wine). Resizing the window by hand or by tiling stretches the picture, so change the numbers here instead. A UI scale of 1 is the native menu size, as in my old Windows setup; 2 makes the menus twice as large. Tested in-game at 1920x1080.
+Without these lines Windower uses a borderless window at the full display size. `windowmode` can also be `BorderlessWindow` or `Fullscreen`. Width and height are the picture without the window frame (12 pixels wide and 38 high in Wine). Resizing the window by hand or by tiling stretches the picture, so change the numbers here instead. A UI scale of 1 is the native menu size, as in my old Windows setup; 2 makes the menus twice as large. Tested in-game at 1920x1080. On a 1440-pixel-high screen, 2400x1350 is about the largest 16:9 picture that fits with the window frame and the GNOME top bar (not tested in-game yet).
 
 ## Start from Steam
 
