@@ -161,7 +161,7 @@ Balloon and XivParty store a size and position based on the window they first ra
 - The game's own buff icons at the top left only grow with the whole interface (`uiscale`). BigBuffs, a small add-on of my own in `Windower4/addons/bigbuffs` (not in this repository), draws 40-pixel icons with timers over them, with XivParty's images. `//bb size 48`, `//bb pos 140 48` and `//bb timers` change it. It no longer loads at startup: the owner didn't like the look. `//lua load bigbuffs` still loads it.
 
 ### Export character data
-Export, a small read-only add-on of my own in `Windower4/addons/export` (not in this repository), writes equipped gear, stats, job levels, skills, merits, job points, currencies, all bags, slips and key items to a file in its `data` folder. Tested with a stand-in Windower, not yet in-game.
+Export, a small read-only add-on of my own in `Windower4/addons/export` (not in this repository), writes equipped gear, stats, job levels, skills, merits, job points, currencies, all bags, slips and key items to a file in its `data` folder. Works in-game (2026-12-25): every section is filled in, and the attribute bonuses equal the sum of the worn gear. The currency amounts have not been compared with the game's menus yet.
 1. `//lua load export`
 2. Open the Equipment screen and both Currencies menus once: the game only sends stats and currencies then.
 3. `//export`

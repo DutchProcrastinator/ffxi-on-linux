@@ -29,11 +29,11 @@ Item level 119, good enough to continue the story.
 ## Items
 Windower's FindAll add-on saves all bags in `Windower4/addons/findAll/data/<character>.lua`: item ID = count, per bag. Names and stats are in `Windower4/res/items.lua` and `item_descriptions.lua`. The `key items` block uses key item IDs, not item IDs. Never commit that file.
 
-Checked on 2026-12-24. Nothing has to go in a hurry: only Wardrobe 2 and the Mog Case are nearly full, the Safe is almost empty.
+Checked on 2026-12-25. Nothing has to go in a hurry: only Wardrobe 2 and the Mog Case are nearly full, the Safe is almost empty.
 - **Keep:** Beitetsu, Pluton, H-P Bayld, Riftborn Boulder, Rem's Tales, Imperial coins, Voidwatch cells, teleport and XP rings, Prism Powder, Silent Oil. For Warrior: SV gear, Icoyoca, Perle Salade and Hauberk.
 - **Use:** SP Gobbie Keys (Goblin mystery box), Kupons and Mog Pells (Kupon W-EMI: maybe a weapon for Warrior). Store seals and crests with Shami, Port Jeuno.
-- **Sell to an NPC:** Yataghans, Tuck, Brigandine, Lilith's Rod, Justice Badge, Twinstone Earring, scrolls and skill books for jobs not being leveled.
-- **Can go:** Shneddick pieces without +1, Testimonies (unless fighting Maat again), Aurore set, Homam set (unless attached to it), old chest and coffer keys.
+- **Sell to an NPC:** Yataghan, Justice Badge, scrolls and skill books for jobs not being leveled.
+- **Can go:** Shneddick Boots without +1, Testimonies (unless fighting Maat again), old chest and coffer keys.
 - **Owner decides:** about 35 costume and event items. Try an event storage NPC or Porter Moogle first.
 
 ## Next in the game
