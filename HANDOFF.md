@@ -1,6 +1,9 @@
 # HANDOFF.md
 
-## Completed (2026-12-24, last session)
+## Completed (2026-12-25, last session)
+- `launch.sh` shows a warning and waits when Proton VPN isn't connected. `tests/test_launch.sh` covers it and passes; the real dialog was not seen yet (`TASKS.md`, step 16).
+
+## Completed (2026-12-24)
 - The unused AshenbubsHD-Prime textures are deleted from Lumoria's Windower and, at the owner's request, from the Steam install. This freed about 11 GB.
 - The Steam install's XIPivot overlay list no longer names the pack; the old file is next to it as `settings.xml.bak-ashenbubs`.
 - Files: `README.md`, `TASKS.md`, `DECISIONS.md`. No code changed, no tests run.
@@ -8,7 +11,7 @@
 ## Current State
 - Everything is pushed to `main`, except `src-ref/`: untracked Lumoria source code for reference, not part of this project.
 - Playnite's backup runs at launch, not after playing, so it holds the previous session's files. Ludusavi keeps one backup per game.
-- The macro tests passed in an earlier session on 2026-12-24; no code has changed since.
+- The macro tests passed on 2026-12-24; the macros have not changed since.
 - The Steam install was not started after the change. Its overlay list also names `XIVision`, which has no folder there, so it may show an error at launch (already so before).
 - The installed macros match `macros.json`.
 - No known open bugs. The crashes of 2026-12-24 are solved (`README.md`, Crashes). Graphics were raised after that, so a new crash can come from those settings: see `README.md`, Better graphics.

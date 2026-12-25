@@ -2,6 +2,26 @@
 # Start FFXI (Windower) through Lumoria. Steam runs this, so that Steam Input works.
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -euo pipefail
+
+# Steam's overlay libraries don't exist inside the Flatpak sandbox, and can break the dialog below.
+unset LD_PRELOAD LD_LIBRARY_PATH
+
+# Warn when Proton VPN isn't connected. The dialog closes by itself once it is. If the dialog can't
+# be shown, the game starts anyway.
+vpn_device=${FFXI_VPN_DEVICE:-/sys/class/net/proton0}  # only exists while Proton VPN is connected
+if [[ ! -e $vpn_device ]]; then
+    echo "Proton VPN is not connected." >&2
+    zenity --question --icon=dialog-warning --title="FFXI" --width=420 \
+        --text="Proton VPN is not connected.\n\nConnect it now, and the game starts by itself." \
+        --ok-label="Start without VPN" --cancel-label="Don't start" 2>/dev/null &
+    dialog=$!
+    while [[ ! -e $vpn_device ]] && kill -0 "$dialog" 2>/dev/null; do sleep 0.5; done
+    if [[ -e $vpn_device ]]; then kill "$dialog" 2>/dev/null || true; fi
+    answer=0
+    wait "$dialog" || answer=$?
+    if ((answer == 1)) && [[ ! -e $vpn_device ]]; then exit 0; fi
+fi
+
 # Proton VPN's split tunneling misses programs started by Steam's 32-bit "reaper". Restarting this
 # script from (64-bit) bash makes Proton see it, and the game inherits that. Does nothing without
 # Proton VPN, or when this script already uses it.
@@ -15,7 +35,7 @@ sys.exit(f" {s.getsockname()[0]}/" not in vpn)
 PY
 }
 vpn_try=${FFXI_VPN_TRY:-0}
-if [[ -e /sys/class/net/proton0 ]] && ! uses_vpn; then
+if [[ -e $vpn_device ]] && ! uses_vpn; then
     if ((vpn_try < 5)); then
         export FFXI_VPN_TRY=$((vpn_try + 1))
         if ((vpn_try > 0)); then sleep 1; fi
@@ -34,9 +54,6 @@ start_wait=${START_WAIT:-120}  # seconds to wait for Windower to appear
 quit_wait=${QUIT_WAIT:-20}    # seconds without a game process before it counts as closed
 pol_quit_wait=${POL_QUIT_WAIT:-3}  # the same, once PlayOnline (which becomes the game) has run
 app=net.windower.Lumoria
-
-# Steam's overlay libraries don't exist inside the Flatpak sandbox.
-unset LD_PRELOAD LD_LIBRARY_PATH
 
 # Sharper ground and walls at an angle (16x anisotropic filtering). The game inherits this.
 export DXVK_CONFIG=${DXVK_CONFIG-"d3d9.samplerAnisotropy = 16"}

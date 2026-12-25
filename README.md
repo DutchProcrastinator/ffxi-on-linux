@@ -65,6 +65,8 @@ Lumoria's session manager keeps running after the game closes, so Steam would sh
 
 In the Proton VPN app, turn on split tunneling in **include** mode, add `launch.sh`, and connect before starting the game.
 
+If Proton VPN isn't connected, `launch.sh` shows a warning before Windower and PlayOnline start (needs `zenity`). Connect, and the warning closes and the game starts by itself; or choose **Start without VPN** or **Don't start**. Tested with a stand-in dialog, not yet with a real launch.
+
 Proton's Linux app (daemon 0.14.4) doesn't notice programs started by 32-bit programs, and Steam starts games through its 32-bit `reaper`. `launch.sh` works around that by restarting itself once if it isn't using the connected VPN. If that fails, it shows a notification and starts the game without the VPN.
 
 To check a running game, `ss -tnp | grep pol.exe` should show the VPN address (`ip -4 addr show proton0`) as the local address, not your LAN address.
