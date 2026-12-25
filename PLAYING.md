@@ -21,8 +21,8 @@ Dagger skill 426 is enough (230 needed), but it doesn't unlock by itself. One of
 ## Gear
 Item level 119, good enough to continue the story.
 - Main Homestead Dagger, off-hand Eminent Dagger (replace this one first).
-- Shneddick +1 head and body; SV +1 hands and legs, and feet judging by the stats.
-- To equip: Potestas Bomblet (ammo, Attack +15, in the Mog Case) and Rajas Ring.
+- Shneddick +1 head; SV +1 body, hands, legs and feet.
+- Also worn (2026-12-25): Potestas Bomblet, Canny Cape, Ethereal Earring, Ulthalam's Ring and Rajas Ring.
 - Weak spots: Ashura Necklace, Amber Earring, Flagellant's Rope. Nothing clearly better is owned.
 - No auction house on a free login campaign account.
 
@@ -37,4 +37,4 @@ Checked on 2026-12-24. Nothing has to go in a hurry: only Wardrobe 2 and the Mog
 - **Owner decides:** about 35 costume and event items. Try an event storage NPC or Porter Moogle first.
 
 ## Next in the game
-Equip the two items above, continue the story, and do Ambuscade alongside it on the easiest difficulty: Kaja Knife, then Tauret, then Mummu or Meghanada armor.
+Continue the story, and do Ambuscade alongside it on the easiest difficulty: Kaja Knife, then Tauret, then Mummu or Meghanada armor.

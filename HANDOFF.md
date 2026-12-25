@@ -1,6 +1,8 @@
 # HANDOFF.md
 
 ## Completed (2026-12-25, last session)
+- Export add-on written in `Windower4/addons/export`; not run in the real game yet (`TASKS.md`, step 17). It does not load at startup.
+- Equipped gear read with GearSwap's `//gs export`; `PLAYING.md` corrected to match. `gear.md` (all owned gear) is local only, listed in `.git/info/exclude`.
 - `launch.sh` shows a warning and waits when Proton VPN isn't connected. `tests/test_launch.sh` covers it and passes; the real dialog was not seen yet (`TASKS.md`, step 16).
 
 ## Completed (2026-12-24)

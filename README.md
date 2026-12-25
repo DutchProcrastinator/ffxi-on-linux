@@ -160,6 +160,14 @@ Balloon and XivParty store a size and position based on the window they first ra
 - XivBar (HP/MP/TP bar): it sits 60 pixels above the bottom edge, on top of the chat log in a large window. `<OffsetY>-150</OffsetY>` in its `data/settings.xml` puts it above the chat; then `//lua reload xivbar`.
 - The game's own buff icons at the top left only grow with the whole interface (`uiscale`). BigBuffs, a small add-on of my own in `Windower4/addons/bigbuffs` (not in this repository), draws 40-pixel icons with timers over them, with XivParty's images. `//bb size 48`, `//bb pos 140 48` and `//bb timers` change it. It no longer loads at startup: the owner didn't like the look. `//lua load bigbuffs` still loads it.
 
+### Export character data
+Export, a small read-only add-on of my own in `Windower4/addons/export` (not in this repository), writes equipped gear, stats, job levels, skills, merits, job points, currencies, all bags, slips and key items to a file in its `data` folder. Tested with a stand-in Windower, not yet in-game.
+1. `//lua load export`
+2. Open the Equipment screen and both Currencies menus once: the game only sends stats and currencies then.
+3. `//export`
+
+Total accuracy and evasion are not included; `/checkparam <me>` shows them in the chat. Don't commit the exported files.
+
 ### Better graphics
 All of this is read at launch. Not yet tested in-game.
 - Draw distance: `config ClippingPlane 20` in `Windower4/scripts/init.txt`. This needs Windower's own Config plugin: add `<plugin>Config</plugin>` to `<autoload>` in `Windower4/settings.xml`, and the launcher should download it at the next start. Without the plugin the line does nothing. The game's own maximum is 1; [a wiki](https://horizonffxi.wiki/Fundamental_Graphical_%26_Interface_Improvements) gives 20 as the maximum and warns that higher values can make the game unstable. Try it live with `//config ClippingPlane 5`. Monsters and players still only appear within 50 yalms: the server doesn't send them further away.

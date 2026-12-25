@@ -20,6 +20,7 @@
 14. Test the new macros (the owner): Alt 6 in the Thief bar (Berserk, Aggressor, Warcry), and that the Warp, XP, CP and XP Band macros put the Rajas Ring back. For Warp, check that 25 seconds is long enough for the loading screen.
 15. In the game (the owner): see `PLAYING.md`, Next in the game.
 16. Check the VPN warning (the owner): disconnect Proton VPN and start the game. A warning should show before Windower; after connecting it should close and the game should start through the VPN.
+17. Test the Export add-on (the owner): see `README.md`, Export character data. Check that stats and both currency lists are filled in and match the game.
 
 ## Active Bugs / Blockers
 - One crash in Windower's `LuaCore.dll` on 2026-12-25, cause only partly known (see `README.md`, Windower's LuaCore). Only act on it if it comes back.
@@ -27,6 +28,7 @@
 - The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
+- [2026-12-25] Export add-on written: saves gear, stats, currencies and items to a file (tested with a stand-in Windower, not in-game).
 - [2026-12-25] `launch.sh` warns when Proton VPN isn't connected, before Windower and PlayOnline start (tested with stand-ins).
 - [2026-12-24] AshenbubsHD-Prime files deleted from XIPivot's `data/DATs`, in Lumoria and in the Steam install (27 GB each, probably sharing disk space).
 - [2026-12-24] Ludusavi backup of the game's and Windower's settings works from Playnite, through a custom entry (`README.md`, Back up settings with Ludusavi). Tested through Playnite's Ludusavi bridge; all copied files match. Restoring was only previewed.
