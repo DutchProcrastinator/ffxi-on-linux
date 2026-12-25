@@ -22,7 +22,9 @@
 16. Check the VPN warning (the owner): disconnect Proton VPN and start the game. A warning should show before Windower; after connecting it should close and the game should start through the VPN.
 
 ## Active Bugs / Blockers
-- None known. The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
+- One crash in Windower's `LuaCore.dll` on 2026-12-25, cause only partly known (see `README.md`, Windower's LuaCore). Only act on it if it comes back.
+- The Config plugin is in the autoload list, but `Config.dll` is not in `Windower4/plugins` and the game does not load it, so `ClippingPlane 20` does nothing yet.
+- The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
 - [2026-12-25] `launch.sh` warns when Proton VPN isn't connected, before Windower and PlayOnline start (tested with stand-ins).

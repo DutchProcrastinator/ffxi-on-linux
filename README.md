@@ -199,6 +199,11 @@ The crash of 2026-12-24 17:54 was a read at address `0x24` in `FFXiMain.dll` (of
 - `AshenbubsHD-Prime` is taken out of `<overlays>` in `Windower4/addons/XIPivot/data/settings.xml` (with the game closed), and its 27 GB folder in `data/DATs` is deleted. Other large texture packs could fill the pool in the same way.
 - [LimitBreak](https://github.com/KraturLabs/LimitBreak) raises the pool to 320 MB, but works only with Ashita, not Windower.
 
+### Windower's LuaCore
+The crash of 2026-12-25 17:51, about 28 seconds after the add-ons loaded, is a different one: a read at `0x06E50000` from code at `0x0D5938F2`. That matches the byte search (`memchr`, offset `0x438F2`) in Windower's `LuaCore.dll`, which runs all Lua add-ons. The search ran into memory it could not read. Almost all its callers are LuaCore's own scanner, which looks for known code in the game's modules, and the address falls inside `FFXiMain.dll` if that was loaded at its usual `0x06640000`.
+
+Not known: why that memory was unreadable, and which add-on, if any, started the search. Wine's debugger crashed too, so there is no stack trace. LuaCore's load address is derived from the match, not logged. It happened once; the same `LuaCore.dll` ran for 3 hours the day before. If it comes back at an address ending in `38F2`, turn off half of the add-ons to find the cause.
+
 ## Tests
 
 ```bash

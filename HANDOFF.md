@@ -14,7 +14,8 @@
 - The macro tests passed on 2026-12-24; the macros have not changed since.
 - The Steam install was not started after the change. Its overlay list also names `XIVision`, which has no folder there, so it may show an error at launch (already so before).
 - The installed macros match `macros.json`.
-- No known open bugs. The crashes of 2026-12-24 are solved (`README.md`, Crashes). Graphics were raised after that, so a new crash can come from those settings: see `README.md`, Better graphics.
+- One new crash on 2026-12-25, in Windower's `LuaCore.dll`, seen once (`README.md`, Windower's LuaCore). The crashes of 2026-12-24 are solved.
+- The raised draw distance is not active: `Config.dll` is missing (`TASKS.md`, blockers).
 - Not confirmed in-game yet (steps in `TASKS.md`):
   - the macros: Warp and the other rings, Mount, Thief Alt 6 (Berserk, Aggressor, Warcry), trusts
   - the raised graphics, the XIVision overlay and the 2400x1350 window
