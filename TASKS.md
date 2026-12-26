@@ -29,7 +29,7 @@
 - The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
-- [2026-12-26] Ring set Ctrl 8 added: Retrace on yourself (Black Mage 55). Not installed (the game was running) and not tested in-game yet.
+- [2026-12-26] Ring set Ctrl 8 added: Retrace on yourself (Black Mage 55). Installed, not tested in-game yet.
 - [2026-12-26] Ring set Ctrl 7 added: Echad Ring, then back to the Jubilee Ring. Not tested in-game yet.
 - [2026-12-26] Warrior bar changed for level 84 with a great axe and Thief subjob. Installed, not tested in-game yet.
 - [2026-12-26] Export add-on lists learned trusts (run in-game: the section is filled in).
