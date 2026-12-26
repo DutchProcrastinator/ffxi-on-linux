@@ -33,7 +33,7 @@ class Macros(unittest.TestCase):
 
     @unittest.skipUnless(RES.is_dir(), "Windower is not installed")
     def test_names_exist(self):
-        for cmd, res in (("ja", "job_abilities"), ("ws", "weapon_skills")):
+        for cmd, res in (("ja", "job_abilities"), ("ws", "weapon_skills"), ("ma", "spells")):
             known = (RES / f"{res}.lua").read_text(encoding="utf-8")
             for job in JOBS.values():
                 for _, *lines in job["ctrl"] + job["alt"]:

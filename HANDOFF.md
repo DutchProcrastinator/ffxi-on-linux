@@ -47,6 +47,7 @@
 **Next step:** if the owner likes it, get the labels of the other maps: OCR with a review of the results, or let a vision model read them. Then run the steps above for all, build with `maps.py build DRIVE_C in out/final <temporary folder>`, and copy into `XIVision-HD` by renaming each file into place (safe while the game runs). Then correct the Real-ESRGAN lines in `README.md`, `TASKS.md` (step 18) and `DECISIONS.md`.
 
 ## Completed (2026-12-26, last session)
+- Ring set Ctrl 8 added: Retrace (needs Black Mage 55, so not usable yet). Not installed, because the game was running: close the game and run `./install-macros.py --force`.
 - Warrior bar changed for level 84 (great axe, Thief subjob) and installed; the macro tests pass. Not tested in-game.
 - Ring set Ctrl 7 added (Echad Ring, then the Jubilee Ring back). Not tested in-game. The game was running, so check that it is installed: close the game and run `./install-macros.py --force`.
 - The owner plans to play Wings of the Goddess as Warrior and level it to 99 along the way; Thief stays available for hard fights.
@@ -70,7 +71,7 @@
 - Playnite's backup runs at launch, not after playing, so it holds the previous session's files. Ludusavi keeps one backup per game.
 - The macro tests passed on 2026-12-26, after the Warrior bar changed.
 - The Steam install was not started after the change. Its overlay list also names `XIVision`, which has no folder there, so it may show an error at launch (already so before).
-- The installed macros match `macros.json`.
+- The installed macros don't have Ctrl 8 (Retrace) of the ring set yet.
 - One new crash on 2026-12-25, in Windower's `LuaCore.dll`, seen once (`README.md`, Windower's LuaCore). The crashes of 2026-12-24 are solved.
 - The raised draw distance is not active: `Config.dll` is missing (`TASKS.md`, blockers).
 - Not confirmed in-game yet (steps in `TASKS.md`):
