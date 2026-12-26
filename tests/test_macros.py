@@ -56,7 +56,7 @@ class Macros(unittest.TestCase):
                     self.assertEqual(lines[i - 2], f'/equip ring2 "{m[1]}"')
                     self.assertGreater(int(lines[i - 1].split()[1]), int(delay[1]))
                     used += 1
-        self.assertEqual(used, 4)
+        self.assertEqual(used, 5)
 
     @unittest.skipUnless(RES.is_dir(), "Windower is not installed")
     def test_trusts(self):

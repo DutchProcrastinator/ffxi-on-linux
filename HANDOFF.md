@@ -2,6 +2,7 @@
 
 ## Completed (2026-12-26, last session)
 - Warrior bar changed for level 84 (great axe, Thief subjob) and installed; the macro tests pass. Not tested in-game.
+- Ring set Ctrl 7 added (Echad Ring, then the Jubilee Ring back). Not tested in-game. The game was running, so check that it is installed: close the game and run `./install-macros.py --force`.
 - The owner plans to play Wings of the Goddess as Warrior and level it to 99 along the way; Thief stays available for hard fights.
 - Suggested, not answered: Cornelia instead of Zeid II in the Damage trust macro (she can be summoned until the March 2027 update).
 

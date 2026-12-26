@@ -133,6 +133,8 @@ The Warrior bar is set up for level 84 with a great axe and Thief as subjob: Stu
 
 The ring set (Ctrl 1-5) is Warp Ring, Echad Ring (XP), Trizek Ring (CP), Emperor Band (XP) and a macro that puts the normal rings back. A ring only works some seconds after you equip it (8 for the Warp Ring, 5 for the others), so the macros wait 11 and 7 seconds. Don't start another macro in that time: it cancels the first one. A macro can't remember what you wore, so the ring it puts back is fixed (Rajas Ring). This also works for Warp: changing zones doesn't stop a macro. It waits 25 seconds, for the 8-second cast and the loading screen; if your ring isn't back after a slow load, press Ctrl 5 or raise that wait. The Warp part is not yet tested in-game. Change the ring names in `macros.json` to your own.
 
+Ctrl 7 in the ring set is the Echad Ring again, but puts the Jubilee Ring back instead of the Rajas Ring, for leveling. Not yet tested in-game.
+
 Ctrl 6 in the ring set is Mount: it calls a random mount you own, and dismounts if you are riding. It needs Windower's MountRoulette add-on. To leave a mount out, type `//mr blacklist add <mount>`. For one fixed mount, use `/mount "Raptor"` in `macros.json` instead. Not yet tested in-game.
 
 The music while riding comes from another Windower add-on, MountMuzzle, which is silent by default. To hear the zone's own music, type `//mm set zone` once; it saves the choice. `//mm set mount` gives the normal mount music. Not yet tested in-game.
