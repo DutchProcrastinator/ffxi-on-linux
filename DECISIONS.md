@@ -38,3 +38,4 @@
 - [2026-12-26] XIVision maps are enlarged with Real-ESRGAN's `realesr-animevideov3` model, at the owner's choice not with Gemini — it runs locally, keeps the layout in place, and kept small labels most readable of the three bundled models. The maps are not committed.
 - [2026-12-26] The Warrior bar follows the character's current level, not level 99 — the owner levels Warrior during Wings of the Goddess, and most level 99 buttons did nothing yet. Raging Rush stays because it comes within reach while leveling.
 - [2026-12-26] Map labels are erased before upscaling and drawn again as text, at the owner's idea — the upscaler misshapes small letters, which shows at the game's zoom.
+- [2026-12-26] Map upscaling is its own project, `ffxi-maps-upscaled` — it has its own goal. SeedVR2 replaced Real-ESRGAN there; new decisions about maps go in that repository.
