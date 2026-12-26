@@ -6,7 +6,7 @@
 
 **Done**
 - Local work folder `map-upscale/` (in `.git/info/exclude`, never commit it; it holds game images):
-  - `ffximap.py`: `decode()` reads a map DAT (8-bit palette or DXT3), `encode()` writes a DXT3 DAT laid out like Remapster's. Read back correctly; not seen in-game.
+  - `ffximap.py`: `decode()` reads a map DAT (8-bit palette or DXT3), `encode()` writes a DXT3 DAT laid out like Remapster's. Read back correctly; the size fix below is not seen in-game yet.
   - `maps.py extract DRIVE_C in [dat...]`: DAT to PNG in `in/`; without names, all 180.
   - `maps.py build DRIVE_C in UPSCALED_DIR OUTPUT_DIR`: PNGs (same names as in `in/`) to DATs. `DRIVE_C` is the Lumoria prefix's `drive_c`.
   - `in/` holds the 5 test maps: Ranguemont Pass `rom_17_111`, Western Altepa Desert `rom_282_127`, Den of Rancor `rom_283_15`, Rabao `rom_283_68`, Windurst Waters [S] `rom_285_48`.
@@ -30,7 +30,9 @@
 
 - North Gustaberg [S] (`ROM/285/40.DAT`) also done, at the owner's request, and installed in `XIVision-HD`; the other 5 files there are still the Real-ESRGAN versions. Labels are readable, but the faint "Drachenfall" is misshapen and the paper shows fine diagonal stripes. Comparison: `map-upscale/compare-seedvr2/north-gustaberg-s.png`.
 
-**Waiting for:** the owner checks North Gustaberg [S] in-game.
+- First in-game try: the map was drawn 4x too large. Cause: the record after the image also stores the size (`00 02 00 02` for 512x512) and `encode()` left it unchanged. Fixed in `ffximap.py`: apart from the image, the output now equals Remapster's byte for byte (checked on `ROM/282/123.DAT`). All 6 files in `XIVision-HD` were rebuilt and reinstalled.
+
+**Waiting for:** the owner checks the corrected North Gustaberg [S] in-game.
 
 **Uncommitted:** nothing; `src-ref/` is untracked on purpose.
 
