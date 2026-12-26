@@ -1,5 +1,41 @@
 # HANDOFF.md
 
+## Resume here
+
+**Goal:** the owner wants XIVision's map images sharper in the game, in bulk and automated. XIVision's maps are 512x512, Remapster's 2048x2048. 180 XIVision maps match a game file and have no Remapster version. First a test with 5 maps, then the rest if the owner likes them.
+
+**Done**
+- Local work folder `map-upscale/` (in `.git/info/exclude`, never commit it; it holds game images):
+  - `ffximap.py`: `decode()` reads a map DAT (8-bit palette or DXT3), `encode()` writes a DXT3 DAT laid out like Remapster's. Read back correctly; not seen in-game.
+  - `maps.py extract DRIVE_C in [dat...]`: DAT to PNG in `in/`; without names, all 180.
+  - `maps.py build DRIVE_C in UPSCALED_DIR OUTPUT_DIR`: PNGs (same names as in `in/`) to DATs. `DRIVE_C` is the Lumoria prefix's `drive_c`.
+  - `in/` holds the 5 test maps: Ranguemont Pass `rom_17_111`, Western Altepa Desert `rom_282_127`, Den of Rancor `rom_283_15`, Rabao `rom_283_68`, Windurst Waters [S] `rom_285_48`.
+- Real-ESRGAN versions of those 5 are installed as the overlay `XIVision-HD` in XIPivot's `data/DATs`, listed before `XIVision` in `data/settings.xml` (backup: `settings.xml.bak-xivision-hd`). They are still installed.
+- Antigravity's CLI (`agy` 1.6.1, already signed in) tried on Rabao only: 35 seconds, 1024x1024 JPEG, crisp and correctly spelled text, nothing moved by eye (not measured: numpy is missing). Result: `map-upscale/rabao-antigravity-raw.jpg`, comparison in `rabao-antigravity.png`.
+
+**Decisions and dead ends**
+- Real-ESRGAN: the owner says it "looks horrible" (misshapen letters, smeared paper). The two other bundled models did worse on text. Don't do the other 175 with it.
+- `agy` has no size setting, only an aspect ratio, so 1024x1024 is what it gives. It worked in an empty folder holding only `map.png`, with: `agy --mode accept-edits --new-project --output-format json -p "<prompt>"`. The prompt: use the built-in image generation tool exactly once with map.png as input, square 1:1, "Faithful high-resolution remaster of this exact game map. Keep every line, icon, grid line, color and label in exactly the same position and proportions, edge to edge, same crop. Keep all text spelled exactly as in the input and redraw it crisply. Add nothing, remove nothing.", save unmodified as out.png, no other upscaler or script.
+- Unknown: the image quota (some Pro users report early limits) and whether Google's terms allow bulk use.
+- Alternative: Gemini API (`gemini-nano-banana-3`, 2048x2048, about $0.05 per map, $9 for 180, needs a key with billing; the owner has not chosen it).
+
+**SeedVR2 7B, local (2026-12-26)**
+- All 5 test maps done at 2048x2048, about 16 seconds each (all 180: about 50 minutes). Results in `map-upscale/out/seedvr2-7b/`, comparisons in `map-upscale/compare-seedvr2/`. Not installed in the game.
+- Much sharper than Real-ESRGAN, and no measurable shift against the originals (whole-image check, steps of 2 pixels). Weak points: some small labels get a wrong letter (Llewellyn became "Llewallyn", Mindala-Andola "Mindsla-Andola", Door "Ooor"), and the paper shows speckles.
+- Color setting `wavelet`; the default `lab` turned blue labels purple.
+- Model files are in ComfyUI's shared model folders (`diffusion_models/seedvr2_7b_int8_convrot.safetensors`, `vae/seedvr2_ema_vae_fp16.safetensors`), checksums verified.
+- Run: ComfyUI must listen on port 8199. A separate temporary one was used, with the owner's own ComfyUI settings untouched; it is stopped now. In the installed ComfyUI folder (`~/ComfyUI-Installs/*/ComfyUI`): `T=$(mktemp -d); mkdir $T/{in,out,user,temp}; printf 'shared:\n  base_path: %s/ComfyUI-Shared/models\n  vae: vae\n  diffusion_models: diffusion_models\n' "$HOME" > $T/paths.yaml; .venv/bin/python main.py --listen 127.0.0.1 --port 8199 --disable-auto-launch --disable-all-custom-nodes --disable-api-nodes --extra-model-paths-config $T/paths.yaml --input-directory $T/in --output-directory $T/out --user-directory $T/user --temp-directory $T/temp --database-url sqlite:///:memory:` (in the background). Then in `map-upscale/`: `python3 -B seedvr2.py in out/seedvr2-7b`. It skips finished maps.
+- The "Tiled VAE decoding" out-of-memory warning in its log is harmless.
+- Ask before downloading models: the owner chose to download the 7B file personally.
+
+- North Gustaberg [S] (`ROM/285/40.DAT`) also done, at the owner's request, and installed in `XIVision-HD`; the other 5 files there are still the Real-ESRGAN versions. Labels are readable, but the faint "Drachenfall" is misshapen and the paper shows fine diagonal stripes. Comparison: `map-upscale/compare-seedvr2/north-gustaberg-s.png`.
+
+**Waiting for:** the owner checks North Gustaberg [S] in-game.
+
+**Uncommitted:** nothing; `src-ref/` is untracked on purpose.
+
+**Next step:** if the owner likes it, run `maps.py build` on `out/seedvr2-7b` and replace the files in `XIVision-HD` with the game closed; then do the other 174. If the wrong letters bother the owner, run the other 4 maps through Antigravity instead and compare. Afterwards correct the Real-ESRGAN lines in `README.md`, `TASKS.md` (step 18) and `DECISIONS.md`.
+
 ## Completed (2026-12-26, last session)
 - Warrior bar changed for level 84 (great axe, Thief subjob) and installed; the macro tests pass. Not tested in-game.
 - Ring set Ctrl 7 added (Echad Ring, then the Jubilee Ring back). Not tested in-game. The game was running, so check that it is installed: close the game and run `./install-macros.py --force`.
@@ -7,7 +43,7 @@
 - Suggested, not answered: Cornelia instead of Zeid II in the Damage trust macro (she can be summoned until the March 2027 update).
 
 ## Completed (2026-12-26)
-- 5 XIVision maps enlarged to 2048x2048 with Real-ESRGAN and installed as the XIPivot overlay `XIVision-HD`; not seen in-game yet (`TASKS.md`, step 18). Undo: take `XIVision-HD` out of `<overlays>`.
+- 5 XIVision maps enlarged to 2048x2048 with Real-ESRGAN and installed as the XIPivot overlay `XIVision-HD`; the owner rejected the result (see Resume here). Undo: take `XIVision-HD` out of `<overlays>`.
 
 ## Completed (2026-12-25)
 - Export add-on written in `Windower4/addons/export`; works in-game, only the currency amounts are not compared with the menus yet (`TASKS.md`, step 17). It does not load at startup. The newest file in its `data` folder is the best source for gear, stats and items.
