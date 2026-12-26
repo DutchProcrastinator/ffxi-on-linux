@@ -129,6 +129,8 @@ Macro menus on the trackpads were tried and removed: Steam's on-screen menu does
 2. Run `./install-macros.py`. Thief goes to book 1, Warrior to book 2, both in set 1. The rings go to set 2 of both books, the trusts to set 3. Use `--thf` and `--war` for other books.
 3. In the game: `/macro book 1` for Thief, `/macro book 2` for Warrior.
 
+The Warrior bar is set up for level 84 with a great axe and Thief as subjob: Sturmwind, Keen Edge, Raging Rush (these need great axe skill) and Armor Break, plus Sneak Attack, Trick Attack and Flee. Alt 5 equips the Jubilee Ring for faster skill gains. Not yet tested in-game.
+
 The ring set (Ctrl 1-5) is Warp Ring, Echad Ring (XP), Trizek Ring (CP), Emperor Band (XP) and a macro that puts the normal rings back. A ring only works some seconds after you equip it (8 for the Warp Ring, 5 for the others), so the macros wait 11 and 7 seconds. Don't start another macro in that time: it cancels the first one. A macro can't remember what you wore, so the ring it puts back is fixed (Rajas Ring). This also works for Warp: changing zones doesn't stop a macro. It waits 25 seconds, for the 8-second cast and the loading screen; if your ring isn't back after a slow load, press Ctrl 5 or raise that wait. The Warp part is not yet tested in-game. Change the ring names in `macros.json` to your own.
 
 Ctrl 6 in the ring set is Mount: it calls a random mount you own, and dismounts if you are riding. It needs Windower's MountRoulette add-on. To leave a mount out, type `//mr blacklist add <mount>`. For one fixed mount, use `/mount "Raptor"` in `macros.json` instead. Not yet tested in-game.

@@ -33,21 +33,21 @@
       ["Berserk", "/ja \"Berserk\" <me>"],
       ["Warcry", "/ja \"Warcry\" <me>"],
       ["Aggress", "/ja \"Aggressor\" <me>"],
-      ["Upheavl", "/ws \"Upheaval\" <t>"],
-      ["Ukko", "/ws \"Ukko's Fury\" <t>"],
+      ["Sturmwd", "/ws \"Sturmwind\" <t>"],
+      ["KeenEdg", "/ws \"Keen Edge\" <t>"],
       ["RagRush", "/ws \"Raging Rush\" <t>"],
       ["ArmorBr", "/ws \"Armor Break\" <t>"],
-      ["FellClv", "/ws \"Fell Cleave\" <t>"],
-      ["Tomahwk", "/ja \"Tomahawk\" <t>"]
+      ["SA", "/ja \"Sneak Attack\" <me>"],
+      ["TA", "/ja \"Trick Attack\" <me>"]
     ],
     "alt": [
       ["Defendr", "/ja \"Defender\" <me>"],
       ["Retal", "/ja \"Retaliation\" <me>"],
       ["Restrnt", "/ja \"Restraint\" <me>"],
-      ["BloodRg", "/ja \"Blood Rage\" <me>"],
-      ["WarChg", "/ja \"Warrior's Charge\" <me>"],
+      ["Flee", "/ja \"Flee\" <me>"],
+      ["Jubilee", "/equip ring2 \"Jubilee Ring\""],
       ["Mighty", "/ja \"Mighty Strikes\" <me>"],
-      ["Brazen", "/ja \"Brazen Rush\" <me>"],
+      [""],
       ["Ranged", "/ra <t>"],
       ["Attack", "/attack <t>"],
       ["Assist", "/assist <stpc>"]

@@ -1,9 +1,14 @@
 # HANDOFF.md
 
+## Completed (2026-12-26, last session)
+- Warrior bar changed for level 84 (great axe, Thief subjob) and installed; the macro tests pass. Not tested in-game.
+- The owner plans to play Wings of the Goddess as Warrior and level it to 99 along the way; Thief stays available for hard fights.
+- Suggested, not answered: Cornelia instead of Zeid II in the Damage trust macro (she can be summoned until the March 2027 update).
+
 ## Completed (2026-12-26)
 - 5 XIVision maps enlarged to 2048x2048 with Real-ESRGAN and installed as the XIPivot overlay `XIVision-HD`; not seen in-game yet (`TASKS.md`, step 18). Undo: take `XIVision-HD` out of `<overlays>`.
 
-## Completed (2026-12-25, last session)
+## Completed (2026-12-25)
 - Export add-on written in `Windower4/addons/export`; works in-game, only the currency amounts are not compared with the menus yet (`TASKS.md`, step 17). It does not load at startup. The newest file in its `data` folder is the best source for gear, stats and items.
 - Equipped gear read with GearSwap's `//gs export`; `PLAYING.md` corrected to match. `gear.md` (all owned gear) is local only, listed in `.git/info/exclude`.
 - `launch.sh` shows a warning and waits when Proton VPN isn't connected. `tests/test_launch.sh` covers it and passes; the real dialog was not seen yet (`TASKS.md`, step 16).
@@ -16,7 +21,7 @@
 ## Current State
 - Everything is pushed to `main`, except `src-ref/`: untracked Lumoria source code for reference, not part of this project.
 - Playnite's backup runs at launch, not after playing, so it holds the previous session's files. Ludusavi keeps one backup per game.
-- The macro tests passed on 2026-12-24; the macros have not changed since.
+- The macro tests passed on 2026-12-26, after the Warrior bar changed.
 - The Steam install was not started after the change. Its overlay list also names `XIVision`, which has no folder there, so it may show an error at launch (already so before).
 - The installed macros match `macros.json`.
 - One new crash on 2026-12-25, in Windower's `LuaCore.dll`, seen once (`README.md`, Windower's LuaCore). The crashes of 2026-12-24 are solved.

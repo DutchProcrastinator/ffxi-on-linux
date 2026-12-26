@@ -6,7 +6,7 @@
 ## Immediate Next Steps
 1. Test the macros in-game (the owner): Thief is book 1, Warrior book 2, rings are set 2 and trusts set 3 of both. Check above all the Warp, XP and CP macros, and whether the 6-second waits in the trust macros are long enough.
 2. Check that the XIVision message at launch is gone and the maps show (the owner).
-3. Adjust the Warrior macros to the character's level, weapon and subjob.
+3. Test the Warrior bar (the owner): book 2, set 1, with a great axe and Thief subjob. At level 99, put Upheaval, Ukko's Fury, Fell Cleave, Blood Rage, Brazen Rush, Tomahawk and Warrior's Charge back once they are unlocked.
 4. Check that the 2400x1350 window fits the screen and nothing is stretched (the owner).
 5. Test the mount macro (the owner): Ctrl 6 in set 2 should mount, and dismount on a second press. The zone's music should keep playing (type `//mm set zone` once if the game was already running on 2026-12-24).
 6. Check the updated add-ons (the owner): no errors at launch, the XIPivot overlays still show, `//sbl list` shows the block list, and `//cr` opens Chronicle.
@@ -29,6 +29,7 @@
 - The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
+- [2026-12-26] Warrior bar changed for level 84 with a great axe and Thief subjob. Installed, not tested in-game yet.
 - [2026-12-26] Export add-on lists learned trusts (run in-game: the section is filled in).
 - [2026-12-25] Export add-on written: saves gear, stats, currencies and items to a file (run in-game: all sections filled in, attributes match the worn gear).
 - [2026-12-25] `launch.sh` warns when Proton VPN isn't connected, before Windower and PlayOnline start (tested with stand-ins).
