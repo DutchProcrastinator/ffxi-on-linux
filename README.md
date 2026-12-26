@@ -137,6 +137,8 @@ Ctrl 7 in the ring set is the Echad Ring again, but puts the Jubilee Ring back i
 
 Ctrl 8 in the ring set casts Retrace on yourself: it takes you to your nation of allegiance in the past. It needs Black Mage level 55, 150 MP and the learned spell; on other jobs the button does nothing useful. Not yet tested in-game.
 
+Ctrl 9 in the ring set uses a scroll of Instant Retrace, which holds the same spell. You need the scroll in your inventory. Not yet tested in-game.
+
 Ctrl 6 in the ring set is Mount: it calls a random mount you own, and dismounts if you are riding. It needs Windower's MountRoulette add-on. To leave a mount out, type `//mr blacklist add <mount>`. For one fixed mount, use `/mount "Raptor"` in `macros.json` instead. Not yet tested in-game.
 
 The music while riding comes from another Windower add-on, MountMuzzle, which is silent by default. To hear the zone's own music, type `//mm set zone` once; it saves the choice. `//mm set mount` gives the normal mount music. Not yet tested in-game.

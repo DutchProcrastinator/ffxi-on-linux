@@ -47,6 +47,7 @@
 **Next step:** if the owner likes it, get the labels of the other maps: OCR with a review of the results, or let a vision model read them. Then run the steps above for all, build with `maps.py build DRIVE_C in out/final <temporary folder>`, and copy into `XIVision-HD` by renaming each file into place (safe while the game runs). Then correct the Real-ESRGAN lines in `README.md`, `TASKS.md` (step 18) and `DECISIONS.md`.
 
 ## Completed (2026-12-26, last session)
+- Ring set Ctrl 9 added: uses an Instant Retrace scroll (none owned in the latest export). Installed, not tested in-game.
 - Ring set Ctrl 8 added: Retrace (needs Black Mage 55, so not usable yet). Installed, not tested in-game.
 - Warrior bar changed for level 84 (great axe, Thief subjob) and installed; the macro tests pass. Not tested in-game.
 - Ring set Ctrl 7 added (Echad Ring, then the Jubilee Ring back). Installed, not tested in-game.

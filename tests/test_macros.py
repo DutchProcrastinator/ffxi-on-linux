@@ -52,6 +52,9 @@ class Macros(unittest.TestCase):
                 if m := re.match(r'/equip ring[12] "(.+)"', line):
                     self.assertIn(f'en="{m[1]}"', items)
                 if m := re.match(r'/item "(.+)" <me>', line):
+                    if m[1].startswith("Instant "):  # a scroll: nothing to equip or wait for
+                        self.assertIn(f'en="{m[1]}"', items)
+                        continue
                     delay = re.search(rf'en="{re.escape(m[1])}".*?cast_delay=(\d+)', items)
                     self.assertEqual(lines[i - 2], f'/equip ring2 "{m[1]}"')
                     self.assertGreater(int(lines[i - 1].split()[1]), int(delay[1]))

@@ -64,7 +64,7 @@
       ["Mount", "/console mr"],
       ["XP Jub", "/equip ring2 \"Echad Ring\"", "/wait 7", "/item \"Echad Ring\" <me>", "/wait 4", "/equip ring2 \"Jubilee Ring\""],
       ["Retrace", "/ma \"Retrace\" <me>"],
-      [""],
+      ["RetrScr", "/item \"Instant Retrace\" <me>"],
       [""]
     ],
     "alt": [
