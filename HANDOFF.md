@@ -6,10 +6,10 @@
 
 **Done**
 - Local work folder `map-upscale/` (in `.git/info/exclude`, never commit it; it holds game images):
-  - `ffximap.py`: `decode()` reads a map DAT (8-bit palette or DXT3), `encode()` writes a DXT3 DAT laid out like Remapster's. Read back correctly; the size fix below is not seen in-game yet.
+  - `ffximap.py`: `decode()` reads a map DAT (8-bit palette or DXT3), `encode()` writes a DXT3 DAT laid out like Remapster's. The size fix below is not seen in-game yet. It can convert all 180 maps (tested with dummy images); only `ROM/242/60`-`62.DAT`, not among the 180, are unsupported.
   - `maps.py extract DRIVE_C in [dat...]`: DAT to PNG in `in/`; without names, all 180.
   - `maps.py build DRIVE_C in UPSCALED_DIR OUTPUT_DIR`: PNGs (same names as in `in/`) to DATs. `DRIVE_C` is the Lumoria prefix's `drive_c`.
-  - `in/` holds the 5 test maps: Ranguemont Pass `rom_17_111`, Western Altepa Desert `rom_282_127`, Den of Rancor `rom_283_15`, Rabao `rom_283_68`, Windurst Waters [S] `rom_285_48`.
+  - `in/` holds North Gustaberg [S] `rom_285_40` and the 5 test maps: Ranguemont Pass `rom_17_111`, Western Altepa Desert `rom_282_127`, Den of Rancor `rom_283_15`, Rabao `rom_283_68`, Windurst Waters [S] `rom_285_48`.
 - Real-ESRGAN versions of those 5 are installed as the overlay `XIVision-HD` in XIPivot's `data/DATs`, listed before `XIVision` in `data/settings.xml` (backup: `settings.xml.bak-xivision-hd`). They are still installed.
 - Antigravity's CLI (`agy` 1.6.1, already signed in) tried on Rabao only: 35 seconds, 1024x1024 JPEG, crisp and correctly spelled text, nothing moved by eye (not measured: numpy is missing). Result: `map-upscale/rabao-antigravity-raw.jpg`, comparison in `rabao-antigravity.png`.
 
@@ -20,7 +20,7 @@
 - Alternative: Gemini API (`gemini-nano-banana-3`, 2048x2048, about $0.05 per map, $9 for 180, needs a key with billing; the owner has not chosen it).
 
 **SeedVR2 7B, local (2026-12-26)**
-- All 5 test maps done at 2048x2048, about 16 seconds each (all 180: about 50 minutes). Results in `map-upscale/out/seedvr2-7b/`, comparisons in `map-upscale/compare-seedvr2/`. Not installed in the game.
+- All 5 test maps done at 2048x2048, about 16 seconds each (all 180: about 50 minutes). Results in `map-upscale/out/seedvr2-7b/`, comparisons in `map-upscale/compare-seedvr2/`. These 5 are not installed in the game.
 - Much sharper than Real-ESRGAN, and no measurable shift against the originals (whole-image check, steps of 2 pixels). Weak points: some small labels get a wrong letter (Llewellyn became "Llewallyn", Mindala-Andola "Mindsla-Andola", Door "Ooor"), and the paper shows speckles.
 - Color setting `wavelet`; the default `lab` turned blue labels purple.
 - Model files are in ComfyUI's shared model folders (`diffusion_models/seedvr2_7b_int8_convrot.safetensors`, `vae/seedvr2_ema_vae_fp16.safetensors`), checksums verified.
@@ -32,11 +32,19 @@
 
 - First in-game try: the map was drawn 4x too large. Cause: the record after the image also stores the size (`00 02 00 02` for 512x512) and `encode()` left it unchanged. Fixed in `ffximap.py`: apart from the image, the output now equals Remapster's byte for byte (checked on `ROM/282/123.DAT`). All 6 files in `XIVision-HD` were rebuilt and reinstalled.
 
-**Waiting for:** the owner checks the corrected North Gustaberg [S] in-game.
+- The owner confirmed that the map now fits. In-game it is zoomed in more than in the preview, so the misshapen letters and stripes stood out.
 
-**Uncommitted:** nothing; `src-ref/` is untracked on purpose.
+**Labels drawn as real text (2026-12-26)**
+- `map-upscale/labels.py`: `fit` matches font, size, position and color of each label to the original pixels, `clean` erases the labels and smooths the palette dithering (the cause of the diagonal stripes), `draw` puts the labels on the upscaled map at full size. Run it with ComfyUI's Python (`~/ComfyUI-Installs/*/ComfyUI/.venv/bin/python`, has numpy and scipy).
+- XIVision's own labels are Tahoma, 10 pixels; the game's old-style names are close to P052 (not identical).
+- Per map: the plain upscale (`out/seedvr2-7b`), `fit`, `clean` to `clean/`, `seedvr2.py clean out/seedvr2-7b-clean`, then `draw` to `out/final/`. Icons and the border with grid letters come from the plain upscale, because smoothing damages them. So two upscales per map, about 35 seconds.
+- Input per map: `labels/<map>.json`, with style, text and box of each label. For North Gustaberg [S] these were read by eye, not by OCR. No OCR program is installed.
+- Dead end: smoothing the dithering only away from edges gives whiskers along the coastlines. `EDGE` in `labels.py` must stay above their contrast.
+- North Gustaberg [S] is done this way and installed in `XIVision-HD`; the previous version is in `map-upscale/dat/installed-before-labels/`. Known flaws: the coastlines are a little softer, and the worn "15" on the right border looks like "19".
 
-**Next step:** if the owner likes it, run `maps.py build` on `out/seedvr2-7b` and replace the files in `XIVision-HD` with the game closed; then do the other 174. If the wrong letters bother the owner, run the other 4 maps through Antigravity instead and compare. Afterwards correct the Real-ESRGAN lines in `README.md`, `TASKS.md` (step 18) and `DECISIONS.md`.
+**Waiting for the owner:** look at this version in-game (reopen the map, or restart the game).
+
+**Next step:** if the owner likes it, get the labels of the other maps: OCR with a review of the results, or let a vision model read them. Then run the steps above for all, build with `maps.py build DRIVE_C in out/final <temporary folder>`, and copy into `XIVision-HD` by renaming each file into place (safe while the game runs). Then correct the Real-ESRGAN lines in `README.md`, `TASKS.md` (step 18) and `DECISIONS.md`.
 
 ## Completed (2026-12-26, last session)
 - Warrior bar changed for level 84 (great axe, Thief subjob) and installed; the macro tests pass. Not tested in-game.

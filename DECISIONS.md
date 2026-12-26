@@ -37,3 +37,4 @@
 - [2026-12-25] The VPN warning holds the launch instead of only notifying — the game must start after the VPN connects to use it. It checks for the `proton0` device, so an open but disconnected Proton app also warns. If the dialog can't be shown, the game still starts.
 - [2026-12-26] XIVision maps are enlarged with Real-ESRGAN's `realesr-animevideov3` model, at the owner's choice not with Gemini — it runs locally, keeps the layout in place, and kept small labels most readable of the three bundled models. The maps are not committed.
 - [2026-12-26] The Warrior bar follows the character's current level, not level 99 — the owner levels Warrior during Wings of the Goddess, and most level 99 buttons did nothing yet. Raging Rush stays because it comes within reach while leveling.
+- [2026-12-26] Map labels are erased before upscaling and drawn again as text, at the owner's idea — the upscaler misshapes small letters, which shows at the game's zoom.
