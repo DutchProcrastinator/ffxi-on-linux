@@ -1,5 +1,8 @@
 # HANDOFF.md
 
+## Completed (2026-12-26)
+- 5 XIVision maps enlarged to 2048x2048 with Real-ESRGAN and installed as the XIPivot overlay `XIVision-HD`; not seen in-game yet (`TASKS.md`, step 18). Undo: take `XIVision-HD` out of `<overlays>`.
+
 ## Completed (2026-12-25, last session)
 - Export add-on written in `Windower4/addons/export`; works in-game, only the currency amounts are not compared with the menus yet (`TASKS.md`, step 17). It does not load at startup. The newest file in its `data` folder is the best source for gear, stats and items.
 - Equipped gear read with GearSwap's `//gs export`; `PLAYING.md` corrected to match. `gear.md` (all owned gear) is local only, listed in `.git/info/exclude`.

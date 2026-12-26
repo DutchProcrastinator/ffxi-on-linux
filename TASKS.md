@@ -21,6 +21,7 @@
 15. In the game (the owner): see `PLAYING.md`, Next in the game.
 16. Check the VPN warning (the owner): disconnect Proton VPN and start the game. A warning should show before Windower; after connecting it should close and the game should start through the VPN.
 17. Compare a few currency amounts in the export with the game's Currencies menus (the owner). The rest of the Export add-on works.
+18. Check the 5 enlarged maps (the owner): Ranguemont Pass, Rabao, Western Altepa Desert, Den of Rancor and Windurst Waters [S]. They should look sharp, with the position marker in the right place. If good, do the other 175. Work files are in `map-upscale/` (local only).
 
 ## Active Bugs / Blockers
 - One crash in Windower's `LuaCore.dll` on 2026-12-25, cause only partly known (see `README.md`, Windower's LuaCore). Only act on it if it comes back.
