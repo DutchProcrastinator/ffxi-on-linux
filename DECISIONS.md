@@ -42,3 +42,4 @@
 - [2026-12-27] The XP bar is Windower's own BarFiller, not a new add-on — it already does what is needed. Its bug is fixed in the local copy, because add-ons are not committed here.
 - [2026-12-27] GameTime no longer loads at startup — the owner doesn't want the day and moon bar. Its files stay in the Windower folder.
 - [2026-12-27] Left trigger (Ctrl) is the general bar, right trigger (Alt) the attacks, at the owner's request — the general bar is the same in sets 1 and 2, and the job's other abilities moved to the right trigger in set 2. Replaces the separate ring set.
+- [2026-12-27] Missing Balloon symbols are fixed by registering Meiryo in the prefix, not by changing the theme's font — it is the font the themes are made for, and add-on updates would undo a theme edit.

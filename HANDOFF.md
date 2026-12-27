@@ -5,6 +5,7 @@
 - Files: `macros.json`, `install-macros.py`, `tests/test_macros.py`, `README.md`, `PLAYING.md`, `TASKS.md`, `DECISIONS.md`.
 
 ## Current State
+- Balloon showed ♪ as a box: Meiryo was not registered in the prefix. `register-fonts.py` fixes it, with the game closed; applied if `/mnt/Games/Lumoria/pfx/system.reg.bak-fonts` exists. Not tested in-game (`TASKS.md`, step 20).
 - Everything is pushed to `main`, except `src-ref/`: untracked Lumoria source code for reference, not part of this project.
 - No failing tests known. Only the macro tests were run this session.
 - Not confirmed in-game yet: the macros, XP bar, GameTime removal, graphics, add-on and window changes (steps in `TASKS.md`), and `type-password.py` in PlayOnline.

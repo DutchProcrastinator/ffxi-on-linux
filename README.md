@@ -178,6 +178,9 @@ Balloon and XivParty store a size and position based on the window they first ra
 - XivBar (HP/MP/TP bar): it sits 60 pixels above the bottom edge, on top of the chat log in a large window. `<OffsetY>-150</OffsetY>` in its `data/settings.xml` puts it above the chat; then `//lua reload xivbar`.
 - The game's own buff icons at the top left only grow with the whole interface (`uiscale`). BigBuffs, a small add-on of my own in `Windower4/addons/bigbuffs` (not in this repository), draws 40-pixel icons with timers over them, with XivParty's images. `//bb size 48`, `//bb pos 140 48` and `//bb timers` change it. It no longer loads at startup: the owner didn't like the look. `//lua load bigbuffs` still loads it.
 
+### Missing symbols in Balloon
+Symbols such as ♪ showed as a box in the speech balloons ([Balloon issue 7](https://github.com/StarlitGhost/Balloon/issues/7)). The themes use Meiryo. Here its files were in the prefix's `windows/Fonts`, but not registered, and Balloon then falls back to a font without those symbols. With the game closed, run `./register-fonts.py /mnt/Games/Lumoria/pfx` (your prefix folder); it keeps a backup, `system.reg.bak-fonts`. Balloon's text then also looks as its theme intends. Not yet tested in-game.
+
 ### XP bar
 [BarFiller](https://github.com/Windower/Lua/tree/live/addons/barfiller), from Windower's own add-on collection, shows a bar at the top center with job, level, XP, XP to the next level and XP per hour. It loads through `lua load barfiller` in `Windower4/scripts/init.txt`. Tested with a stand-in Windower, not in-game yet.
 - The bar centers itself but its text does not: in `data/settings.xml`, set X under `<Texts><Exp><Pos>` to half the window width minus 242 (958 for 2400 pixels).

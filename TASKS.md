@@ -24,12 +24,15 @@
 18. Map upscaling moved to [ffxi-maps-upscaled](https://github.com/DutchProcrastinator/ffxi-maps-upscaled); its tasks are there.
 19. Check the XP bar (the owner): `//lua load barfiller`, change zones once, then gain some XP. The text should sit right under the bar at the top center. At the next start, the day and moon bar (GameTime) should be gone.
 
+20. Check the symbols in Balloon (the owner): close the game, start it again, and talk to someone whose line ends in ♪. It should show as a note, in the Meiryo font. See `README.md`, Missing symbols in Balloon.
+
 ## Active Bugs / Blockers
 - One crash in Windower's `LuaCore.dll` on 2026-12-25, cause only partly known (see `README.md`, Windower's LuaCore). Only act on it if it comes back.
 - The Config plugin is in the autoload list, but `Config.dll` is not in `Windower4/plugins` and the game does not load it, so `ClippingPlane 20` does nothing yet.
 - The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
+- [2026-12-27] `register-fonts.py` registers Meiryo, so Balloon can show ♪ (tested on a copy of the registry, not in-game).
 - [2026-12-27] Macro bars split by trigger: left for rings and mount, right for attacks (set 1) and support (set 2). Not tested in-game yet.
 - [2026-12-27] XP bar added with the BarFiller add-on, with a bug fixed in the local copy (tested with a stand-in Windower, not in-game).
 - [2026-12-27] GameTime (clock, day and moon) taken out of Windower's autoload list. Not seen in-game yet.
