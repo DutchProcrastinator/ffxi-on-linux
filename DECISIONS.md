@@ -39,3 +39,5 @@
 - [2026-12-26] The Warrior bar follows the character's current level, not level 99 — the owner levels Warrior during Wings of the Goddess, and most level 99 buttons did nothing yet. Raging Rush stays because it comes within reach while leveling.
 - [2026-12-26] Map labels are erased before upscaling and drawn again as text, at the owner's idea — the upscaler misshapes small letters, which shows at the game's zoom.
 - [2026-12-26] Map upscaling is its own project, `ffxi-maps-upscaled` — it has its own goal. SeedVR2 replaced Real-ESRGAN there; new decisions about maps go in that repository.
+- [2026-12-27] The XP bar is Windower's own BarFiller, not a new add-on — it already does what is needed. Its bug is fixed in the local copy, because add-ons are not committed here.
+- [2026-12-27] GameTime no longer loads at startup — the owner doesn't want the day and moon bar. Its files stay in the Windower folder.

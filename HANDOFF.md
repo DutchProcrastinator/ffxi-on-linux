@@ -1,9 +1,13 @@
 # HANDOFF.md
 
+## Completed (2026-12-27, last session)
+- XP bar: BarFiller installed, fixed and set to load from `init.txt` (`README.md`, XP bar). Not tested in-game (`TASKS.md`, step 19).
+- GameTime taken out of the autoload list in Windower's `settings.xml` while the game was running: check that the change is still there after the game closes. Backups of both files are in `~/.local/state/ffxi-on-linux/`.
+
 ## Map upscaling
 Moved to its own project, [ffxi-maps-upscaled](https://github.com/DutchProcrastinator/ffxi-maps-upscaled) (`~/Documents/Projects/ffxi-maps-upscaled`), with the local `map-upscale/` folder. Continue it there.
 
-## Completed (2026-12-26, last session)
+## Completed (2026-12-26, later session)
 - Ring set Ctrl 9 added: uses an Instant Retrace scroll (none owned in the latest export). Installed, not tested in-game.
 - Ring set Ctrl 8 added: Retrace (needs Black Mage 55, so not usable yet). Installed, not tested in-game.
 - Warrior bar changed for level 84 (great axe, Thief subjob) and installed; the macro tests pass. Not tested in-game.

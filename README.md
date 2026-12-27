@@ -168,6 +168,13 @@ Balloon and XivParty store a size and position based on the window they first ra
 - XivBar (HP/MP/TP bar): it sits 60 pixels above the bottom edge, on top of the chat log in a large window. `<OffsetY>-150</OffsetY>` in its `data/settings.xml` puts it above the chat; then `//lua reload xivbar`.
 - The game's own buff icons at the top left only grow with the whole interface (`uiscale`). BigBuffs, a small add-on of my own in `Windower4/addons/bigbuffs` (not in this repository), draws 40-pixel icons with timers over them, with XivParty's images. `//bb size 48`, `//bb pos 140 48` and `//bb timers` change it. It no longer loads at startup: the owner didn't like the look. `//lua load bigbuffs` still loads it.
 
+### XP bar
+[BarFiller](https://github.com/Windower/Lua/tree/live/addons/barfiller), from Windower's own add-on collection, shows a bar at the top center with job, level, XP, XP to the next level and XP per hour. It loads through `lua load barfiller` in `Windower4/scripts/init.txt`. Tested with a stand-in Windower, not in-game yet.
+- The bar centers itself but its text does not: in `data/settings.xml`, set X under `<Texts><Exp><Pos>` to half the window width minus 242 (958 for 2400 pixels).
+- It shows 0/0 until the game sends the XP numbers, for example after changing zones.
+- Version 0.2.5 lets the bar drop back when you gain XP past half a level: `exp_msg` in `statics.lua` compares with the XP left instead of the level's total. Fixed in my copy only; a fresh download needs the fix again.
+- `//bf visible` hides or shows it, `//bf clear` resets the counters.
+
 ### Export character data
 Export, a small read-only add-on of my own in `Windower4/addons/export` (not in this repository), writes equipped gear, stats, job levels, skills, merits, job points, learned trusts, currencies, all bags, slips and key items to a file in its `data` folder. Works in-game (2026-12-25): every section is filled in, and the attribute bonuses equal the sum of the worn gear. The currency amounts have not been compared with the game's menus yet. The trusts section works in-game too (2026-12-26).
 1. `//lua load export`
