@@ -36,9 +36,17 @@ def macro(name, *lines):
     return bytes(4) + body + field(name, NAME) + b"\0"
 
 
-def build(job):
-    rows = job["ctrl"] + job["alt"]
-    if len(job["ctrl"]) != 10 or len(job["alt"]) != 10:
+def sets(jobs, job):
+    """Sets 1-3 of a job's book: title, Ctrl bar (left trigger), Alt bar (right trigger)."""
+    j, rings, trusts = jobs[job], jobs["RINGS"], jobs["TRUSTS"]
+    return [(f"{j['title']} attacks", rings["ctrl"], j["attack"]),
+            (f"{j['title']} support", rings["ctrl"], j["support"]),
+            (trusts["title"], trusts["ctrl"], trusts["alt"])]
+
+
+def build(ctrl, alt):
+    rows = ctrl + alt
+    if len(ctrl) != 10 or len(alt) != 10:
         raise ValueError("each bar needs exactly 10 macros")
     body = b"".join(macro(*row) for row in rows)
     return b"\x01" + bytes(7) + hashlib.md5(body).digest() + body
@@ -94,9 +102,12 @@ def main():
     if args.thf == args.war or not all(1 <= b <= 20 for b in (args.thf, args.war)):
         sys.exit("Use two different books from 1 to 20.")
     jobs = json.loads((HERE / "macros.json").read_text())
-    todo = [(folder / file_name(b, page), j, b, page) for job, b in (("THF", args.thf), ("WAR", args.war))
-            for page, j in ((1, job), (2, "RINGS"), (3, "TRUSTS"))]
-    data = {f: build(jobs[j]) for f, j, _, _ in todo}
+    todo, data = [], {}
+    for job, b in (("THF", args.thf), ("WAR", args.war)):
+        for page, (title, ctrl, alt) in enumerate(sets(jobs, job), 1):
+            f = folder / file_name(b, page)
+            todo.append((f, title, b, page))
+            data[f] = build(ctrl, alt)
     # Skip sets that are already up to date, so adding a set needs no --force.
     todo = [t for t in todo if not (t[0].exists() and t[0].read_bytes()[HEADER:] == data[t[0]][HEADER:])]
     if not todo:
@@ -106,11 +117,11 @@ def main():
         sys.exit("Already in use, nothing was changed: " + ", ".join(used)
                  + "\nPick other books with --thf and --war, or use --force.")
     stamp = time.strftime("%Y%m%d-%H%M%S")
-    for f, j, b, page in todo:
+    for f, title, b, page in todo:
         if f.exists():
             f.with_name(f"{f.name}.{stamp}.bak").write_bytes(f.read_bytes())
         f.write_bytes(data[f])
-        print(f"{jobs[j]['title']}: book {b}, set {page} ({f.name})")
+        print(f"{title}: book {b}, set {page} ({f.name})")
 
 
 if __name__ == "__main__":

@@ -41,3 +41,4 @@
 - [2026-12-26] Map upscaling is its own project, `ffxi-maps-upscaled` — it has its own goal. SeedVR2 replaced Real-ESRGAN there; new decisions about maps go in that repository.
 - [2026-12-27] The XP bar is Windower's own BarFiller, not a new add-on — it already does what is needed. Its bug is fixed in the local copy, because add-ons are not committed here.
 - [2026-12-27] GameTime no longer loads at startup — the owner doesn't want the day and moon bar. Its files stay in the Windower folder.
+- [2026-12-27] Left trigger (Ctrl) is the general bar, right trigger (Alt) the attacks, at the owner's request — the general bar is the same in sets 1 and 2, and the job's other abilities moved to the right trigger in set 2. Replaces the separate ring set.

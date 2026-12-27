@@ -1,55 +1,55 @@
 {
   "THF": {
     "title": "Thief",
-    "ctrl": [
+    "attack": [
       ["SA", "/ja \"Sneak Attack\" <me>"],
       ["TA", "/ja \"Trick Attack\" <me>"],
       ["Evisc", "/ws \"Evisceration\" <t>"],
       ["SharkBt", "/ws \"Shark Bite\" <t>"],
       ["Aeolian", "/ws \"Aeolian Edge\" <t>"],
-      ["Steal", "/ja \"Steal\" <t>"],
-      ["Mug", "/ja \"Mug\" <t>"],
-      ["Despoil", "/ja \"Despoil\" <t>"],
+      ["Berserk", "/ja \"Berserk\" <me>", "/wait 1", "/ja \"Aggressor\" <me>", "/wait 1", "/ja \"Warcry\" <me>"],
+      ["SATA", "/ja \"Sneak Attack\" <me>", "/wait 1", "/ja \"Trick Attack\" <me>"],
+      ["Feint", "/ja \"Feint\" <me>"],
       ["Bully", "/ja \"Bully\" <t>"],
-      ["SATA", "/ja \"Sneak Attack\" <me>", "/wait 1", "/ja \"Trick Attack\" <me>"]
+      ["Attack", "/attack <t>"]
     ],
-    "alt": [
+    "support": [
       ["Flee", "/ja \"Flee\" <me>"],
       ["Hide", "/ja \"Hide\" <me>"],
-      ["Feint", "/ja \"Feint\" <me>"],
-      ["Conspir", "/ja \"Conspirator\" <me>"],
+      ["Steal", "/ja \"Steal\" <t>"],
+      ["Mug", "/ja \"Mug\" <t>"],
       ["AssnChg", "/ja \"Assassin's Charge\" <me>"],
-      ["Berserk", "/ja \"Berserk\" <me>", "/wait 1", "/ja \"Aggressor\" <me>", "/wait 1", "/ja \"Warcry\" <me>"],
-      ["Collab", "/ja \"Collaborator\" <stpc>"],
+      ["Despoil", "/ja \"Despoil\" <t>"],
+      ["Conspir", "/ja \"Conspirator\" <me>"],
       ["PDodge", "/ja \"Perfect Dodge\" <me>"],
-      ["Attack", "/attack <t>"],
+      ["Collab", "/ja \"Collaborator\" <stpc>"],
       ["Assist", "/assist <stpc>"]
     ]
   },
   "WAR": {
     "title": "Warrior",
-    "ctrl": [
+    "attack": [
       ["Provoke", "/ja \"Provoke\" <stnpc>"],
       ["Berserk", "/ja \"Berserk\" <me>"],
-      ["Warcry", "/ja \"Warcry\" <me>"],
-      ["Aggress", "/ja \"Aggressor\" <me>"],
+      ["SA", "/ja \"Sneak Attack\" <me>"],
+      ["TA", "/ja \"Trick Attack\" <me>"],
       ["Sturmwd", "/ws \"Sturmwind\" <t>"],
       ["KeenEdg", "/ws \"Keen Edge\" <t>"],
       ["RagRush", "/ws \"Raging Rush\" <t>"],
       ["ArmorBr", "/ws \"Armor Break\" <t>"],
-      ["SA", "/ja \"Sneak Attack\" <me>"],
-      ["TA", "/ja \"Trick Attack\" <me>"]
+      ["Ranged", "/ra <t>"],
+      ["Attack", "/attack <t>"]
     ],
-    "alt": [
+    "support": [
       ["Defendr", "/ja \"Defender\" <me>"],
       ["Retal", "/ja \"Retaliation\" <me>"],
       ["Restrnt", "/ja \"Restraint\" <me>"],
       ["Flee", "/ja \"Flee\" <me>"],
       ["Jubilee", "/equip ring2 \"Jubilee Ring\""],
       ["Mighty", "/ja \"Mighty Strikes\" <me>"],
+      ["Warcry", "/ja \"Warcry\" <me>"],
+      ["Aggress", "/ja \"Aggressor\" <me>"],
       [""],
-      ["Ranged", "/ra <t>"],
-      ["Attack", "/attack <t>"],
       ["Assist", "/assist <stpc>"]
     ]
   },
@@ -65,18 +65,6 @@
       ["XP Jub", "/equip ring2 \"Echad Ring\"", "/wait 7", "/item \"Echad Ring\" <me>", "/wait 4", "/equip ring2 \"Jubilee Ring\""],
       ["Retrace", "/ma \"Retrace\" <me>"],
       ["RetrScr", "/item \"Instant Retrace\" <me>"],
-      [""]
-    ],
-    "alt": [
-      [""],
-      [""],
-      [""],
-      [""],
-      [""],
-      [""],
-      [""],
-      [""],
-      [""],
       [""]
     ]
   },

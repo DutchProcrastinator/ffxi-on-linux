@@ -4,11 +4,11 @@
 - Test the macros and XIVision in-game.
 
 ## Immediate Next Steps
-1. Test the macros in-game (the owner): Thief is book 1, Warrior book 2, rings are set 2 and trusts set 3 of both. Check above all the Warp, XP and CP macros, and whether the 6-second waits in the trust macros are long enough.
+1. Test the macros in-game (the owner): Thief is book 1, Warrior book 2. Left trigger: rings and mount; right trigger: attacks in set 1, support in set 2. Trusts are set 3. Check above all the Warp, XP and CP macros, and whether the 6-second waits in the trust macros are long enough.
 2. Check that the XIVision message at launch is gone and the maps show (the owner).
 3. Test the Warrior bar (the owner): book 2, set 1, with a great axe and Thief subjob. At level 99, put Upheaval, Ukko's Fury, Fell Cleave, Blood Rage, Brazen Rush, Tomahawk and Warrior's Charge back once they are unlocked.
 4. Check that the 2400x1350 window fits the screen and nothing is stretched (the owner).
-5. Test the mount macro (the owner): Ctrl 6 in set 2 should mount, and dismount on a second press. The zone's music should keep playing (type `//mm set zone` once if the game was already running on 2026-12-24).
+5. Test the mount macro (the owner): Ctrl 6 in set 1 or 2 should mount, and dismount on a second press. The zone's music should keep playing (type `//mm set zone` once if the game was already running on 2026-12-24).
 6. Check the updated add-ons (the owner): no errors at launch, the XIPivot overlays still show, `//sbl list` shows the block list, and `//cr` opens Chronicle.
 7. Check the larger Balloon text and XivParty buff icons (the owner): `//lua reload balloon` and `//lua reload xivparty`, or restart the game. Balloon should sit at the bottom center.
 8. Check the raised XivBar (the owner): it should sit just above the chat.
@@ -17,7 +17,7 @@
 11. Check that Chronicle starts minimized (the owner): `//lua reload chronicle`, or at the next login.
 12. Check the graphics settings (the owner): restart the game, `//config ClippingPlane 20` should give no error and distant scenery should show. If the game crashes, first lower ClippingPlane to 5, then set registry value `0018` back to 1 (see `README.md`, Better graphics).
 13. Set up two chat windows that don't shrink (the owner): see `README.md`, Two chat windows side by side. Check that the menu names match and that XivBar and Balloon don't overlap the chat.
-14. Test the new macros (the owner): Alt 6 in the Thief bar (Berserk, Aggressor, Warcry), and that the Warp, XP, CP and XP Band macros put the Rajas Ring back. For Warp, check that 25 seconds is long enough for the loading screen.
+14. Test the new macros (the owner): Alt 6 in Thief set 1 (Berserk, Aggressor, Warcry), and that the Warp, XP, CP and XP Band macros put the Rajas Ring back. For Warp, check that 25 seconds is long enough for the loading screen.
 15. In the game (the owner): see `PLAYING.md`, Next in the game.
 16. Check the VPN warning (the owner): disconnect Proton VPN and start the game. A warning should show before Windower; after connecting it should close and the game should start through the VPN.
 17. Compare a few currency amounts in the export with the game's Currencies menus (the owner). The rest of the Export add-on works.
@@ -30,6 +30,7 @@
 - The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
+- [2026-12-27] Macro bars split by trigger: left for rings and mount, right for attacks (set 1) and support (set 2). Not tested in-game yet.
 - [2026-12-27] XP bar added with the BarFiller add-on, with a bug fixed in the local copy (tested with a stand-in Windower, not in-game).
 - [2026-12-27] GameTime (clock, day and moon) taken out of Windower's autoload list. Not seen in-game yet.
 - [2026-12-26] Ring set Ctrl 9 added: uses an Instant Retrace scroll. Installed, not tested in-game yet.

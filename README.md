@@ -123,23 +123,33 @@ Macro menus on the trackpads were tried and removed: Steam's on-screen menu does
 
 ## Macro bars
 
-`macros.json` holds one Ctrl bar and one Alt bar for each job, plus a set with rings and a set with trusts. Edit it freely: names up to 8 characters, up to 6 lines of 60.
+On the controller, the left trigger opens the Ctrl bar and the right trigger the Alt bar:
+
+| Set | Left trigger (Ctrl) | Right trigger (Alt) |
+|---|---|---|
+| 1 | Rings and mount | Attacks: weapon skills and the abilities used with them |
+| 2 | Rings and mount (the same) | Support: the job's other abilities, such as Defender and Flee |
+| 3 | Trust parties | One trust each |
+
+Hold a trigger and press up or down on the D-pad to change sets. This layout is not yet tested in-game.
+
+`macros.json` holds an attack bar and a support bar for each job, plus the bar with rings and the set with trusts. Edit it freely: names up to 8 characters, up to 6 lines of 60.
 
 1. In the game, save any macro in **book 20** (the installer needs one real file to check the format), then log out and close the game.
-2. Run `./install-macros.py`. Thief goes to book 1, Warrior to book 2, both in set 1. The rings go to set 2 of both books, the trusts to set 3. Use `--thf` and `--war` for other books.
+2. Run `./install-macros.py`. Thief goes to book 1, Warrior to book 2, both in sets 1 to 3. Use `--thf` and `--war` for other books.
 3. In the game: `/macro book 1` for Thief, `/macro book 2` for Warrior.
 
-The Warrior bar is set up for level 84 with a great axe and Thief as subjob: Sturmwind, Keen Edge, Raging Rush (these need great axe skill) and Armor Break, plus Sneak Attack, Trick Attack and Flee. Alt 5 equips the Jubilee Ring for faster skill gains. Not yet tested in-game.
+The Warrior bar is set up for level 84 with a great axe and Thief as subjob: Sturmwind, Keen Edge, Raging Rush (these need great axe skill) and Armor Break, plus Sneak Attack, Trick Attack and Flee. Alt 5 in set 2 equips the Jubilee Ring for faster skill gains. Not yet tested in-game.
 
-The ring set (Ctrl 1-5) is Warp Ring, Echad Ring (XP), Trizek Ring (CP), Emperor Band (XP) and a macro that puts the normal rings back. A ring only works some seconds after you equip it (8 for the Warp Ring, 5 for the others), so the macros wait 11 and 7 seconds. Don't start another macro in that time: it cancels the first one. A macro can't remember what you wore, so the ring it puts back is fixed (Rajas Ring). This also works for Warp: changing zones doesn't stop a macro. It waits 25 seconds, for the 8-second cast and the loading screen; if your ring isn't back after a slow load, press Ctrl 5 or raise that wait. The Warp part is not yet tested in-game. Change the ring names in `macros.json` to your own.
+The ring bar (Ctrl 1-5 in sets 1 and 2) is Warp Ring, Echad Ring (XP), Trizek Ring (CP), Emperor Band (XP) and a macro that puts the normal rings back. A ring only works some seconds after you equip it (8 for the Warp Ring, 5 for the others), so the macros wait 11 and 7 seconds. Don't start another macro in that time: it cancels the first one. A macro can't remember what you wore, so the ring it puts back is fixed (Rajas Ring). This also works for Warp: changing zones doesn't stop a macro. It waits 25 seconds, for the 8-second cast and the loading screen; if your ring isn't back after a slow load, press Ctrl 5 or raise that wait. The Warp part is not yet tested in-game. Change the ring names in `macros.json` to your own.
 
-Ctrl 7 in the ring set is the Echad Ring again, but puts the Jubilee Ring back instead of the Rajas Ring, for leveling. Not yet tested in-game.
+Ctrl 7 in the ring bar is the Echad Ring again, but puts the Jubilee Ring back instead of the Rajas Ring, for leveling. Not yet tested in-game.
 
-Ctrl 8 in the ring set casts Retrace on yourself: it takes you to your nation of allegiance in the past. It needs Black Mage level 55, 150 MP and the learned spell; on other jobs the button does nothing useful. Not yet tested in-game.
+Ctrl 8 in the ring bar casts Retrace on yourself: it takes you to your nation of allegiance in the past. It needs Black Mage level 55, 150 MP and the learned spell; on other jobs the button does nothing useful. Not yet tested in-game.
 
-Ctrl 9 in the ring set uses a scroll of Instant Retrace, which holds the same spell. You need the scroll in your inventory. Not yet tested in-game.
+Ctrl 9 in the ring bar uses a scroll of Instant Retrace, which holds the same spell. You need the scroll in your inventory. Not yet tested in-game.
 
-Ctrl 6 in the ring set is Mount: it calls a random mount you own, and dismounts if you are riding. It needs Windower's MountRoulette add-on. To leave a mount out, type `//mr blacklist add <mount>`. For one fixed mount, use `/mount "Raptor"` in `macros.json` instead. Not yet tested in-game.
+Ctrl 6 in the ring bar is Mount: it calls a random mount you own, and dismounts if you are riding. It needs Windower's MountRoulette add-on. To leave a mount out, type `//mr blacklist add <mount>`. For one fixed mount, use `/mount "Raptor"` in `macros.json` instead. Not yet tested in-game.
 
 The music while riding comes from another Windower add-on, MountMuzzle, which is silent by default. To hear the zone's own music, type `//mm set zone` once; it saves the choice. `//mm set mount` gives the normal mount music. Not yet tested in-game.
 

@@ -12,6 +12,8 @@ spec = importlib.util.spec_from_file_location("im", ROOT / "install-macros.py")
 im = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(im)
 JOBS = json.loads((ROOT / "macros.json").read_text())
+SETS = {job: im.sets(JOBS, job) for job in ("THF", "WAR")}
+BUILT = {job: [im.build(ctrl, alt) for _, ctrl, alt in s] for job, s in SETS.items()}
 RES = im.PREFIX / "pfx/drive_c/Windower4/res"
 
 
@@ -25,18 +27,25 @@ def install(folder, *args):
 
 class Macros(unittest.TestCase):
     def test_format(self):
-        for job in JOBS.values():
-            self.assertTrue(im.valid(im.build(job)))
+        for data in BUILT["THF"] + BUILT["WAR"]:
+            self.assertTrue(im.valid(data))
         self.assertEqual(im.SIZE, 7624)
         self.assertEqual([im.file_name(1, 1), im.file_name(2, 1), im.file_name(1, 2)],
                          ["mcr.dat", "mcr10.dat", "mcr1.dat"])
+
+    def test_triggers(self):
+        """The left trigger is the same in sets 1 and 2; the right one holds attacks, then support."""
+        for job, (first, second, _) in SETS.items():
+            self.assertEqual(first[1], JOBS["RINGS"]["ctrl"])
+            self.assertEqual(second[1], first[1])
+            self.assertEqual((first[2], second[2]), (JOBS[job]["attack"], JOBS[job]["support"]))
 
     @unittest.skipUnless(RES.is_dir(), "Windower is not installed")
     def test_names_exist(self):
         for cmd, res in (("ja", "job_abilities"), ("ws", "weapon_skills"), ("ma", "spells")):
             known = (RES / f"{res}.lua").read_text(encoding="utf-8")
-            for job in JOBS.values():
-                for _, *lines in job["ctrl"] + job["alt"]:
+            for _, ctrl, alt in SETS["THF"] + SETS["WAR"]:
+                for _, *lines in ctrl + alt:
                     for line in lines:
                         m = re.match(rf'/{cmd} "(.+)"', line)
                         if m:
@@ -47,7 +56,7 @@ class Macros(unittest.TestCase):
         """Every enchanted ring waits longer than its equip delay before it is used."""
         items = (RES / "items.lua").read_text(encoding="utf-8")
         used = 0
-        for _, *lines in JOBS["RINGS"]["ctrl"] + JOBS["RINGS"]["alt"]:
+        for _, *lines in JOBS["RINGS"]["ctrl"]:
             for i, line in enumerate(lines):
                 if m := re.match(r'/equip ring[12] "(.+)"', line):
                     self.assertIn(f'en="{m[1]}"', items)
@@ -90,16 +99,14 @@ class Macros(unittest.TestCase):
             (t / "mcr.dat").write_bytes(blank)
             (t / "mcr1.dat").write_bytes(blank[:4] + bytes.fromhex("080015c0") + blank[8:])  # seen in a real file
             self.assertEqual(install(t).returncode, 0)
-            self.assertEqual((t / "mcr10.dat").read_bytes(), im.build(JOBS["WAR"]))
-            for name in ("mcr1.dat", "mcr11.dat"):
-                self.assertEqual((t / name).read_bytes(), im.build(JOBS["RINGS"]))
-            for name in ("mcr2.dat", "mcr12.dat"):
-                self.assertEqual((t / name).read_bytes(), im.build(JOBS["TRUSTS"]))
+            for job, names in (("THF", ("mcr.dat", "mcr1.dat", "mcr2.dat")),
+                               ("WAR", ("mcr10.dat", "mcr11.dat", "mcr12.dat"))):
+                self.assertEqual([(t / n).read_bytes() for n in names], BUILT[job])
             baks = len(list(t.glob("*.bak")))
             (t / "mcr2.dat").unlink()  # adding a set leaves the others alone and needs no --force
             self.assertEqual(install(t).returncode, 0)
             self.assertEqual(len(list(t.glob("*.bak"))), baks)
-            (t / "mcr2.dat").write_bytes(im.build(JOBS["RINGS"]))
+            (t / "mcr2.dat").write_bytes(BUILT["THF"][1])
             self.assertNotEqual(install(t).returncode, 0)  # in use by other macros
             self.assertEqual(install(t, "--force").returncode, 0)
             self.assertTrue(list(t.glob("*.bak")))

@@ -1,6 +1,7 @@
 # HANDOFF.md
 
 ## Completed (2026-12-27, last session)
+- Macro bars split by trigger: left (Ctrl) is rings and mount in sets 1 and 2; right (Alt) is attacks in set 1, support in set 2. Trusts stay in set 3. Tests pass. The game was running, so check that it is installed: with the game closed, `./install-macros.py --force` should say everything is up to date.
 - XP bar: BarFiller installed, fixed and set to load from `init.txt` (`README.md`, XP bar). Not tested in-game (`TASKS.md`, step 19).
 - GameTime taken out of the autoload list in Windower's `settings.xml` while the game was running: check that the change is still there after the game closes. Backups of both files are in `~/.local/state/ffxi-on-linux/`.
 
@@ -33,7 +34,6 @@ Moved to its own project, [ffxi-maps-upscaled](https://github.com/DutchProcrasti
 - Playnite's backup runs at launch, not after playing, so it holds the previous session's files. Ludusavi keeps one backup per game.
 - The macro tests passed on 2026-12-26, after the Warrior bar changed.
 - The Steam install was not started after the change. Its overlay list also names `XIVision`, which has no folder there, so it may show an error at launch (already so before).
-- The installed macros match `macros.json`.
 - One new crash on 2026-12-25, in Windower's `LuaCore.dll`, seen once (`README.md`, Windower's LuaCore). The crashes of 2026-12-24 are solved.
 - The raised draw distance is not active: `Config.dll` is missing (`TASKS.md`, blockers).
 - Not confirmed in-game yet (steps in `TASKS.md`):

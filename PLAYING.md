@@ -1,17 +1,17 @@
 # Playing notes: Thief 99 / Warrior 49
 
-Mostly from general game knowledge, not checked in-game. Buttons are those in `macros.json` (book 1).
+Mostly from general game knowledge, not checked in-game. Buttons are those in `macros.json` (book 1, set 1 unless noted). Alt is the right trigger, Ctrl the left.
 
 ## Fighting
 1. Summon trusts (set 3, Ctrl 1). Let Valaineral hold the enemy and stand behind it.
 2. Auto-attack to 1000 TP. A weapon skill uses all TP, and TP above 3000 is wasted, so don't save up.
-3. Sneak Attack (Ctrl 1), then a weapon skill right away: the next hit uses it up.
+3. Sneak Attack (Alt 1), then a weapon skill right away: the next hit uses it up.
 4. Repeat. Sneak Attack is ready every minute; use weapon skills without it in between.
 
-- Weapon skill: Shark Bite (Ctrl 4) until Evisceration (Ctrl 3) is unlocked. Aeolian Edge (Ctrl 5) for groups.
+- Weapon skill: Shark Bite (Alt 4) until Evisceration (Alt 3) is unlocked. Aeolian Edge (Alt 5) for groups.
 - Alt 6: Berserk, Aggressor and Warcry. Not while being hit: they lower defense and evasion.
-- Bully (Ctrl 9) before Sneak Attack when you can't get behind the enemy. Feint (Alt 3) when missing a lot. Assassin's Charge (Alt 5) when ready.
-- Emergency: Perfect Dodge (Alt 8), Flee (Alt 1).
+- Bully (Alt 9) before Sneak Attack when you can't get behind the enemy. Feint (Alt 8) when missing a lot. Assassin's Charge (set 2, Alt 5) when ready.
+- Emergency: Perfect Dodge (set 2, Alt 8), Flee (set 2, Alt 1).
 
 ## Unlocking Evisceration
 Dagger skill 426 is enough (230 needed), but it doesn't unlock by itself. One of:
