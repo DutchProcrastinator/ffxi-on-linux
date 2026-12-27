@@ -8,6 +8,7 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 ## Rules
 - Never commit game files, Windower files, add-ons, character folders, logins or account details.
 - Never write to a character's USER folder except through `install-macros.py`, and only with the game closed.
+- Change the prefix's registry files only with the game closed (Wine rewrites them on exit); see `register-fonts.py`.
 - The Steam install of FFXI is the fallback: don't change it.
 - Mark what is not tested in-game as such in `README.md`.
 - Keep this file under 60 lines.
