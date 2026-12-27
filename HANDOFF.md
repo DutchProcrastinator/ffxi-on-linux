@@ -1,7 +1,7 @@
 # HANDOFF.md
 
 ## Completed (2026-12-27, last session)
-- Macro bars split by trigger: left (Ctrl) is rings and mount in sets 1 and 2; right (Alt) is attacks in set 1, support in set 2. Trusts stay in set 3. Tests pass. The game was running, so check that it is installed: with the game closed, `./install-macros.py --force` should say everything is up to date.
+- Macro bars split by trigger: left (Ctrl) is rings and mount in sets 1 and 2; right (Alt) is attacks in set 1, support in set 2. Trusts stay in set 3. Tests pass. Installed, not tested in-game.
 - XP bar: BarFiller installed, fixed and set to load from `init.txt` (`README.md`, XP bar). Not tested in-game (`TASKS.md`, step 19).
 - GameTime taken out of the autoload list in Windower's `settings.xml` while the game was running: check that the change is still there after the game closes. Backups of both files are in `~/.local/state/ffxi-on-linux/`.
 
