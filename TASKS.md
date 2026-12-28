@@ -26,6 +26,8 @@
 
 20. Check the symbols in Balloon (the owner): close the game, start it again, and talk to someone whose line ends in ♪. It should show as a note, in the Meiryo font. See `README.md`, Missing symbols in Balloon.
 
+21. Check the controller after a reboot (the owner): turn on the controller, start the game. It should start twice by itself (about 5 seconds apart) and then see the controller. If not, note whether `grep X-Box /proc/bus/input/devices` shows `pad 0` or `pad 1`.
+
 ## Active Bugs / Blockers
 - One crash in Windower's `LuaCore.dll` on 2026-12-25, cause only partly known (see `README.md`, Windower's LuaCore). Only act on it if it comes back.
 - The Config plugin is in the autoload list, but `Config.dll` is not in `Windower4/plugins` and the game does not load it, so `ClippingPlane 20` does nothing yet.

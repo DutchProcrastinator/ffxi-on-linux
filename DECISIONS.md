@@ -43,3 +43,4 @@
 - [2026-12-27] GameTime no longer loads at startup — the owner doesn't want the day and moon bar. Its files stay in the Windower folder.
 - [2026-12-27] Left trigger (Ctrl) is the general bar, right trigger (Alt) the attacks, at the owner's request — the general bar is the same in sets 1 and 2, and the job's other abilities moved to the right trigger in set 2. Replaces the separate ring set.
 - [2026-12-27] Missing Balloon symbols are fixed by registering Meiryo in the prefix, not by changing the theme's font — it is the font the themes are made for, and add-on updates would undo a theme edit.
+- [2026-12-28] A controller that Steam made player 2 is fixed by closing and starting the game again from `launch.sh` — the end of a game is when Steam moves the pad to player 1, the same as restarting by hand. Proton takes the player number from the pad's name, and nothing was found to override it.

@@ -2,15 +2,18 @@
 # Runs launch.sh with a fake flatpak: Windower, a gap, PlayOnline, then a lingering session manager.
 # Two cases side by side: the main process stays (attached), or ends with the game (detached).
 # A third case checks the Proton VPN warning, with a fake dialog.
+# A fourth checks the restart for a controller that isn't player 1, with a fake device list.
 set -euo pipefail
 if [[ -z ${1:-} ]]; then
     "$0" attached & a=$!
     "$0" detached & b=$!
     "$0" vpn & c=$!
+    "$0" pad & d=$!
     status=0
     wait "$a" || status=1
     wait "$b" || status=1
     wait "$c" || status=1
+    wait "$d" || status=1
     exit "$status"
 fi
 export CASE=$1
@@ -48,6 +51,37 @@ fi
 touch "$t/proton0"
 printf '#!/bin/sh\nexit 0\n' > "$t/bin/python3"
 chmod +x "$t/bin/python3"
+if [[ $CASE == pad ]]; then
+    printf '#!/bin/sh\necho run >> "$T/started"\n' > "$t/bin/flatpak"
+    printf '#!/bin/sh\necho "$*" >> "$T/timer"\n' > "$t/bin/systemd-run"
+    printf '#!/bin/sh\nexit 0\n' > "$t/bin/notify-send"
+    chmod +x "$t/bin/flatpak" "$t/bin/systemd-run" "$t/bin/notify-send"
+    # check <case> <should the game start?> <pad numbers>
+    check() {
+        rm -f "$t/started" "$t/timer" "$t/devices"
+        touch "$t/devices"
+        local n
+        for n in $3; do echo "N: Name=\"Microsoft X-Box 360 pad $n\"" >> "$t/devices"; done
+        T=$t FFXI_PREFIX=$t FFXI_VPN_DEVICE=$t/proton0 FFXI_INPUT_DEVICES=$t/devices \
+            FFXI_RETRY_MARK=$t/mark SteamAppId='' SteamGameId=99 PATH=$t/bin:$PATH QUIT_WAIT=1 \
+            timeout 10 "$root/launch.sh" 2> /dev/null || { echo "FAIL pad $1: exit $?"; exit 1; }
+        local started=no
+        if [[ -e $t/started ]]; then started=yes; fi
+        [[ $started == "$2" ]] || { echo "FAIL pad $1: game started: $started"; exit 1; }
+        if [[ $2 == no ]]; then
+            grep -q 'steam steam://rungameid/99$' "$t/timer" || { echo "FAIL pad $1: no restart"; exit 1; }
+        else
+            [[ ! -e $t/timer ]] || { echo "FAIL pad $1: restarted"; exit 1; }
+        fi
+        echo "OK pad $1"
+    }
+    check no-pad yes ''
+    check player-1 yes '0'
+    check two-pads yes '0 1'
+    check player-2 no '1'
+    check only-once yes '1'
+    exit 0
+fi
 cat > "$t/bin/flatpak" <<'F'
 #!/usr/bin/env bash
 echo "$*" >> "$T/log"

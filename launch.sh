@@ -46,6 +46,30 @@ if [[ -e $vpn_device ]] && ! uses_vpn; then
 fi
 unset FFXI_VPN_TRY
 
+# The first controller that connects after Steam has started can get the virtual pad of player 2
+# ("pad 1"). The game only reads player 1, so it sees no controller. Steam moves the pad to player 1
+# when the game closes, so close right away and let Steam start the game again. Only tried once in
+# two minutes, so that this can't loop.
+input_devices=${FFXI_INPUT_DEVICES:-/proc/bus/input/devices}  # both variables are for the tests
+retry_mark=${FFXI_RETRY_MARK:-${XDG_RUNTIME_DIR:-/tmp}/ffxi-controller-retry}
+pad_is_not_player_1() {
+    grep -q 'Name="Microsoft X-Box 360 pad [1-9]' "$input_devices" 2>/dev/null &&
+        ! grep -q 'Name="Microsoft X-Box 360 pad 0"' "$input_devices"
+}
+if [[ -n ${SteamGameId:-} ]] && pad_is_not_player_1; then
+    if [[ -z $(find "$retry_mark" -newermt '2 minutes ago' 2>/dev/null) ]]; then
+        touch "$retry_mark"
+        # A timer of the user's systemd, because Steam waits for every child of this script.
+        if systemd-run --user --collect --quiet --on-active=5 --timer-property=AccuracySec=1s \
+            steam "steam://rungameid/$SteamGameId"; then
+            echo "The controller is not player 1: starting the game again." >&2
+            exit 0
+        fi
+    fi
+    echo "The controller is not player 1, so the game may not see it." >&2
+    notify-send "FFXI" "The controller is not player 1. If the game ignores it, restart the game." 2>/dev/null || true
+fi
+
 # Lumoria's prefix ID: from the environment, else from the untracked file "prefix-id", else "ffxi".
 id_config=$(dirname "$(readlink -f "$0")")/prefix-id
 prefix_id=${LUMORIA_PREFIX_ID:-$(cat "$id_config" 2>/dev/null || echo ffxi)}

@@ -20,6 +20,9 @@
 - The Export add-on (`//lua load export`) writes gear, stats and items to its `data` folder: the best source for those. `gear.md` is local only.
 - The owner is relearning the game, and plans to play Wings of the Goddess as Warrior and level it to 99; Thief stays for hard fights. Read `PLAYING.md` first for questions about playing.
 
+## Controller not detected (2026-12-28)
+- Cause, from Steam's `console_log.txt` and the kernel log: the first controller after Steam starts gets XInput slot 1 (`pad 1`) while the puck's placeholder holds slot 0. `launch.sh` now restarts the game once through Steam in that case. Not tested with the real controller (`TASKS.md`, step 21). Steam's logs are in `~/.local/share/Steam/logs/`.
+
 ## Next Step
 - The owner tests in-game: ♪ in Balloon (`TASKS.md`, step 20) and the trigger layout (steps 1, 3, 5 and 14). To change a button: edit `macros.json`, close the game, run `./install-macros.py --force`.
 - If the Rajas Ring is not back after a warp: raise `/wait 25` in `macros.json`.
