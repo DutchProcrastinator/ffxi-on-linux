@@ -23,6 +23,10 @@
 ## Controller not detected (2026-12-28)
 - Cause, from Steam's `console_log.txt` and the kernel log: the first controller after Steam starts gets XInput slot 1 (`pad 1`) while the puck's placeholder holds slot 0. `launch.sh` now restarts the game once through Steam in that case. Not tested with the real controller (`TASKS.md`, step 21). Steam's logs are in `~/.local/share/Steam/logs/`.
 
+## Balloon symbols, second fix (2026-12-28)
+- The prefix uses native GDI+, whose font list `drive_c/users/steamuser/AppData/Local/GDIPFONTCACHEV1.DAT` was from 2026-12-23 and lacked Meiryo. Set aside as `.bak-fonts` while the game was running; it takes effect at the next start. Not seen in-game yet.
+- To test fonts without the game: a temporary prefix with the real `*.reg` files and `gdiplus.dll`, run with Lumoria's GE-Proton (`~/.var/app/net.windower.Lumoria/data/runners/ge-proton/`).
+
 ## Next Step
 - The owner tests in-game: ♪ in Balloon (`TASKS.md`, step 20) and the trigger layout (steps 1, 3, 5 and 14). To change a button: edit `macros.json`, close the game, run `./install-macros.py --force`.
 - If the Rajas Ring is not back after a warp: raise `/wait 25` in `macros.json`.

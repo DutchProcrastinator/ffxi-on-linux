@@ -24,7 +24,7 @@
 18. Map upscaling moved to [ffxi-maps-upscaled](https://github.com/DutchProcrastinator/ffxi-maps-upscaled); its tasks are there.
 19. Check the XP bar (the owner): `//lua load barfiller`, change zones once, then gain some XP. The text should sit right under the bar at the top center. At the next start, the day and moon bar (GameTime) should be gone.
 
-20. Check the symbols in Balloon (the owner): close the game, start it again, and talk to someone whose line ends in ♪. It should show as a note, in the Meiryo font. See `README.md`, Missing symbols in Balloon.
+20. Check the symbols in Balloon (the owner; the first try on 2026-12-28 still showed a box, the stale GDI+ font cache was then removed): close the game, start it again, and talk to someone whose line ends in ♪. It should show as a note, in the Meiryo font. See `README.md`, Missing symbols in Balloon.
 
 21. Check the controller after a reboot (the owner): turn on the controller, start the game. It should start twice by itself (about 5 seconds apart) and then see the controller. If not, note whether `grep X-Box /proc/bus/input/devices` shows `pad 0` or `pad 1`.
 
@@ -34,6 +34,7 @@
 - The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
+- [2026-12-28] Balloon still showed ♪ as a box: GDI+ kept an old font list. The cache was set aside and `register-fonts.py` now deletes it (tested in a temporary prefix, not in-game).
 - [2026-12-27] `register-fonts.py` registers Meiryo, so Balloon can show ♪ (tested on a copy of the registry, not in-game).
 - [2026-12-27] Macro bars split by trigger: left for rings and mount, right for attacks (set 1) and support (set 2). Not tested in-game yet.
 - [2026-12-27] XP bar added with the BarFiller add-on, with a bug fixed in the local copy (tested with a stand-in Windower, not in-game).

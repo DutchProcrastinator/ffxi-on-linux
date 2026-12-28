@@ -42,6 +42,16 @@ def in_use(prefix):
     return False
 
 
+def drop_font_cache(prefix):
+    """Delete Microsoft GDI+'s font list, so it is built again at the next start.
+
+    Editing the registry file leaves the key's time stamp as it was, so GDI+ keeps using the old list.
+    """
+    for cache in prefix.glob("drive_c/users/*/AppData/Local/GDIPFONTCACHEV1.DAT"):
+        cache.unlink()
+        print("Removed the old GDI+ font cache.")
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -57,12 +67,14 @@ def main():
     new = register(old)
     if new == old:
         print("Already registered.")
+        drop_font_cache(prefix)
         return
     shutil.copy2(registry, registry.with_name("system.reg.bak-fonts"))
     temporary = registry.with_name("system.reg.new")
     temporary.write_bytes(new.encode("utf-8", "surrogateescape"))
     shutil.copymode(registry, temporary)
     temporary.replace(registry)
+    drop_font_cache(prefix)
     print("Registered Meiryo. Start the game again.")
 
 
