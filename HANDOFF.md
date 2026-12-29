@@ -21,6 +21,7 @@
 - The owner is relearning the game: Warrior to 99 for Wings of the Goddess, Thief for hard fights. Read `PLAYING.md` first for questions about playing.
 
 ## Next Step
+- The owner tries the NoAoE party (set 3, Ctrl 6) and watches for area attacks, especially from Shantotto II's weapon skills.
 - The owner tests in-game: ♪ in Balloon (`TASKS.md`, step 20) and the trigger layout (steps 1, 3, 5 and 14). To change a button: edit `macros.json`, close the game, run `./install-macros.py --force`.
 - If the Rajas Ring is not back after a warp: raise `/wait 25` in `macros.json`.
 - Open questions to the owner: run `ludusavi backup --force "Final Fantasy XI Online"` from `launch.sh` after the game closes (not approved)? Cornelia instead of Zeid II in the Damage trust macro?

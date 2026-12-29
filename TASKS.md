@@ -33,6 +33,7 @@
 - The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
+- [2026-12-29] Trust macro Ctrl 6 NoAoE added: Amchuchu, Kupipi, Koru-Moru, Ulmia, Shantotto II. Installed, not tested in-game yet.
 - [2026-12-29] The restart for a controller that is not player 1 works with the real controller (confirmed by the owner).
 - [2026-12-28] Balloon still showed ♪ as a box: GDI+ kept an old font list. The cache was set aside and `register-fonts.py` now deletes it (tested in a temporary prefix, not in-game).
 - [2026-12-27] `register-fonts.py` registers Meiryo, so Balloon can show ♪ (tested on a copy of the registry, not in-game).

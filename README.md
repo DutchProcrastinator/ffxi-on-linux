@@ -164,6 +164,7 @@ The trust set summons a party with one button. Each macro waits 6 seconds betwee
 | Ctrl 3 Damage | The same, with Zeid II instead of Ulmia |
 | Ctrl 4 Tough | Valaineral, Kupipi, Cherukiki, Koru-Moru, Joachim |
 | Ctrl 5 NoTank | Kupipi, Koru-Moru, Ulmia, Joachim, Shantotto II |
+| Ctrl 6 NoAoE | Amchuchu, Kupipi, Koru-Moru, Ulmia, Shantotto II; Amchuchu tanks because Valaineral's Circle Blade and Uriel Blade hit an area |
 | Ctrl 0 Dismiss | Dismisses all trusts (not with a drawn weapon) |
 | Alt 1-0 | One trust each: Valaineral, Kupipi, Koru-Moru, Ulmia, Shantotto II, Zeid II, Joachim, Cherukiki, Naja Salaheem, Kupofried |
 
