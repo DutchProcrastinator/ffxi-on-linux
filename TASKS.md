@@ -26,7 +26,7 @@
 
 20. Check the symbols in Balloon (the owner; the first try on 2026-12-28 still showed a box, the stale GDI+ font cache was then removed): close the game, start it again, and talk to someone whose line ends in ♪. It should show as a note, in the Meiryo font. See `README.md`, Missing symbols in Balloon.
 
-21. Check NowPlaying (the owner): `//lua load nowplaying`, drag the text somewhere, restart the game and see that it stays. Check the title against what you hear: in a zone, in a fight, riding, and in the Mog House.
+21. NowPlaying moved to [ffxi-now-playing](https://github.com/DutchProcrastinator/ffxi-now-playing); its tasks are there.
 
 ## Active Bugs / Blockers
 - One crash in Windower's `LuaCore.dll` on 2026-12-25, cause only partly known (see `README.md`, Windower's LuaCore). Only act on it if it comes back.

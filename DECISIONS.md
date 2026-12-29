@@ -47,3 +47,4 @@
 - [2026-12-27] Missing Balloon symbols are fixed by registering Meiryo in the prefix, not by changing the theme's font — it is the font the themes are made for, and add-on updates would undo a theme edit.
 - [2026-12-28] `register-fonts.py` deletes GDI+'s font cache instead of changing the registry key's time stamp — the cache is rebuilt by itself, and the prefix uses Microsoft's GDI+, which did not notice an edit of the registry file.
 - [2026-12-28] A controller that Steam made player 2 is fixed by closing and starting the game again from `launch.sh` — the end of a game is when Steam moves the pad to player 1, the same as restarting by hand. Proton takes the player number from the pad's name, and nothing was found to override it.
+- [2026-12-29] NowPlaying is its own project, [ffxi-now-playing](https://github.com/DutchProcrastinator/ffxi-now-playing), at the owner's request — changes to it go there.
