@@ -27,6 +27,7 @@
 20. Check the symbols in Balloon (the owner; the first try on 2026-12-28 still showed a box, the stale GDI+ font cache was then removed): close the game, start it again, and talk to someone whose line ends in ♪. It should show as a note, in the Meiryo font. See `README.md`, Missing symbols in Balloon.
 
 21. NowPlaying moved to [ffxi-now-playing](https://github.com/DutchProcrastinator/ffxi-now-playing); its tasks are there.
+22. Test AutoEngage (the owner): `//lua load autoengage`, attack a mob while a second one is on you, and check that the second is attacked after the kill. Disengage and run: it should leave you alone for 30 seconds. To load it at every start, add `lua load autoengage` to `Windower4/scripts/init.txt`.
 
 ## Active Bugs / Blockers
 - One crash in Windower's `LuaCore.dll` on 2026-12-25, cause only partly known (see `README.md`, Windower's LuaCore). Only act on it if it comes back.
@@ -34,6 +35,7 @@
 - The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
+- [2026-12-29] AutoEngage add-on written: attacks back when a monster acts on you (tested with a stand-in Windower, not in-game).
 - [2026-12-29] NowPlaying add-on written and added to `init.txt`: shows the current music track, draggable (tested with a stand-in Windower, not in-game).
 - [2026-12-29] Trust macro Ctrl 6 NoAoE added: Amchuchu, Kupipi, Koru-Moru, Ulmia, Shantotto II. Installed, not tested in-game yet.
 - [2026-12-29] The restart for a controller that is not player 1 works with the real controller (confirmed by the owner).

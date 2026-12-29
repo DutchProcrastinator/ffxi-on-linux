@@ -194,6 +194,10 @@ Symbols such as ♪ showed as a box in the speech balloons ([Balloon issue 7](ht
 ### Show the current music track
 NowPlaying, an add-on of my own, shows the title of the current track as draggable text. Its code and notes are in [ffxi-now-playing](https://github.com/DutchProcrastinator/ffxi-now-playing).
 
+## Attack back automatically
+
+AutoEngage, a small add-on of my own in `Windower4/addons/autoengage` (not in this repository), attacks a monster that acts on you while you are not fighting, so after a kill you carry on with the next one. You still move into range and face it yourself. It does nothing while you rest, ride or already fight, ignores mobs claimed by strangers, and pauses for 30 seconds after you disengage by hand. Load it with `//lua load autoengage`; `//ae` turns it off and on. Square Enix forbids third-party tools, and one that acts without a button press is a bigger risk than a display add-on. Tested with a stand-in Windower, not in-game yet.
+
 ### Export character data
 Export, a small read-only add-on of my own in `Windower4/addons/export` (not in this repository), writes equipped gear, stats, job levels, skills, merits, job points, learned trusts, currencies, all bags, slips and key items to a file in its `data` folder. Works in-game (2026-12-25): every section is filled in, and the attribute bonuses equal the sum of the worn gear. The currency amounts have not been compared with the game's menus yet. The trusts section works in-game too (2026-12-26).
 1. `//lua load export`
