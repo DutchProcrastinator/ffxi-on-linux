@@ -16,6 +16,7 @@
 - Backups: `~/.local/state/ffxi-on-linux/`, `settings.xml.bak*` in `Windower4/`, `.bak` files next to the macro files, `~/.config/ludusavi/config.yaml.bak-ffxi`.
 
 ## Useful to know
+- Local BG Wiki copy, for game questions (don't fetch the wiki): `~/Documents/Projects/quest-compass/tools/search_wiki.py`, data in `~/.local/share/bg-wiki/`. It has no `BGWiki:Trusts` page.
 - Map upscaling is its own project, [ffxi-maps-upscaled](https://github.com/DutchProcrastinator/ffxi-maps-upscaled).
 - `//lua load export` writes gear, stats and items to the add-on's `data` folder. `gear.md` is local only.
 - The owner is relearning the game: Warrior to 99 for Wings of the Goddess, Thief for hard fights. Read `PLAYING.md` first for questions about playing.
