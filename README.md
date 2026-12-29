@@ -191,6 +191,9 @@ Symbols such as ♪ showed as a box in the speech balloons ([Balloon issue 7](ht
 - Version 0.2.5 lets the bar drop back when you gain XP past half a level: `exp_msg` in `statics.lua` compares with the XP left instead of the level's total. Fixed in my copy only; a fresh download needs the fix again.
 - `//bf visible` hides or shows it, `//bf clear` resets the counters.
 
+### Show the current music track
+NowPlaying, a small add-on of my own in `Windower4/addons/nowplaying` (not in this repository), shows the title of the track that is playing, with names from Windower's `res/music.lua`. Drag the text to move it; the position is saved. `//np hide` and `//np show` turn it off and on. It loads through `lua load nowplaying` in `Windower4/scripts/init.txt`. While riding it follows MountMuzzle's setting. It hides during cutscenes, and music that only the game itself starts may show the wrong title. Tested with a stand-in Windower, not in-game yet.
+
 ### Export character data
 Export, a small read-only add-on of my own in `Windower4/addons/export` (not in this repository), writes equipped gear, stats, job levels, skills, merits, job points, learned trusts, currencies, all bags, slips and key items to a file in its `data` folder. Works in-game (2026-12-25): every section is filled in, and the attribute bonuses equal the sum of the worn gear. The currency amounts have not been compared with the game's menus yet. The trusts section works in-game too (2026-12-26).
 1. `//lua load export`

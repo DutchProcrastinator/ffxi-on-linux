@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-29] The current track is shown by an own add-on, NowPlaying, as draggable text and not in chat, at the owner's choice — no ready add-on was found. It works out the track from the zone and music-change packets and the character's status. It lives only in the Windower folder, because add-ons are not committed here.
 - [2026-12-29] A party without area attacks is its own trust macro (NoAoE) with Amchuchu as tank — Valaineral's Circle Blade and Uriel Blade hit an area, as do weapon skills of Gessho and Rughadjeen. Circle Blade, Uriel Blade and Amchuchu's three weapon skills were checked in a local BG Wiki copy; which trust uses what comes from wiki search summaries, as that copy lacks the trust list. Not checked in-game.
 - [2026-12-23] Lumoria with its own prefix, not the Steam version of FFXI — the Steam install stays as a fallback.
 - [2026-12-23] FFXI starts through a Steam shortcut, also from Playnite — Steam Input only works for games started by Steam.

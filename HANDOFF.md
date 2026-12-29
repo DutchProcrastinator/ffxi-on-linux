@@ -22,6 +22,7 @@
 - The owner is relearning the game: Warrior to 99 for Wings of the Goddess, Thief for hard fights. Read `PLAYING.md` first for questions about playing.
 
 ## Next Step
+- The owner tries NowPlaying (`TASKS.md`, step 21). The add-on is `Windower4/addons/nowplaying/nowplaying.lua` in the Lumoria prefix; its test was a throwaway and used stubs for the `texts` and `config` libraries.
 - The owner tries the NoAoE party (set 3, Ctrl 6) and watches for area attacks, especially from Shantotto II's weapon skills.
 - The owner tests in-game: ♪ in Balloon (`TASKS.md`, step 20) and the trigger layout (steps 1, 3, 5 and 14). To change a button: edit `macros.json`, close the game, run `./install-macros.py --force`.
 - If the Rajas Ring is not back after a warp: raise `/wait 25` in `macros.json`.
