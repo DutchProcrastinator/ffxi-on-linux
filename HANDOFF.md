@@ -22,7 +22,7 @@
 - The owner is relearning the game: Warrior to 99 for Wings of the Goddess, Thief for hard fights. Read `PLAYING.md` first for questions about playing.
 
 ## Next Step
-- The owner tests AutoEngage (`TASKS.md`, step 22); it isn't in `init.txt` yet.
+- AutoEngage has its own project, `~/Documents/Projects/ffxi-auto-engage` ([ffxi-auto-engage](https://github.com/DutchProcrastinator/ffxi-auto-engage)).
 - NowPlaying has its own project, `~/Documents/Projects/ffxi-now-playing` ([ffxi-now-playing](https://github.com/DutchProcrastinator/ffxi-now-playing)).
 - The owner tries the NoAoE party (set 3, Ctrl 6) and watches for area attacks, especially from Shantotto II's weapon skills.
 - The owner tests in-game: ♪ in Balloon (`TASKS.md`, step 20) and the trigger layout (steps 1, 3, 5 and 14). To change a button: edit `macros.json`, close the game, run `./install-macros.py --force`.

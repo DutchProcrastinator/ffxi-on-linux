@@ -27,7 +27,7 @@
 20. Check the symbols in Balloon (the owner; the first try on 2026-12-28 still showed a box, the stale GDI+ font cache was then removed): close the game, start it again, and talk to someone whose line ends in ♪. It should show as a note, in the Meiryo font. See `README.md`, Missing symbols in Balloon.
 
 21. NowPlaying moved to [ffxi-now-playing](https://github.com/DutchProcrastinator/ffxi-now-playing); its tasks are there.
-22. Test AutoEngage (the owner): `//lua load autoengage`, attack a mob while a second one is on you, and check that the second is attacked after the kill. Disengage and run: it should leave you alone for 30 seconds. To load it at every start, add `lua load autoengage` to `Windower4/scripts/init.txt`.
+22. AutoEngage moved to [ffxi-auto-engage](https://github.com/DutchProcrastinator/ffxi-auto-engage); its tasks are there.
 
 ## Active Bugs / Blockers
 - One crash in Windower's `LuaCore.dll` on 2026-12-25, cause only partly known (see `README.md`, Windower's LuaCore). Only act on it if it comes back.

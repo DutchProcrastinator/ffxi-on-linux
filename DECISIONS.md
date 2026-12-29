@@ -49,3 +49,4 @@
 - [2026-12-28] A controller that Steam made player 2 is fixed by closing and starting the game again from `launch.sh` — the end of a game is when Steam moves the pad to player 1, the same as restarting by hand. Proton takes the player number from the pad's name, and nothing was found to override it.
 - [2026-12-29] NowPlaying is its own project, [ffxi-now-playing](https://github.com/DutchProcrastinator/ffxi-now-playing), at the owner's request — changes to it go there.
 - [2026-12-29] Attacking back is an own add-on, AutoEngage, at the owner's request — no ready one was found. It is not loaded at startup until tested in-game, and pauses after a manual disengage so it does not pull you back while fleeing. It lives only in the Windower folder, because add-ons are not committed here.
+- [2026-12-29] AutoEngage is its own project, [ffxi-auto-engage](https://github.com/DutchProcrastinator/ffxi-auto-engage), at the owner's request — changes to it go there.
