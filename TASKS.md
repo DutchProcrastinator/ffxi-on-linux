@@ -28,6 +28,7 @@
 
 21. NowPlaying moved to [ffxi-now-playing](https://github.com/DutchProcrastinator/ffxi-now-playing); its tasks are there.
 22. AutoEngage moved to [ffxi-auto-engage](https://github.com/DutchProcrastinator/ffxi-auto-engage); its tasks are there.
+23. Silence the sound effects mounts make (postponed by the owner). MountMuzzle only handles music, and no ready add-on or mod was found. Plan: with the game running, log which `sound*/win/se/*.spw` files open (Linux inotify, read-only) while the owner zones, mounts, rides and dismounts; ask which sounds bother them; put silent copies in an XIPivot overlay, added with the game closed (XIPivot calls sound overlays experimental).
 
 ## Active Bugs / Blockers
 - One crash in Windower's `LuaCore.dll` on 2026-12-25, cause only partly known (see `README.md`, Windower's LuaCore). Only act on it if it comes back.
