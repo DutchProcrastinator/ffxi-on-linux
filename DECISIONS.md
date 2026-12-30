@@ -53,3 +53,4 @@
 - [2026-12-30] The window is 3980x1350: the owner chose about 4000, then had it narrowed to fit beside another window — wider picture, with the aspect ratio left to the Config plugin.
 - [2026-12-30] The window position is restored by a Deja Window rule for the Steam shortcut's window class — the owner's global exclusion for `^steam_app_` skipped the game. Only position, not size, which would stretch the picture. Backup of the rules: `~/.local/state/ffxi-on-linux/deja-window-configs.bak`.
 - [2026-12-30] The minimap (Windower's FFXIDB plugin) no longer loads at startup, at the owner's request — removed from `settings.xml`; backup `settings.xml.bak-minimap`. `//load FFXIDB` brings it back for one session.
+- [2026-12-30] The minimap (FFXIDB) loads at startup again, at the owner's request.
