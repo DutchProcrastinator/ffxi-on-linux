@@ -47,7 +47,7 @@ Windower overrides the game's own display settings at every start, so set the si
 <uiscale>1</uiscale>
 ```
 
-Without these lines Windower uses a borderless window at the full display size. `windowmode` can also be `BorderlessWindow` or `Fullscreen`. Width and height are the picture without the window frame (12 pixels wide and 38 high in Wine). Resizing the window by hand or by tiling stretches the picture, so change the numbers here instead. A UI scale of 1 is the native menu size, as in my old Windows setup; 2 makes the menus twice as large. Tested in-game at 1920x1080. On a 1440-pixel-high screen, 2400x1350 is about the largest 16:9 picture that fits with the window frame and the GNOME top bar (not tested in-game yet).
+Without these lines Windower uses a borderless window at the full display size. `windowmode` can also be `BorderlessWindow` or `Fullscreen`. Width and height are the picture without the window frame (12 pixels wide and 38 high in Wine). Resizing the window by hand or by tiling stretches the picture, so change the numbers here instead. A UI scale of 1 is the native menu size, as in my old Windows setup; 2 makes the menus twice as large. Tested in-game at 1920x1080. On a 1440-pixel-high screen, 2400x1350 is about the largest 16:9 picture that fits with the window frame and the GNOME top bar (not tested in-game yet). For more width, raise only `width`: Config's `AdjustAspectRatio` (in `plugins/settings/Config.xml`, on by default) works out the aspect ratio from the resolution. I use 4000x1350 on a 5120x1440 screen (not tested in-game yet). With supersampling 2 that renders at 8000x2700, so lower it to 1 if the game is slow or crashes.
 
 ## Start from Steam
 
@@ -186,7 +186,7 @@ Symbols such as ♪ showed as a box in the speech balloons ([Balloon issue 7](ht
 
 ### XP bar
 [BarFiller](https://github.com/Windower/Lua/tree/live/addons/barfiller), from Windower's own add-on collection, shows a bar at the top center with job, level, XP, XP to the next level and XP per hour. It loads through `lua load barfiller` in `Windower4/scripts/init.txt`. Tested with a stand-in Windower, not in-game yet.
-- The bar centers itself but its text does not: in `data/settings.xml`, set X under `<Texts><Exp><Pos>` to half the window width minus 242 (958 for 2400 pixels).
+- The bar centers itself but its text does not: in `data/settings.xml`, set X under `<Texts><Exp><Pos>` to half the window width minus 242 (958 for 2400 pixels, 1758 for 4000).
 - It shows 0/0 until the game sends the XP numbers, for example after changing zones.
 - Version 0.2.5 lets the bar drop back when you gain XP past half a level: `exp_msg` in `statics.lua` compares with the XP left instead of the level's total. Fixed in my copy only; a fresh download needs the fix again.
 - `//bf visible` hides or shows it, `//bf clear` resets the counters.

@@ -50,3 +50,4 @@
 - [2026-12-29] NowPlaying is its own project, [ffxi-now-playing](https://github.com/DutchProcrastinator/ffxi-now-playing), at the owner's request — changes to it go there.
 - [2026-12-29] Attacking back is an own add-on, AutoEngage, at the owner's request — no ready one was found. It is not loaded at startup until tested in-game, and pauses after a manual disengage so it does not pull you back while fleeing. It lives only in the Windower folder, because add-ons are not committed here.
 - [2026-12-29] AutoEngage is its own project, [ffxi-auto-engage](https://github.com/DutchProcrastinator/ffxi-auto-engage), at the owner's request — changes to it go there.
+- [2026-12-30] The window is 4000x1350, at the owner's choice — wider picture, with the aspect ratio left to the Config plugin.
