@@ -5,7 +5,7 @@
 - Files: `launch.sh`, `tests/test_launch.sh`, `README.md`, `TASKS.md`, `DECISIONS.md`.
 
 ## Current State
-- 2026-12-30: window widened from 2400 to 4000 (`settings.xml`, XP bar text X 1758; backups `.bak-width`). Not seen in-game yet.
+- 2026-12-30: window widened from 2400 to 3980 (`settings.xml`, XP bar text X 1748; backups `.bak-width`). Not seen in-game yet.
 - Everything is pushed to `main`, except `src-ref/`: untracked Lumoria source code for reference, not part of this project.
 - No failing tests known; the launch tests passed on 2026-12-28.
 - Not confirmed in-game: Balloon symbols, macros (incl. the trigger layout), XP bar, GameTime removal, graphics, add-on and window changes (steps in `TASKS.md`), and `type-password.py` in PlayOnline.

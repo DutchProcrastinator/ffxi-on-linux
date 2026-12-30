@@ -7,7 +7,7 @@
 1. Test the macros in-game (the owner): Thief is book 1, Warrior book 2. Left trigger: rings and mount; right trigger: attacks in set 1, support in set 2. Trusts are set 3. Check above all the Warp, XP and CP macros, and whether the 6-second waits in the trust macros are long enough.
 2. Check that the XIVision message at launch is gone and the maps show (the owner).
 3. Test the Warrior bar (the owner): book 2, set 1, with a great axe and Thief subjob. At level 99, put Upheaval, Ukko's Fury, Fell Cleave, Blood Rage, Brazen Rush, Tomahawk and Warrior's Charge back once they are unlocked.
-4. Check the 4000x1350 window (the owner): it fits the screen, characters and the compass are not stretched, and XivBar, Balloon, XivParty and the XP bar sit well. If it is slow or crashes, set `supersampling` to 1. Undo: the `.bak-width` files.
+4. Check the 3980x1350 window (the owner): it fits the screen, characters and the compass are not stretched, and XivBar, Balloon, XivParty and the XP bar sit well. If it is slow or crashes, set `supersampling` to 1. Undo: the `.bak-width` files.
 5. Test the mount macro (the owner): Ctrl 6 in set 1 or 2 should mount, and dismount on a second press. The zone's music should keep playing (type `//mm set zone` once if the game was already running on 2026-12-24).
 6. Check the updated add-ons (the owner): no errors at launch, the XIPivot overlays still show, `//sbl list` shows the block list, and `//cr` opens Chronicle.
 7. Check the larger Balloon text and XivParty buff icons (the owner): `//lua reload balloon` and `//lua reload xivparty`, or restart the game. Balloon should sit at the bottom center.
