@@ -9,12 +9,12 @@
 3. Test the Warrior bar (the owner): book 2, set 1, with a great axe and Thief subjob. At level 99, put Upheaval, Ukko's Fury, Fell Cleave, Blood Rage, Brazen Rush, Tomahawk and Warrior's Charge back once they are unlocked.
 4. Check the 3980x1350 window (the owner): it fits the screen, characters and the compass are not stretched, and XivBar, Balloon, XivParty and the XP bar sit well. If it is slow or crashes, set `supersampling` to 1. Undo: the `.bak-width` files.
 5. Test the mount macro (the owner): Ctrl 6 in set 1 or 2 should mount, and dismount on a second press. The zone's music should keep playing (type `//mm set zone` once if the game was already running on 2026-12-24).
-6. Check the updated add-ons (the owner): no errors at launch, the XIPivot overlays still show, `//sbl list` shows the block list, and `//cr` opens Chronicle.
+6. Check the updated add-ons (the owner): no errors at launch, the XIPivot overlays still show, `//sbl list` shows the block list, and, after `//lua load chronicle`, `//cr` opens Chronicle.
 7. Check the larger Balloon text and XivParty buff icons (the owner): `//lua reload balloon` and `//lua reload xivparty`, or restart the game. Balloon should sit at the bottom center.
 8. Check the raised XivBar (the owner): it should sit just above the chat.
 9. Check that Steam stops showing FFXI as running within about 20 seconds after closing the game (the owner). Only counts for a game started after 22:20 on 2026-12-24.
 10. Test the password shortcut (the owner): `./type-password.py --setup`, then Ctrl+Alt+P in PlayOnline's password field. Also check in-game that it refuses to type (the check for `FFXiMain.dll` is not tested against the real game).
-11. Check that Chronicle starts minimized (the owner): `//lua reload chronicle`, or at the next login.
+11. Check that Chronicle starts minimized (the owner): `//lua load chronicle`.
 12. Check the graphics settings (the owner): restart the game, `//config ClippingPlane 20` should give no error and distant scenery should show. If the game crashes, first lower ClippingPlane to 5, then set registry value `0018` back to 1 (see `README.md`, Better graphics).
 13. Set up two chat windows that don't shrink (the owner): see `README.md`, Two chat windows side by side. Check that the menu names match and that XivBar and Balloon don't overlap the chat.
 14. Test the new macros (the owner): Alt 6 in Thief set 1 (Berserk, Aggressor, Warcry), and that the Warp, XP, CP and XP Band macros put the Rajas Ring back. For Warp, check that 25 seconds is long enough for the loading screen.

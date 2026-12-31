@@ -54,3 +54,4 @@
 - [2026-12-30] The window position is restored by a Deja Window rule for the Steam shortcut's window class — the owner's global exclusion for `^steam_app_` skipped the game. Only position, not size, which would stretch the picture. Backup of the rules: `~/.local/state/ffxi-on-linux/deja-window-configs.bak`.
 - [2026-12-30] The minimap (Windower's FFXIDB plugin) no longer loads at startup, at the owner's request — removed from `settings.xml`; backup `settings.xml.bak-minimap`. `//load FFXIDB` brings it back for one session.
 - [2026-12-30] The minimap (FFXIDB) loads at startup again, at the owner's request.
+- [2026-12-31] Chronicle no longer loads at startup, at the owner's request — removed from `scripts/init.txt`; backup `init.txt.bak-chronicle`. `//lua load chronicle` brings it back for one session.

@@ -5,6 +5,7 @@
 - Files: `launch.sh`, `tests/test_launch.sh`, `README.md`, `TASKS.md`, `DECISIONS.md`.
 
 ## Current State
+- 2026-12-31: Chronicle taken out of `Windower4/scripts/init.txt` (backup `init.txt.bak-chronicle`). Not seen at a game start yet.
 - 2026-12-30: window widened from 2400 to 3980 (`settings.xml`, XP bar text X 1748; backups `.bak-width`). Not seen in-game yet.
 - 2026-12-30: Deja Window rule added so the game's window position is remembered (`TASKS.md`, step 24). Not tested with a real launch.
 - Everything is pushed to `main`, except `src-ref/`: untracked Lumoria source code for reference, not part of this project.

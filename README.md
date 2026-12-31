@@ -224,7 +224,9 @@ The game can do this itself. Taken from player guides and wikis ([split](https:/
 - To stop the windows from shrinking when chat is quiet: turn Reactive window sizing off for both windows. If they still shrink, set Minimum lines displayed equal to Maximum lines displayed.
 - If this is too limited, the [RuptChat](https://github.com/erupt321/ruptchat) add-on has a movable second window, but was last updated in June 2022.
 
-### Chronicle minimized at login
+### Chronicle minimized when loaded
+Chronicle is not loaded at startup; `//lua load chronicle` loads it.
+
 Set `<collapsed_on_load>true</collapsed_on_load>` in `Windower4/addons/chronicle/data/settings.xml`, then run `//lua reload chronicle`. Chronicle then opens as only its title bar; `//cr compact` or the button in the title bar expands it. To not show it at all until `//cr`, use `//cr autoshow` instead.
 
 Not yet tested in-game.
