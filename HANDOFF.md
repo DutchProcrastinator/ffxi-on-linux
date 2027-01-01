@@ -34,3 +34,6 @@
 - If the Rajas Ring is not back after a warp: raise `/wait 25` in `macros.json`.
 - Open questions to the owner: run `ludusavi backup --force "Final Fantasy XI Online"` from `launch.sh` after the game closes (not approved)? Cornelia instead of Zeid II in the Damage trust macro?
 - Files: `TASKS.md`, `macros.json`, `register-fonts.py`.
+
+## CI
+- 2027-01-01: Python tests run on every push and pull request (`.github/workflows/test.yml`, shared workflow).
