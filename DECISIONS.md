@@ -56,3 +56,4 @@
 - [2026-12-30] The minimap (FFXIDB) loads at startup again, at the owner's request.
 - [2026-12-31] Chronicle no longer loads at startup, at the owner's request — removed from `scripts/init.txt`; backup `init.txt.bak-chronicle`. `//lua load chronicle` brings it back for one session.
 - [2026-12-31] The window is 2856x1354, replacing 3980x1350, at the owner's request — with its frame it is as large as the middle zone of the snap layout (56% of 5120, by the 1392 pixels above the panel).
+- [2027-01-01] The intro movie is skipped by renaming `mov/mov999.pmv` in the Lumoria game folder to `.bak`, not by a launcher option — the game has no skip setting. Not tested in-game; the Steam install is untouched.
