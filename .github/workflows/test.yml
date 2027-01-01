@@ -9,3 +9,5 @@ jobs:
     uses: DutchProcrastinator/workflows/.github/workflows/python-test.yml@v1
     with:
       test-directory: tests
+  shell:
+    uses: DutchProcrastinator/workflows/.github/workflows/shell-check.yml@v1
