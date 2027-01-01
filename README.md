@@ -179,6 +179,7 @@ XIPivot (`Windower4/addons/XIPivot`) loads `remapster,XiView,ffxi-maps-upscaled,
 ### Text and icon size
 Balloon and XivParty store a size and position based on the window they first ran in, so they stay tiny after switching to a larger window.
 - Balloon: `//bl scale 1.7` scales the text and the balloon together; `//bl reset` puts it back at the bottom center (after a reload).
+- Balloon's scale back to small after login: `data/settings.xml` has a section per character that overrides `<global>`. Delete the `<Scale>` line in that section and run `//lua reload balloon`. `bl scale` in `scripts/init.txt` does not help, as nothing is saved before login.
 - XivParty (party list with buff icons): set each `<scale>` in its `data/settings.xml` to `0,0` and run `//lua reload xivparty`; it then picks a scale for the current window. `//xp setup` and the mouse wheel change it by hand.
 - XivBar (HP/MP/TP bar): it sits 60 pixels above the bottom edge, on top of the chat log in a large window. `<OffsetY>-150</OffsetY>` in its `data/settings.xml` puts it above the chat; then `//lua reload xivbar`.
 - The game's own buff icons at the top left only grow with the whole interface (`uiscale`). BigBuffs, a small add-on of my own in `Windower4/addons/bigbuffs` (not in this repository), draws 40-pixel icons with timers over them, with XivParty's images. `//bb size 48`, `//bb pos 140 48` and `//bb timers` change it. It no longer loads at startup: the owner didn't like the look. `//lua load bigbuffs` still loads it.
