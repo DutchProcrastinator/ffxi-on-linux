@@ -86,9 +86,11 @@ class Macros(unittest.TestCase):
     @unittest.skipUnless(RES.is_dir(), "Windower is not installed")
     def test_mount(self):
         """The mount macro calls the MountRoulette add-on, which mounts or dismounts."""
-        self.assertIn(["Mount", "/console mr"], JOBS["RINGS"]["ctrl"])
+        self.assertIn(["Mount", "/console lua i MountRoulette update_allowed_mounts", "/console mr"],
+                      JOBS["RINGS"]["ctrl"])
         addon = (RES.parent / "addons/MountRoulette/MountRoulette.lua").read_text(encoding="utf-8")
         self.assertRegex(addon, r"_addon\.commands = \{.*'mr'")
+        self.assertRegex(addon, r"(?m)^function update_allowed_mounts\(")
 
     def test_install(self):
         with tempfile.TemporaryDirectory() as t:

@@ -153,7 +153,7 @@ Ctrl 8 in the ring bar casts Retrace on yourself: it takes you to your nation of
 
 Ctrl 9 in the ring bar uses a scroll of Instant Retrace, which holds the same spell. You need the scroll in your inventory. Not yet tested in-game.
 
-Ctrl 6 in the ring bar is Mount: it calls a random mount you own, and dismounts if you are riding. It needs Windower's MountRoulette add-on. To leave a mount out, type `//mr blacklist add <mount>`. For one fixed mount, use `/mount "Raptor"` in `macros.json` instead. Not yet tested in-game.
+Ctrl 6 in the ring bar is Mount: it calls a random mount you own, and dismounts if you are riding. It needs Windower's MountRoulette add-on. To leave a mount out, type `//mr blacklist add <mount>`. For one fixed mount, use `/mount "Raptor"` in `macros.json` instead. The macro first refreshes the add-on's mount list (`lua i MountRoulette update_allowed_mounts`): after a login the list can be empty, and `//mr` then does nothing, without a message. Reloading the add-on was tested in-game; the two-line macro was not.
 
 The music while riding comes from another Windower add-on, MountMuzzle, which is silent by default. To hear the zone's own music, type `//mm set zone` once; it saves the choice. `//mm set mount` gives the normal mount music. Not yet tested in-game.
 
