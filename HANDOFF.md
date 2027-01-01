@@ -5,7 +5,7 @@
 - Files: `launch.sh`, `tests/test_launch.sh`, `README.md`, `TASKS.md`, `DECISIONS.md`.
 
 ## Current State
-- 2027-01-01: Mount did nothing after a login (confirmed: `//lua r MountRoulette` fixed it). `macros.json` now refreshes the mount list first. The two-line macro is not tested in-game.
+- 2027-01-01: Mount did nothing after a login (confirmed: `//lua r MountRoulette` fixed it). `macros.json` now refreshes the mount list first. The two-line macro was installed on 2027-01-02 in books 1 and 2 and is not tested in-game.
 - 2027-01-01: Balloon scale kept resetting to 1 because the character section in its `data/settings.xml` overrode the global 1.7. That line and the useless `bl scale 1.7` in `init.txt` were removed (backups in `~/.local/state/ffxi-on-linux/`). Not confirmed in-game.
 - 2027-01-01: intro movie skipped: `mov/mov999.pmv` in the Lumoria game folder renamed to `mov999.pmv.bak` (`mov` folder under FINAL FANTASY XI). Not seen at a game start yet; undo by renaming it back.
 - 2026-12-31: window set to 2856x1354, the size of the middle snap zone (`settings.xml`, XP bar text X 1186; backups `.bak-width3980`). Not seen in-game yet. Replaces 3980x1350.
