@@ -9,7 +9,7 @@
 3. Test the Warrior bar (the owner): book 2, set 1, with a great axe and Thief subjob. At level 99, put Upheaval, Ukko's Fury, Fell Cleave, Blood Rage, Brazen Rush, Tomahawk and Warrior's Charge back once they are unlocked.
 4. Check the 2856x1354 window (the owner): it fills the middle snap zone (drag it there once so the position is remembered), characters and the compass are not stretched, and XivBar, Balloon, XivParty and the XP bar sit well. If it is slow or crashes, set `supersampling` to 1. Undo: the `.bak-width3980` files.
 5. Test the mount macro (the owner): Ctrl 6 in set 1 should mount, and dismount on a second press. The zone's music should keep playing (type `//mm set zone` once if the game was already running on 2026-12-24).
-6. Check the updated add-ons (the owner): no errors at launch, the XIPivot overlays still show, `//sbl list` shows the block list, and, after `//lua load chronicle`, `//cr` opens Chronicle.
+6. Check the updated add-ons (the owner): no errors at launch, the XIPivot overlays still show, `//sbl list` shows the block list, and, after `//lua load chronicle`, `//cr` opens Chronicle. Balloon and Chronicle were updated again on 2027-01-02.
 7. Check the larger Balloon text and XivParty buff icons (the owner): `//lua reload balloon` and `//lua reload xivparty`, or restart the game. Balloon should sit at the bottom center.
 8. Check the raised XivBar (the owner): it should sit just above the chat.
 9. Check that Steam stops showing FFXI as running within about 20 seconds after closing the game (the owner). Only counts for a game started after 22:20 on 2026-12-24.
@@ -37,6 +37,7 @@
 - The crashes of 2026-12-24 came from the AshenbubsHD-Prime textures filling the game's 192 MB resource pool (see `README.md`, Crashes).
 
 ## Recently Completed
+- [2027-01-02] Balloon updated to 0.13.2 and Chronicle to 2.3.7 (not tested in-game). XivParty, superwarp, SpamBlock, Remapster, XIVision and the add-ons from own projects were current. XIPivot stays on 0.4.7: 0.4.8 adds `//pivot query`, which the installed DLL does not seem to have. Backup: `~/.local/state/ffxi-on-linux/addons-backup-2027-01-02/`.
 - [2026-12-29] AutoEngage add-on written: attacks back when a monster acts on you (tested with a stand-in Windower, not in-game).
 - [2026-12-29] NowPlaying add-on written and added to `init.txt`: shows the current music track, draggable (tested with a stand-in Windower, not in-game).
 - [2026-12-29] Trust macro Ctrl 6 NoAoE added: Amchuchu, Kupipi, Koru-Moru, Ulmia, Shantotto II. Installed, not tested in-game yet.

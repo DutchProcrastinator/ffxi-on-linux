@@ -1,7 +1,8 @@
 # HANDOFF.md
 
 ## Completed (2027-01-02, last session)
-- No project changes; this handoff was condensed.
+- Updated Balloon to 0.13.2 and Chronicle to 2.3.7 in the Windower folder, not seen in-game (backup in `~/.local/state/ffxi-on-linux/addons-backup-2027-01-02/`). Other GitHub add-ons were current; XIPivot left on 0.4.7 (`TASKS.md`).
+- Add-on sources: StarlitGhost/Balloon, jintawk/ffxi-chronicle (release zip), Tylas11/XivParty, AkadenTK/superwarp, Daleterrence/SpamBlock (updates itself), Remapster/Remapster, HealsCodes/XIPivot, Mr-Sithel/XIVision.
 
 ## Current State
 - Everything is pushed to `main`, except `src-ref/`: untracked Lumoria source for reference, not part of this project.
