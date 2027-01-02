@@ -34,10 +34,10 @@ class Macros(unittest.TestCase):
                          ["mcr.dat", "mcr10.dat", "mcr1.dat"])
 
     def test_triggers(self):
-        """The left trigger is the same in sets 1 and 2; the right one holds attacks, then support."""
-        for job, (first, second, _) in SETS.items():
-            self.assertEqual(first[1], JOBS["RINGS"]["ctrl"])
-            self.assertEqual(second[1], first[1])
+        """Left trigger: rings, trust parties, nothing. Right trigger: attacks, support, single trusts."""
+        for job, (first, second, third) in SETS.items():
+            self.assertEqual((first[1], second[1]), (JOBS["RINGS"]["ctrl"], JOBS["TRUSTS"]["ctrl"]))
+            self.assertEqual((third[1], third[2]), ([[""]] * 10, JOBS["TRUSTS"]["alt"]))
             self.assertEqual((first[2], second[2]), (JOBS[job]["attack"], JOBS[job]["support"]))
 
     @unittest.skipUnless(RES.is_dir(), "Windower is not installed")

@@ -40,8 +40,8 @@ def sets(jobs, job):
     """Sets 1-3 of a job's book: title, Ctrl bar (left trigger), Alt bar (right trigger)."""
     j, rings, trusts = jobs[job], jobs["RINGS"], jobs["TRUSTS"]
     return [(f"{j['title']} attacks", rings["ctrl"], j["attack"]),
-            (f"{j['title']} support", rings["ctrl"], j["support"]),
-            (trusts["title"], trusts["ctrl"], trusts["alt"])]
+            (f"{j['title']} support", trusts["ctrl"], j["support"]),
+            (trusts["title"], [[""]] * 10, trusts["alt"])]
 
 
 def build(ctrl, alt):

@@ -58,3 +58,4 @@
 - [2026-12-31] The window is 2856x1354, replacing 3980x1350, at the owner's request — with its frame it is as large as the middle zone of the snap layout (56% of 5120, by the 1392 pixels above the panel).
 - [2027-01-01] The intro movie is skipped by renaming `mov/mov999.pmv` in the Lumoria game folder to `.bak`, not by a launcher option — the game has no skip setting. Not tested in-game; the Steam install is untouched.
 - [2027-01-01] The mount macro runs MountRoulette's `update_allowed_mounts` before `mr` — the add-on reads the key item data before the game has applied it, so its list can stay empty after a login. A second macro line, not an edit to the add-on, which Windower updates would overwrite.
+- [2027-01-02] The duplicate general bar in set 2 is gone, at the owner's request: its left trigger now holds the trust parties, and set 3 keeps only the single trusts on the right. Replaces the "same in sets 1 and 2" part of 2026-12-27.

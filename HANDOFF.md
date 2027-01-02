@@ -5,6 +5,7 @@
 - Files: `launch.sh`, `tests/test_launch.sh`, `README.md`, `TASKS.md`, `DECISIONS.md`.
 
 ## Current State
+- 2027-01-02: trust parties moved from set 3 to set 2 (left trigger) in the repo. **Not installed**: the game was running. With it closed: `./install-macros.py --force --user-dir <character folder>` (there are two folders in `USER`; take the one with the recently changed `mcr*.dat` files). The installed files matched the old layout, so no in-game edits are lost.
 - 2027-01-01: Mount did nothing after a login (confirmed: `//lua r MountRoulette` fixed it). `macros.json` now refreshes the mount list first. The two-line macro was installed on 2027-01-02 in books 1 and 2 and is not tested in-game.
 - 2027-01-01: Balloon scale kept resetting to 1 because the character section in its `data/settings.xml` overrode the global 1.7. That line and the useless `bl scale 1.7` in `init.txt` were removed (backups in `~/.local/state/ffxi-on-linux/`). Not confirmed in-game.
 - 2027-01-01: intro movie skipped: `mov/mov999.pmv` in the Lumoria game folder renamed to `mov999.pmv.bak` (`mov` folder under FINAL FANTASY XI). Not seen at a game start yet; undo by renaming it back.
