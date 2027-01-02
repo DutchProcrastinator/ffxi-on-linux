@@ -5,6 +5,7 @@
 - Files: `launch.sh`, `tests/test_launch.sh`, `README.md`, `TASKS.md`, `DECISIONS.md`.
 
 ## Current State
+- 2027-01-02: BarFiller has two local fixes (`barfiller.lua` and `statics.lua`), sent upstream as [Windower/Lua#2631](https://github.com/Windower/Lua/pull/2631) (open, base `dev`, not tested in-game). Until it is merged and released, a Windower update can overwrite them.
 - 2027-01-02: trust parties moved from set 3 to set 2 (left trigger), installed in books 1 and 2. Not tested in-game. The character folder in `USER` is the one with the recently changed `mcr*.dat` files (there are two, so pass `--user-dir`).
 - 2027-01-01: Mount did nothing after a login (confirmed: `//lua r MountRoulette` fixed it). `macros.json` now refreshes the mount list first. The two-line macro was installed on 2027-01-02 in books 1 and 2 and is not tested in-game.
 - 2027-01-01: Balloon scale kept resetting to 1 because the character section in its `data/settings.xml` overrode the global 1.7. That line and the useless `bl scale 1.7` in `init.txt` were removed (backups in `~/.local/state/ffxi-on-linux/`). Not confirmed in-game.
